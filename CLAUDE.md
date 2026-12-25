@@ -4,6 +4,8 @@ A local dashboard that runs the trades of finished backtests through prop firm r
 
 **The three strategies "Hypothetical A, B, C" are made up, on made-up prices. They are only there for the visuals. Never present their numbers as results, and never tune anything on them.**
 
+**No real prices are included.** People need their own 1-minute history (see "Add prices"). Say so when someone wants real candles or robustness checks of their own strategy, and never add price data to git.
+
 ## Commands
 
 Python is `.venv\Scripts\python` on Windows and `.venv/bin/python` elsewhere.

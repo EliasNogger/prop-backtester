@@ -11,6 +11,9 @@ It runs on your own computer, sends your trades nowhere and never places an orde
 > [!IMPORTANT]
 > **The three strategies in here are hypothetical placeholders.** "Hypothetical A, B and C" are made-up trades on made-up prices. They exist only so the pages have something to show. They are profitable because the made-up prices were given trends. They are not real strategies, not real results and not something to trade.
 
+> [!NOTE]
+> **You need your own historical data.** No real NQ prices are included, because they are usually licensed. Bring your own 1-minute history: see [Your own historical data](#your-own-historical-data).
+
 ## Start
 
 You need [Python](https://www.python.org) 3.12 or newer and [Node.js](https://nodejs.org) 22 or newer.
@@ -45,15 +48,31 @@ The rules cover Topstep, Lucid Trading, MyFundedFutures, FundedNext Futures, FTM
 
 (`.venv/bin/python` on macOS and Linux.) The csv needs `date, side, entry_time, entry_price, exit_time, exit_price` in New York time, for one NQ contract. `reason, points, stop, target, mae, mfe, exit_date` are used when they are there. Without `stop` some sizes can't be chosen, and without `mae` a prop account can only be checked at the close of each trade.
 
-For candles and market conditions, add your own 1-minute prices:
-
-```
-.venv\Scripts\python tools/import_prices.py prices.csv
-```
-
-Prices are not included. They are usually licensed, so `data/` is ignored by git: keep it that way. The placeholders belong to the made-up prices, so take them out of `design/strategies/list.js` once you use real ones.
-
 The Robustness pages need your rules, not only your trades: see [CLAUDE.md](CLAUDE.md), "Add rules".
+
+## Your own historical data
+
+The candles you see at first are made up. To see your trades on real candles, and for market conditions, the comparison with holding NQ and the Robustness pages, you need 1-minute NQ prices that cover the same years as your trades. You can get them from a market data provider, or export them from your trading platform if it allows that.
+
+| The csv needs | |
+|---|---|
+| a time column | `time`, `date`, `datetime`, `timestamp` or `ts`: the **start** of each minute |
+| `open`, `high`, `low`, `close` | |
+| `volume`, `contract` | optional. With `contract` (such as NQH26) the switch to the next contract is not mistaken for a price move |
+
+```
+.venv\Scripts\python tools/import_prices.py prices.csv --tz America/New_York
+```
+
+`--tz` is the clock your file uses. Then:
+
+1. Set the first and last day in `years.json`.
+2. Take the placeholders out of `design/strategies/list.js` and delete `robust/rules/example.py`: they belong to the made-up prices.
+3. Run `.venv\Scripts\python tools/update.py` and start the dashboard again.
+
+The S&P test on the Robustness pages needs S&P 500 futures prices too: the same command with `--es`.
+
+Your prices stay on your computer: `data/` is ignored by git. Keep it that way, because most data licences don't allow sharing them.
 
 ## With Claude
 
