@@ -1,0 +1,3206 @@
+{
+ "checked": "2026-12-24",
+ "key_notes": {
+  "complete": "true = every number is filled in, though some only from search excerpts of the firm's blocked help centre (see evidence). ready stays false until those pages were opened.",
+  "evidence": "which values were read on an opened page and which only in a search excerpt",
+  "options": "choices at checkout with their own price",
+  "raised_at_profit": "daily limit goes up to raised_to from the session after this profit",
+  "cycle_profit_multiple": "payout at most this many times the profit since the last payout",
+  "scaling": "below_profit null = from the last level upwards"
+ },
+ "excluded": [
+  {
+   "firm": "Take Profit Trader",
+   "why": "Bots, automated systems and algorithmic execution are banned on Test, PRO and PRO+ accounts; trades must be placed by hand. Dates per search: Universal Trading Policies about 293 days old, PRO Account Rules about 31 days old (seen 2026-12-24). The help centre was blocked by a bot check, so this rests on search excerpts of both official pages. The terms of service mention third-party automation tools only as the trader's responsibility.",
+   "source": [
+    "https://takeprofittraderhelp.zendesk.com/hc/en-us/articles/34431153546397-TakeProfitTrader-Universal-Trading-Policies-UTP",
+    "https://takeprofittraderhelp.zendesk.com/hc/en-us/articles/15171769361053-PRO-Account-Rules"
+   ]
+  },
+  {
+   "firm": "Alpha Futures",
+   "why": "AI, bots and other automated trading are banned on all account types, in the evaluation and the qualified stage. Only signals with orders placed and managed by hand are allowed. Page opened 2026-12-23, marked \"updated over a week ago\".",
+   "source": [
+    "https://help.alpha-futures.com/en/articles/9508585-prohibited-trading-practices"
+   ]
+  }
+ ],
+ "firms": [
+  {
+   "firm": "Tradeify",
+   "site": "https://tradeify.co/",
+   "automation": {
+    "eval": true,
+    "funded": true,
+    "conditions": "Allowed on every account type if the trader is the sole owner of the bot, nobody else uses it, it is not high-frequency, and it is NOT also run at another prop firm (own personal accounts are fine). Proof may be asked for, even a live video of starting the code. The Tradovate API is only open on live accounts, not on evaluations or simulated funded accounts, so the bot has to run through a platform. Agreement last modified October 2026; article dated 2026-12-08.",
+    "source": [
+     "https://tradeify.co/funded-trader-agreement",
+     "https://tradeify.co/education/trading-bots-and-automation",
+     "https://tradeify.co/education/algorithmic-trading"
+    ]
+   },
+   "flat_by": "16:45",
+   "overnight": false,
+   "weekend": false,
+   "news": "Allowed on all accounts, at own risk.",
+   "commission": "NQ $5.76 and MNQ $1.82 per round trip = $2.88 and $0.91 a side, exchange, NFA and clearing fees included. For NQ/MNQ from a search excerpt of https://help.tradeify.co/en/articles/10468315-trading-commission-fees ; the same amounts for ES/MES were read at https://tradeify.co/education/mini-and-micro-futures-contracts",
+   "notes": "Closed by 12:59 on early-close holidays (https://tradeify.co/education/breakout-trading). Drawdown is recalculated at the end of the day but checked live including open losses; it never stops trailing in an evaluation. At least half of the profit must come from trades held longer than 10 seconds (for payouts also more than half of the trades). No opposite positions in the same product group (long NQ with short MNQ or ES), also not against accounts at other firms. One trade a week at least. At most 5 simulated funded accounts per household; Gauntlets count separately, up to 5. List prices without codes; a site-wide 30-35% code runs nearly always, the current one until 2026-12-31. One help-centre excerpt says the 10-second rule also applies during a Gauntlet evaluation, another that it is for funded accounts only.",
+   "plans": [
+    {
+     "id": "tradeify-select-daily-25k",
+     "plan": "Select Daily",
+     "size": 25000,
+     "kind": "evaluation",
+     "steps": [
+      {
+       "target": 1500,
+       "min_days": 3,
+       "consistency": 0.4,
+       "consistency_basis": "share of total profit so far",
+       "max_calendar_days": null
+      }
+     ],
+     "loss": {
+      "amount": 1000,
+      "type": "eod",
+      "locks_at": null,
+      "counts_open_losses": true
+     },
+     "daily_loss": null,
+     "max_contracts": {
+      "nq": 1,
+      "mnq": 10
+     },
+     "fees": {
+      "price": 109,
+      "billing": "once",
+      "activation": 0,
+      "reset": 73,
+      "max_resets": "10 per month"
+     },
+     "options": [
+      {
+       "consistency": 0.3,
+       "price": 99,
+       "reset": 67,
+       "payout_cap": 600
+      },
+      {
+       "consistency": 0.4,
+       "price": 109,
+       "reset": 73,
+       "payout_cap": 600
+      },
+      {
+       "consistency": 0.5,
+       "price": 135,
+       "reset": 92,
+       "payout_cap": 600
+      }
+     ],
+     "funded": {
+      "start": "New balance $25,000, floor $24,000",
+      "loss": {
+       "amount": 1000,
+       "type": "eod",
+       "locks_at": 100,
+       "counts_open_losses": true
+      },
+      "daily_loss": {
+       "amount": 500,
+       "type": "soft"
+      },
+      "scaling": null,
+      "payout": {
+       "split": 0.9,
+       "first_tier": null,
+       "min_days": null,
+       "day_min_profit": null,
+       "consistency": null,
+       "consistency_basis": "",
+       "min": 250,
+       "cap": 600,
+       "cap_list": null,
+       "share_of_profit": null,
+       "buffer": 1100,
+       "max_payouts": null,
+       "wait_days": 1,
+       "floor_after": "Goes to start + $100 as soon as a payout is requested (or once the end-of-day profit reaches the drawdown + $100), then never moves again. The payout is taken off the balance, so the room left shrinks by the same amount.",
+       "cycle_profit_multiple": 2,
+       "cycle_must_be_positive": true
+      },
+      "ends": "No fixed end. The firm may move the trader to a live account, usually considered after 3 approved payouts on one account or 10 in total; its own decision."
+     },
+     "notes": "The path (Daily or Flex) is chosen after passing and is final. options = the consistency rule picked at checkout. The 3 minimum days follow from the 40% rule; with 30% it works out at 4 days, with 50% at 2. Contract limit rises the next trading day after the end-of-day profit is reached and is kept afterwards. On Rithmic/Tradesea resets are limited to 10 in total.",
+     "sources": {
+      "rules": [
+       "https://tradeify.co/",
+       "https://tradeify.co/post/prop-firm-payout-rules-every-funded-trader-should-know",
+       "https://tradeify.co/education/maximum-drawdown",
+       "https://tradeify.co/post/tradeify-3-0-here-and-everything-just-changed",
+       "https://help.tradeify.co/en/articles/12853966-select-flex-and-select-daily-payout-policies"
+      ],
+      "fees": [
+       "https://tradeify.co/",
+       "https://help.tradeify.co/en/articles/14369021-tradeify-pricing-reference"
+      ],
+      "payout": [
+       "https://tradeify.co/",
+       "https://tradeify.co/post/prop-firm-payout-rules-every-funded-trader-should-know",
+       "https://help.tradeify.co/en/articles/12853966-select-flex-and-select-daily-payout-policies"
+      ]
+     },
+     "evidence": {
+      "read_directly": [
+       "target",
+       "loss",
+       "daily_loss",
+       "consistency",
+       "max_contracts",
+       "fees",
+       "funded.loss",
+       "funded.daily_loss",
+       "payout.split",
+       "payout.cap",
+       "payout.buffer",
+       "payout.min",
+       "payout.cycle_profit_multiple"
+      ],
+      "search_excerpt_only": []
+     },
+     "flags": [
+      "Help-centre pages answered with a bot check and were not opened. The values under evidence.search_excerpt_only come from search excerpts of those official pages: confirm them there before relying on them.",
+      "Funded contract limit: the firm's 3.0 article says 1 mini on both paths, while the help-centre scaling table (excerpt) raises it to 2 minis from $1,500 end-of-day profit. The lower limit is used here.",
+      "Reset fee: pricing panel $73, help-centre price list (excerpt) $75.",
+      "Payout size: one article says up to 2x the profit of the current cycle, another 2x the profit above the buffer. The first wording is also the help centre's (excerpt)."
+     ],
+     "ready": false,
+     "complete": true
+    },
+    {
+     "id": "tradeify-select-flex-25k",
+     "plan": "Select Flex",
+     "size": 25000,
+     "kind": "evaluation",
+     "steps": [
+      {
+       "target": 1500,
+       "min_days": 3,
+       "consistency": 0.4,
+       "consistency_basis": "share of total profit so far",
+       "max_calendar_days": null
+      }
+     ],
+     "loss": {
+      "amount": 1000,
+      "type": "eod",
+      "locks_at": null,
+      "counts_open_losses": true
+     },
+     "daily_loss": null,
+     "max_contracts": {
+      "nq": 1,
+      "mnq": 10
+     },
+     "fees": {
+      "price": 109,
+      "billing": "once",
+      "activation": 0,
+      "reset": 73,
+      "max_resets": "10 per month"
+     },
+     "options": [
+      {
+       "consistency": 0.3,
+       "price": 99,
+       "reset": 67,
+       "payout_cap": 1250
+      },
+      {
+       "consistency": 0.4,
+       "price": 109,
+       "reset": 73,
+       "payout_cap": 1250
+      },
+      {
+       "consistency": 0.5,
+       "price": 135,
+       "reset": 92,
+       "payout_cap": 1250
+      }
+     ],
+     "funded": {
+      "start": "New balance $25,000, floor $24,000",
+      "loss": {
+       "amount": 1000,
+       "type": "eod",
+       "locks_at": 100,
+       "counts_open_losses": true
+      },
+      "daily_loss": null,
+      "scaling": null,
+      "payout": {
+       "split": 0.9,
+       "first_tier": null,
+       "min_days": 5,
+       "day_min_profit": 100,
+       "consistency": null,
+       "consistency_basis": "",
+       "min": 250,
+       "cap": 1250,
+       "cap_list": null,
+       "share_of_profit": 0.5,
+       "buffer": 0,
+       "max_payouts": null,
+       "wait_days": null,
+       "floor_after": "Goes to start + $100 as soon as a payout is requested (or once the end-of-day profit reaches the drawdown + $100), then never moves again. The payout is taken off the balance, so the room left shrinks by the same amount.",
+       "cycle_profit_multiple": null,
+       "cycle_must_be_positive": true
+      },
+      "ends": "No fixed end. The firm may move the trader to a live account, usually considered after 3 approved payouts on one account or 10 in total; its own decision."
+     },
+     "notes": "The path (Daily or Flex) is chosen after passing and is final. options = the consistency rule picked at checkout. The 3 minimum days follow from the 40% rule; with 30% it works out at 4 days, with 50% at 2. Contract limit rises the next trading day after the end-of-day profit is reached and is kept afterwards. On Rithmic/Tradesea resets are limited to 10 in total.",
+     "sources": {
+      "rules": [
+       "https://tradeify.co/",
+       "https://tradeify.co/post/prop-firm-payout-rules-every-funded-trader-should-know",
+       "https://tradeify.co/education/maximum-drawdown",
+       "https://tradeify.co/post/tradeify-3-0-here-and-everything-just-changed",
+       "https://help.tradeify.co/en/articles/12853966-select-flex-and-select-daily-payout-policies"
+      ],
+      "fees": [
+       "https://tradeify.co/",
+       "https://help.tradeify.co/en/articles/14369021-tradeify-pricing-reference"
+      ],
+      "payout": [
+       "https://tradeify.co/",
+       "https://tradeify.co/post/prop-firm-payout-rules-every-funded-trader-should-know",
+       "https://help.tradeify.co/en/articles/12853966-select-flex-and-select-daily-payout-policies"
+      ]
+     },
+     "evidence": {
+      "read_directly": [
+       "target",
+       "loss",
+       "daily_loss",
+       "consistency",
+       "max_contracts",
+       "fees",
+       "funded.loss",
+       "funded.daily_loss",
+       "payout.split",
+       "payout.cap",
+       "payout.min_days",
+       "payout.day_min_profit",
+       "payout.share_of_profit"
+      ],
+      "search_excerpt_only": [
+       "payout.min"
+      ]
+     },
+     "flags": [
+      "Help-centre pages answered with a bot check and were not opened. The values under evidence.search_excerpt_only come from search excerpts of those official pages: confirm them there before relying on them.",
+      "Funded contract limit: the firm's 3.0 article says 1 mini on both paths, while the help-centre scaling table (excerpt) raises it to 2 minis from $1,500 end-of-day profit. The lower limit is used here.",
+      "Reset fee: pricing panel $73, help-centre price list (excerpt) $75."
+     ],
+     "ready": false,
+     "complete": true
+    },
+    {
+     "id": "tradeify-select-daily-50k",
+     "plan": "Select Daily",
+     "size": 50000,
+     "kind": "evaluation",
+     "steps": [
+      {
+       "target": 3000,
+       "min_days": 3,
+       "consistency": 0.4,
+       "consistency_basis": "share of total profit so far",
+       "max_calendar_days": null
+      }
+     ],
+     "loss": {
+      "amount": 2000,
+      "type": "eod",
+      "locks_at": null,
+      "counts_open_losses": true
+     },
+     "daily_loss": null,
+     "max_contracts": {
+      "nq": 4,
+      "mnq": 40
+     },
+     "fees": {
+      "price": 174,
+      "billing": "once",
+      "activation": 0,
+      "reset": 119,
+      "max_resets": "10 per month"
+     },
+     "options": [
+      {
+       "consistency": 0.3,
+       "price": 145,
+       "reset": 99,
+       "payout_cap": 1250
+      },
+      {
+       "consistency": 0.4,
+       "price": 174,
+       "reset": 119,
+       "payout_cap": 1250
+      },
+      {
+       "consistency": 0.5,
+       "price": 216,
+       "reset": 149,
+       "payout_cap": 1250
+      }
+     ],
+     "funded": {
+      "start": "New balance $50,000, floor $48,000",
+      "loss": {
+       "amount": 2000,
+       "type": "eod",
+       "locks_at": 100,
+       "counts_open_losses": true
+      },
+      "daily_loss": {
+       "amount": 1000,
+       "type": "soft"
+      },
+      "scaling": [
+       {
+        "below_profit": 1500,
+        "nq": 2,
+        "mnq": 20
+       },
+       {
+        "below_profit": 2000,
+        "nq": 3,
+        "mnq": 30
+       },
+       {
+        "below_profit": null,
+        "nq": 4,
+        "mnq": 40
+       }
+      ],
+      "payout": {
+       "split": 0.9,
+       "first_tier": null,
+       "min_days": null,
+       "day_min_profit": null,
+       "consistency": null,
+       "consistency_basis": "",
+       "min": 250,
+       "cap": 1250,
+       "cap_list": null,
+       "share_of_profit": null,
+       "buffer": 2100,
+       "max_payouts": null,
+       "wait_days": 1,
+       "floor_after": "Goes to start + $100 as soon as a payout is requested (or once the end-of-day profit reaches the drawdown + $100), then never moves again. The payout is taken off the balance, so the room left shrinks by the same amount.",
+       "cycle_profit_multiple": 2,
+       "cycle_must_be_positive": true
+      },
+      "ends": "No fixed end. The firm may move the trader to a live account, usually considered after 3 approved payouts on one account or 10 in total; its own decision."
+     },
+     "notes": "The path (Daily or Flex) is chosen after passing and is final. options = the consistency rule picked at checkout. The 3 minimum days follow from the 40% rule; with 30% it works out at 4 days, with 50% at 2. Contract limit rises the next trading day after the end-of-day profit is reached and is kept afterwards. On Rithmic/Tradesea resets are limited to 10 in total.",
+     "sources": {
+      "rules": [
+       "https://tradeify.co/",
+       "https://tradeify.co/post/prop-firm-payout-rules-every-funded-trader-should-know",
+       "https://tradeify.co/education/maximum-drawdown",
+       "https://help.tradeify.co/en/articles/12853966-select-flex-and-select-daily-payout-policies"
+      ],
+      "fees": [
+       "https://tradeify.co/",
+       "https://help.tradeify.co/en/articles/14369021-tradeify-pricing-reference"
+      ],
+      "payout": [
+       "https://tradeify.co/",
+       "https://tradeify.co/post/prop-firm-payout-rules-every-funded-trader-should-know",
+       "https://help.tradeify.co/en/articles/12853966-select-flex-and-select-daily-payout-policies"
+      ]
+     },
+     "evidence": {
+      "read_directly": [
+       "target",
+       "loss",
+       "daily_loss",
+       "consistency",
+       "max_contracts",
+       "fees",
+       "funded.loss",
+       "funded.daily_loss",
+       "payout.split",
+       "payout.cap",
+       "payout.buffer",
+       "payout.min",
+       "payout.cycle_profit_multiple"
+      ],
+      "search_excerpt_only": [
+       "funded.scaling"
+      ]
+     },
+     "flags": [
+      "Help-centre pages answered with a bot check and were not opened. The values under evidence.search_excerpt_only come from search excerpts of those official pages: confirm them there before relying on them.",
+      "The pricing panel also carries a stale $165 price and $109 reset for 50K; $174 / $119 is what it shows once 40% is picked, and what the help centre lists.",
+      "Payout size: one article says up to 2x the profit of the current cycle, another 2x the profit above the buffer. The first wording is also the help centre's (excerpt).",
+      "Older firm articles show other payout caps; those belong to accounts bought before 2026-09-01."
+     ],
+     "ready": false,
+     "complete": true
+    },
+    {
+     "id": "tradeify-select-flex-50k",
+     "plan": "Select Flex",
+     "size": 50000,
+     "kind": "evaluation",
+     "steps": [
+      {
+       "target": 3000,
+       "min_days": 3,
+       "consistency": 0.4,
+       "consistency_basis": "share of total profit so far",
+       "max_calendar_days": null
+      }
+     ],
+     "loss": {
+      "amount": 2000,
+      "type": "eod",
+      "locks_at": null,
+      "counts_open_losses": true
+     },
+     "daily_loss": null,
+     "max_contracts": {
+      "nq": 4,
+      "mnq": 40
+     },
+     "fees": {
+      "price": 174,
+      "billing": "once",
+      "activation": 0,
+      "reset": 119,
+      "max_resets": "10 per month"
+     },
+     "options": [
+      {
+       "consistency": 0.3,
+       "price": 145,
+       "reset": 99,
+       "payout_cap": 2500
+      },
+      {
+       "consistency": 0.4,
+       "price": 174,
+       "reset": 119,
+       "payout_cap": 2500
+      },
+      {
+       "consistency": 0.5,
+       "price": 216,
+       "reset": 149,
+       "payout_cap": 2000
+      }
+     ],
+     "funded": {
+      "start": "New balance $50,000, floor $48,000",
+      "loss": {
+       "amount": 2000,
+       "type": "eod",
+       "locks_at": 100,
+       "counts_open_losses": true
+      },
+      "daily_loss": null,
+      "scaling": [
+       {
+        "below_profit": 1500,
+        "nq": 2,
+        "mnq": 20
+       },
+       {
+        "below_profit": 2000,
+        "nq": 3,
+        "mnq": 30
+       },
+       {
+        "below_profit": null,
+        "nq": 4,
+        "mnq": 40
+       }
+      ],
+      "payout": {
+       "split": 0.9,
+       "first_tier": null,
+       "min_days": 5,
+       "day_min_profit": 150,
+       "consistency": null,
+       "consistency_basis": "",
+       "min": 250,
+       "cap": 2500,
+       "cap_list": null,
+       "share_of_profit": 0.5,
+       "buffer": 0,
+       "max_payouts": null,
+       "wait_days": null,
+       "floor_after": "Goes to start + $100 as soon as a payout is requested (or once the end-of-day profit reaches the drawdown + $100), then never moves again. The payout is taken off the balance, so the room left shrinks by the same amount.",
+       "cycle_profit_multiple": null,
+       "cycle_must_be_positive": true
+      },
+      "ends": "No fixed end. The firm may move the trader to a live account, usually considered after 3 approved payouts on one account or 10 in total; its own decision."
+     },
+     "notes": "The path (Daily or Flex) is chosen after passing and is final. options = the consistency rule picked at checkout. The 3 minimum days follow from the 40% rule; with 30% it works out at 4 days, with 50% at 2. Contract limit rises the next trading day after the end-of-day profit is reached and is kept afterwards. On Rithmic/Tradesea resets are limited to 10 in total.",
+     "sources": {
+      "rules": [
+       "https://tradeify.co/",
+       "https://tradeify.co/post/prop-firm-payout-rules-every-funded-trader-should-know",
+       "https://tradeify.co/education/maximum-drawdown",
+       "https://help.tradeify.co/en/articles/12853966-select-flex-and-select-daily-payout-policies"
+      ],
+      "fees": [
+       "https://tradeify.co/",
+       "https://help.tradeify.co/en/articles/14369021-tradeify-pricing-reference"
+      ],
+      "payout": [
+       "https://tradeify.co/",
+       "https://tradeify.co/post/prop-firm-payout-rules-every-funded-trader-should-know",
+       "https://help.tradeify.co/en/articles/12853966-select-flex-and-select-daily-payout-policies"
+      ]
+     },
+     "evidence": {
+      "read_directly": [
+       "target",
+       "loss",
+       "daily_loss",
+       "consistency",
+       "max_contracts",
+       "fees",
+       "funded.loss",
+       "funded.daily_loss",
+       "payout.split",
+       "payout.cap",
+       "payout.min_days",
+       "payout.day_min_profit",
+       "payout.share_of_profit"
+      ],
+      "search_excerpt_only": [
+       "funded.scaling",
+       "payout.min"
+      ]
+     },
+     "flags": [
+      "Help-centre pages answered with a bot check and were not opened. The values under evidence.search_excerpt_only come from search excerpts of those official pages: confirm them there before relying on them.",
+      "The pricing panel also carries a stale $165 price and $109 reset for 50K; $174 / $119 is what it shows once 40% is picked, and what the help centre lists.",
+      "Older firm articles show other payout caps; those belong to accounts bought before 2026-09-01."
+     ],
+     "ready": false,
+     "complete": true
+    },
+    {
+     "id": "tradeify-select-daily-100k",
+     "plan": "Select Daily",
+     "size": 100000,
+     "kind": "evaluation",
+     "steps": [
+      {
+       "target": 6000,
+       "min_days": 3,
+       "consistency": 0.4,
+       "consistency_basis": "share of total profit so far",
+       "max_calendar_days": null
+      }
+     ],
+     "loss": {
+      "amount": 3000,
+      "type": "eod",
+      "locks_at": null,
+      "counts_open_losses": true
+     },
+     "daily_loss": null,
+     "max_contracts": {
+      "nq": 8,
+      "mnq": 80
+     },
+     "fees": {
+      "price": 265,
+      "billing": "once",
+      "activation": 0,
+      "reset": 179,
+      "max_resets": "10 per month"
+     },
+     "options": [
+      {
+       "consistency": 0.3,
+       "price": 229,
+       "reset": 157,
+       "payout_cap": 1750
+      },
+      {
+       "consistency": 0.4,
+       "price": 265,
+       "reset": 179,
+       "payout_cap": 1750
+      },
+      {
+       "consistency": 0.5,
+       "price": 329,
+       "reset": 227,
+       "payout_cap": 1750
+      }
+     ],
+     "funded": {
+      "start": "New balance $100,000, floor $97,500",
+      "loss": {
+       "amount": 2500,
+       "type": "eod",
+       "locks_at": 100,
+       "counts_open_losses": true
+      },
+      "daily_loss": {
+       "amount": 1250,
+       "type": "soft"
+      },
+      "scaling": [
+       {
+        "below_profit": 1500,
+        "nq": 3,
+        "mnq": 30
+       },
+       {
+        "below_profit": 2000,
+        "nq": 4,
+        "mnq": 40
+       },
+       {
+        "below_profit": 3000,
+        "nq": 5,
+        "mnq": 50
+       },
+       {
+        "below_profit": null,
+        "nq": 8,
+        "mnq": 80
+       }
+      ],
+      "payout": {
+       "split": 0.9,
+       "first_tier": null,
+       "min_days": null,
+       "day_min_profit": null,
+       "consistency": null,
+       "consistency_basis": "",
+       "min": 250,
+       "cap": 1750,
+       "cap_list": null,
+       "share_of_profit": null,
+       "buffer": 2600,
+       "max_payouts": null,
+       "wait_days": 1,
+       "floor_after": "Goes to start + $100 as soon as a payout is requested (or once the end-of-day profit reaches the drawdown + $100), then never moves again. The payout is taken off the balance, so the room left shrinks by the same amount.",
+       "cycle_profit_multiple": 2,
+       "cycle_must_be_positive": true
+      },
+      "ends": "No fixed end. The firm may move the trader to a live account, usually considered after 3 approved payouts on one account or 10 in total; its own decision."
+     },
+     "notes": "The path (Daily or Flex) is chosen after passing and is final. options = the consistency rule picked at checkout. The 3 minimum days follow from the 40% rule; with 30% it works out at 4 days, with 50% at 2. Contract limit rises the next trading day after the end-of-day profit is reached and is kept afterwards.",
+     "sources": {
+      "rules": [
+       "https://tradeify.co/",
+       "https://tradeify.co/post/prop-firm-payout-rules-every-funded-trader-should-know",
+       "https://tradeify.co/education/maximum-drawdown",
+       "https://help.tradeify.co/en/articles/12853966-select-flex-and-select-daily-payout-policies"
+      ],
+      "fees": [
+       "https://tradeify.co/",
+       "https://help.tradeify.co/en/articles/14369021-tradeify-pricing-reference"
+      ],
+      "payout": [
+       "https://tradeify.co/",
+       "https://tradeify.co/post/prop-firm-payout-rules-every-funded-trader-should-know",
+       "https://help.tradeify.co/en/articles/12853966-select-flex-and-select-daily-payout-policies"
+      ]
+     },
+     "evidence": {
+      "read_directly": [
+       "target",
+       "loss",
+       "daily_loss",
+       "consistency",
+       "max_contracts",
+       "fees",
+       "funded.loss",
+       "funded.daily_loss",
+       "payout.split",
+       "payout.cap",
+       "payout.buffer",
+       "payout.min",
+       "payout.cycle_profit_multiple"
+      ],
+      "search_excerpt_only": [
+       "funded.scaling"
+      ]
+     },
+     "flags": [
+      "Help-centre pages answered with a bot check and were not opened. The values under evidence.search_excerpt_only come from search excerpts of those official pages: confirm them there before relying on them.",
+      "Reset fee: pricing panel $179, help-centre price list (excerpt) $169.",
+      "Payout size: one article says up to 2x the profit of the current cycle, another 2x the profit above the buffer. The first wording is also the help centre's (excerpt).",
+      "Older firm articles show other payout caps; those belong to accounts bought before 2026-09-01."
+     ],
+     "ready": false,
+     "complete": true
+    },
+    {
+     "id": "tradeify-select-flex-100k",
+     "plan": "Select Flex",
+     "size": 100000,
+     "kind": "evaluation",
+     "steps": [
+      {
+       "target": 6000,
+       "min_days": 3,
+       "consistency": 0.4,
+       "consistency_basis": "share of total profit so far",
+       "max_calendar_days": null
+      }
+     ],
+     "loss": {
+      "amount": 3000,
+      "type": "eod",
+      "locks_at": null,
+      "counts_open_losses": true
+     },
+     "daily_loss": null,
+     "max_contracts": {
+      "nq": 8,
+      "mnq": 80
+     },
+     "fees": {
+      "price": 265,
+      "billing": "once",
+      "activation": 0,
+      "reset": 179,
+      "max_resets": "10 per month"
+     },
+     "options": [
+      {
+       "consistency": 0.3,
+       "price": 229,
+       "reset": 157,
+       "payout_cap": 3500
+      },
+      {
+       "consistency": 0.4,
+       "price": 265,
+       "reset": 179,
+       "payout_cap": 3500
+      },
+      {
+       "consistency": 0.5,
+       "price": 329,
+       "reset": 227,
+       "payout_cap": 3000
+      }
+     ],
+     "funded": {
+      "start": "New balance $100,000, floor $97,000",
+      "loss": {
+       "amount": 3000,
+       "type": "eod",
+       "locks_at": 100,
+       "counts_open_losses": true
+      },
+      "daily_loss": null,
+      "scaling": [
+       {
+        "below_profit": 1500,
+        "nq": 3,
+        "mnq": 30
+       },
+       {
+        "below_profit": 2000,
+        "nq": 4,
+        "mnq": 40
+       },
+       {
+        "below_profit": 3000,
+        "nq": 5,
+        "mnq": 50
+       },
+       {
+        "below_profit": null,
+        "nq": 8,
+        "mnq": 80
+       }
+      ],
+      "payout": {
+       "split": 0.9,
+       "first_tier": null,
+       "min_days": 5,
+       "day_min_profit": 200,
+       "consistency": null,
+       "consistency_basis": "",
+       "min": 250,
+       "cap": 3500,
+       "cap_list": null,
+       "share_of_profit": 0.5,
+       "buffer": 0,
+       "max_payouts": null,
+       "wait_days": null,
+       "floor_after": "Goes to start + $100 as soon as a payout is requested (or once the end-of-day profit reaches the drawdown + $100), then never moves again. The payout is taken off the balance, so the room left shrinks by the same amount.",
+       "cycle_profit_multiple": null,
+       "cycle_must_be_positive": true
+      },
+      "ends": "No fixed end. The firm may move the trader to a live account, usually considered after 3 approved payouts on one account or 10 in total; its own decision."
+     },
+     "notes": "The path (Daily or Flex) is chosen after passing and is final. options = the consistency rule picked at checkout. The 3 minimum days follow from the 40% rule; with 30% it works out at 4 days, with 50% at 2. Contract limit rises the next trading day after the end-of-day profit is reached and is kept afterwards.",
+     "sources": {
+      "rules": [
+       "https://tradeify.co/",
+       "https://tradeify.co/post/prop-firm-payout-rules-every-funded-trader-should-know",
+       "https://tradeify.co/education/maximum-drawdown",
+       "https://help.tradeify.co/en/articles/12853966-select-flex-and-select-daily-payout-policies"
+      ],
+      "fees": [
+       "https://tradeify.co/",
+       "https://help.tradeify.co/en/articles/14369021-tradeify-pricing-reference"
+      ],
+      "payout": [
+       "https://tradeify.co/",
+       "https://tradeify.co/post/prop-firm-payout-rules-every-funded-trader-should-know",
+       "https://help.tradeify.co/en/articles/12853966-select-flex-and-select-daily-payout-policies"
+      ]
+     },
+     "evidence": {
+      "read_directly": [
+       "target",
+       "loss",
+       "daily_loss",
+       "consistency",
+       "max_contracts",
+       "fees",
+       "funded.loss",
+       "funded.daily_loss",
+       "payout.split",
+       "payout.cap",
+       "payout.min_days",
+       "payout.day_min_profit",
+       "payout.share_of_profit"
+      ],
+      "search_excerpt_only": [
+       "funded.scaling",
+       "payout.min"
+      ]
+     },
+     "flags": [
+      "Help-centre pages answered with a bot check and were not opened. The values under evidence.search_excerpt_only come from search excerpts of those official pages: confirm them there before relying on them.",
+      "Reset fee: pricing panel $179, help-centre price list (excerpt) $169.",
+      "Older firm articles show other payout caps; those belong to accounts bought before 2026-09-01."
+     ],
+     "ready": false,
+     "complete": true
+    },
+    {
+     "id": "tradeify-select-daily-150k",
+     "plan": "Select Daily",
+     "size": 150000,
+     "kind": "evaluation",
+     "steps": [
+      {
+       "target": 9000,
+       "min_days": 3,
+       "consistency": 0.4,
+       "consistency_basis": "share of total profit so far",
+       "max_calendar_days": null
+      }
+     ],
+     "loss": {
+      "amount": 4500,
+      "type": "eod",
+      "locks_at": null,
+      "counts_open_losses": true
+     },
+     "daily_loss": null,
+     "max_contracts": {
+      "nq": 12,
+      "mnq": 120
+     },
+     "fees": {
+      "price": 369,
+      "billing": "once",
+      "activation": 0,
+      "reset": 253,
+      "max_resets": "10 per month"
+     },
+     "options": [
+      {
+       "consistency": 0.3,
+       "price": 319,
+       "reset": 219,
+       "payout_cap": 2500
+      },
+      {
+       "consistency": 0.4,
+       "price": 369,
+       "reset": 253,
+       "payout_cap": 2500
+      },
+      {
+       "consistency": 0.5,
+       "price": 459,
+       "reset": 319,
+       "payout_cap": 2500
+      }
+     ],
+     "funded": {
+      "start": "New balance $150,000, floor $146,500",
+      "loss": {
+       "amount": 3500,
+       "type": "eod",
+       "locks_at": 100,
+       "counts_open_losses": true
+      },
+      "daily_loss": {
+       "amount": 1750,
+       "type": "soft"
+      },
+      "scaling": [
+       {
+        "below_profit": 1500,
+        "nq": 3,
+        "mnq": 30
+       },
+       {
+        "below_profit": 2000,
+        "nq": 4,
+        "mnq": 40
+       },
+       {
+        "below_profit": 3000,
+        "nq": 5,
+        "mnq": 50
+       },
+       {
+        "below_profit": 4500,
+        "nq": 8,
+        "mnq": 80
+       },
+       {
+        "below_profit": null,
+        "nq": 12,
+        "mnq": 120
+       }
+      ],
+      "payout": {
+       "split": 0.9,
+       "first_tier": null,
+       "min_days": null,
+       "day_min_profit": null,
+       "consistency": null,
+       "consistency_basis": "",
+       "min": 250,
+       "cap": 2500,
+       "cap_list": null,
+       "share_of_profit": null,
+       "buffer": 3600,
+       "max_payouts": null,
+       "wait_days": 1,
+       "floor_after": "Goes to start + $100 as soon as a payout is requested (or once the end-of-day profit reaches the drawdown + $100), then never moves again. The payout is taken off the balance, so the room left shrinks by the same amount.",
+       "cycle_profit_multiple": 2,
+       "cycle_must_be_positive": true
+      },
+      "ends": "No fixed end. The firm may move the trader to a live account, usually considered after 3 approved payouts on one account or 10 in total; its own decision."
+     },
+     "notes": "The path (Daily or Flex) is chosen after passing and is final. options = the consistency rule picked at checkout. The 3 minimum days follow from the 40% rule; with 30% it works out at 4 days, with 50% at 2. Contract limit rises the next trading day after the end-of-day profit is reached and is kept afterwards.",
+     "sources": {
+      "rules": [
+       "https://tradeify.co/",
+       "https://tradeify.co/post/prop-firm-payout-rules-every-funded-trader-should-know",
+       "https://tradeify.co/education/maximum-drawdown",
+       "https://help.tradeify.co/en/articles/12853966-select-flex-and-select-daily-payout-policies"
+      ],
+      "fees": [
+       "https://tradeify.co/",
+       "https://help.tradeify.co/en/articles/14369021-tradeify-pricing-reference"
+      ],
+      "payout": [
+       "https://tradeify.co/",
+       "https://tradeify.co/post/prop-firm-payout-rules-every-funded-trader-should-know",
+       "https://help.tradeify.co/en/articles/12853966-select-flex-and-select-daily-payout-policies"
+      ]
+     },
+     "evidence": {
+      "read_directly": [
+       "target",
+       "loss",
+       "daily_loss",
+       "consistency",
+       "max_contracts",
+       "fees",
+       "funded.loss",
+       "funded.daily_loss",
+       "payout.split",
+       "payout.cap",
+       "payout.buffer",
+       "payout.min",
+       "payout.cycle_profit_multiple"
+      ],
+      "search_excerpt_only": [
+       "funded.scaling"
+      ]
+     },
+     "flags": [
+      "Help-centre pages answered with a bot check and were not opened. The values under evidence.search_excerpt_only come from search excerpts of those official pages: confirm them there before relying on them.",
+      "Reset fee: pricing panel $253, help-centre price list (excerpt) $239.",
+      "Payout size: one article says up to 2x the profit of the current cycle, another 2x the profit above the buffer. The first wording is also the help centre's (excerpt).",
+      "Older firm articles show other payout caps; those belong to accounts bought before 2026-09-01."
+     ],
+     "ready": false,
+     "complete": true
+    },
+    {
+     "id": "tradeify-select-flex-150k",
+     "plan": "Select Flex",
+     "size": 150000,
+     "kind": "evaluation",
+     "steps": [
+      {
+       "target": 9000,
+       "min_days": 3,
+       "consistency": 0.4,
+       "consistency_basis": "share of total profit so far",
+       "max_calendar_days": null
+      }
+     ],
+     "loss": {
+      "amount": 4500,
+      "type": "eod",
+      "locks_at": null,
+      "counts_open_losses": true
+     },
+     "daily_loss": null,
+     "max_contracts": {
+      "nq": 12,
+      "mnq": 120
+     },
+     "fees": {
+      "price": 369,
+      "billing": "once",
+      "activation": 0,
+      "reset": 253,
+      "max_resets": "10 per month"
+     },
+     "options": [
+      {
+       "consistency": 0.3,
+       "price": 319,
+       "reset": 219,
+       "payout_cap": 4500
+      },
+      {
+       "consistency": 0.4,
+       "price": 369,
+       "reset": 253,
+       "payout_cap": 4500
+      },
+      {
+       "consistency": 0.5,
+       "price": 459,
+       "reset": 319,
+       "payout_cap": 4000
+      }
+     ],
+     "funded": {
+      "start": "New balance $150,000, floor $145,500",
+      "loss": {
+       "amount": 4500,
+       "type": "eod",
+       "locks_at": 100,
+       "counts_open_losses": true
+      },
+      "daily_loss": null,
+      "scaling": [
+       {
+        "below_profit": 1500,
+        "nq": 3,
+        "mnq": 30
+       },
+       {
+        "below_profit": 2000,
+        "nq": 4,
+        "mnq": 40
+       },
+       {
+        "below_profit": 3000,
+        "nq": 5,
+        "mnq": 50
+       },
+       {
+        "below_profit": 4500,
+        "nq": 8,
+        "mnq": 80
+       },
+       {
+        "below_profit": null,
+        "nq": 12,
+        "mnq": 120
+       }
+      ],
+      "payout": {
+       "split": 0.9,
+       "first_tier": null,
+       "min_days": 5,
+       "day_min_profit": 250,
+       "consistency": null,
+       "consistency_basis": "",
+       "min": 250,
+       "cap": 4500,
+       "cap_list": null,
+       "share_of_profit": 0.5,
+       "buffer": 0,
+       "max_payouts": null,
+       "wait_days": null,
+       "floor_after": "Goes to start + $100 as soon as a payout is requested (or once the end-of-day profit reaches the drawdown + $100), then never moves again. The payout is taken off the balance, so the room left shrinks by the same amount.",
+       "cycle_profit_multiple": null,
+       "cycle_must_be_positive": true
+      },
+      "ends": "No fixed end. The firm may move the trader to a live account, usually considered after 3 approved payouts on one account or 10 in total; its own decision."
+     },
+     "notes": "The path (Daily or Flex) is chosen after passing and is final. options = the consistency rule picked at checkout. The 3 minimum days follow from the 40% rule; with 30% it works out at 4 days, with 50% at 2. Contract limit rises the next trading day after the end-of-day profit is reached and is kept afterwards.",
+     "sources": {
+      "rules": [
+       "https://tradeify.co/",
+       "https://tradeify.co/post/prop-firm-payout-rules-every-funded-trader-should-know",
+       "https://tradeify.co/education/maximum-drawdown",
+       "https://help.tradeify.co/en/articles/12853966-select-flex-and-select-daily-payout-policies"
+      ],
+      "fees": [
+       "https://tradeify.co/",
+       "https://help.tradeify.co/en/articles/14369021-tradeify-pricing-reference"
+      ],
+      "payout": [
+       "https://tradeify.co/",
+       "https://tradeify.co/post/prop-firm-payout-rules-every-funded-trader-should-know",
+       "https://help.tradeify.co/en/articles/12853966-select-flex-and-select-daily-payout-policies"
+      ]
+     },
+     "evidence": {
+      "read_directly": [
+       "target",
+       "loss",
+       "daily_loss",
+       "consistency",
+       "max_contracts",
+       "fees",
+       "funded.loss",
+       "funded.daily_loss",
+       "payout.split",
+       "payout.cap",
+       "payout.min_days",
+       "payout.day_min_profit",
+       "payout.share_of_profit"
+      ],
+      "search_excerpt_only": [
+       "funded.scaling",
+       "payout.min"
+      ]
+     },
+     "flags": [
+      "Help-centre pages answered with a bot check and were not opened. The values under evidence.search_excerpt_only come from search excerpts of those official pages: confirm them there before relying on them.",
+      "Reset fee: pricing panel $253, help-centre price list (excerpt) $239.",
+      "Older firm articles show other payout caps; those belong to accounts bought before 2026-09-01."
+     ],
+     "ready": false,
+     "complete": true
+    },
+    {
+     "id": "tradeify-select-daily-300k",
+     "plan": "Select Daily",
+     "size": 300000,
+     "kind": "evaluation",
+     "steps": [
+      {
+       "target": 14000,
+       "min_days": 3,
+       "consistency": 0.4,
+       "consistency_basis": "share of total profit so far",
+       "max_calendar_days": null
+      }
+     ],
+     "loss": {
+      "amount": 8000,
+      "type": "eod",
+      "locks_at": null,
+      "counts_open_losses": true
+     },
+     "daily_loss": {
+      "amount": 4000,
+      "type": null
+     },
+     "max_contracts": {
+      "nq": 16,
+      "mnq": 160
+     },
+     "fees": {
+      "price": 525,
+      "billing": "once",
+      "activation": 0,
+      "reset": null,
+      "max_resets": 0
+     },
+     "options": [
+      {
+       "consistency": 0.3,
+       "price": 449,
+       "reset": null,
+       "payout_cap": 4000
+      },
+      {
+       "consistency": 0.4,
+       "price": 525,
+       "reset": null,
+       "payout_cap": 4000
+      },
+      {
+       "consistency": 0.5,
+       "price": 629,
+       "reset": null,
+       "payout_cap": 4000
+      }
+     ],
+     "funded": {
+      "start": "New balance $300,000, floor $294,000",
+      "loss": {
+       "amount": 6000,
+       "type": "eod",
+       "locks_at": 100,
+       "counts_open_losses": true
+      },
+      "daily_loss": {
+       "amount": 3000,
+       "type": "soft"
+      },
+      "scaling": [
+       {
+        "below_profit": 1500,
+        "nq": 3,
+        "mnq": 30
+       },
+       {
+        "below_profit": 3000,
+        "nq": 4,
+        "mnq": 40
+       },
+       {
+        "below_profit": 5000,
+        "nq": 6,
+        "mnq": 60
+       },
+       {
+        "below_profit": 7000,
+        "nq": 10,
+        "mnq": 100
+       },
+       {
+        "below_profit": null,
+        "nq": 16,
+        "mnq": 160
+       }
+      ],
+      "payout": {
+       "split": 0.9,
+       "first_tier": null,
+       "min_days": null,
+       "day_min_profit": null,
+       "consistency": null,
+       "consistency_basis": "",
+       "min": null,
+       "cap": 4000,
+       "cap_list": null,
+       "share_of_profit": null,
+       "buffer": 6100,
+       "max_payouts": null,
+       "wait_days": 1,
+       "floor_after": "Goes to start + $100 as soon as a payout is requested (or once the end-of-day profit reaches the drawdown + $100), then never moves again. The payout is taken off the balance, so the room left shrinks by the same amount.",
+       "cycle_profit_multiple": 2,
+       "cycle_must_be_positive": true
+      },
+      "ends": "No fixed end. The firm may move the trader to a live account, usually considered after 3 approved payouts on one account or 10 in total; its own decision."
+     },
+     "notes": "The path (Daily or Flex) is chosen after passing and is final. options = the consistency rule picked at checkout. The 3 minimum days follow from the 40% rule; with 30% it works out at 4 days, with 50% at 2. Contract limit rises the next trading day after the end-of-day profit is reached and is kept afterwards.",
+     "sources": {
+      "rules": [
+       "https://tradeify.co/",
+       "https://tradeify.co/post/prop-firm-payout-rules-every-funded-trader-should-know",
+       "https://tradeify.co/education/maximum-drawdown",
+       "https://help.tradeify.co/en/articles/17845238-300k-select-account-permanent-plan"
+      ],
+      "fees": [
+       "https://tradeify.co/",
+       "https://help.tradeify.co/en/articles/14369021-tradeify-pricing-reference"
+      ],
+      "payout": [
+       "https://tradeify.co/",
+       "https://tradeify.co/post/prop-firm-payout-rules-every-funded-trader-should-know",
+       "https://help.tradeify.co/en/articles/17845238-300k-select-account-permanent-plan"
+      ]
+     },
+     "evidence": {
+      "read_directly": [
+       "target",
+       "loss",
+       "daily_loss",
+       "consistency",
+       "max_contracts",
+       "fees",
+       "funded.loss",
+       "funded.daily_loss",
+       "payout.split",
+       "payout.cap"
+      ],
+      "search_excerpt_only": [
+       "funded.scaling",
+       "payout.buffer",
+       "payout.cycle_profit_multiple"
+      ]
+     },
+     "flags": [
+      "Help-centre pages answered with a bot check and were not opened. The values under evidence.search_excerpt_only come from search excerpts of those official pages: confirm them there before relying on them.",
+      "Price: pricing panel $525, help-centre price list (excerpt) $570.",
+      "Evaluation daily loss limit $4,000 is on the pricing panel; whether it only pauses or fails the account was not read, so type is set to null.",
+      "Minimum payout for 300K not found.",
+      "Payout size: one article says up to 2x the profit of the current cycle, another 2x the profit above the buffer. The first wording is also the help centre's (excerpt)."
+     ],
+     "ready": false,
+     "complete": false
+    },
+    {
+     "id": "tradeify-select-flex-300k",
+     "plan": "Select Flex",
+     "size": 300000,
+     "kind": "evaluation",
+     "steps": [
+      {
+       "target": 14000,
+       "min_days": 3,
+       "consistency": 0.4,
+       "consistency_basis": "share of total profit so far",
+       "max_calendar_days": null
+      }
+     ],
+     "loss": {
+      "amount": 8000,
+      "type": "eod",
+      "locks_at": null,
+      "counts_open_losses": true
+     },
+     "daily_loss": {
+      "amount": 4000,
+      "type": null
+     },
+     "max_contracts": {
+      "nq": 16,
+      "mnq": 160
+     },
+     "fees": {
+      "price": 525,
+      "billing": "once",
+      "activation": 0,
+      "reset": null,
+      "max_resets": 0
+     },
+     "options": [
+      {
+       "consistency": 0.3,
+       "price": 449,
+       "reset": null,
+       "payout_cap": 10000
+      },
+      {
+       "consistency": 0.4,
+       "price": 525,
+       "reset": null,
+       "payout_cap": 10000
+      },
+      {
+       "consistency": 0.5,
+       "price": 629,
+       "reset": null,
+       "payout_cap": 10000
+      }
+     ],
+     "funded": {
+      "start": "New balance $300,000, floor $292,000",
+      "loss": {
+       "amount": 8000,
+       "type": "eod",
+       "locks_at": 100,
+       "counts_open_losses": true
+      },
+      "daily_loss": {
+       "amount": 4000,
+       "type": null
+      },
+      "scaling": [
+       {
+        "below_profit": 1500,
+        "nq": 3,
+        "mnq": 30
+       },
+       {
+        "below_profit": 3000,
+        "nq": 4,
+        "mnq": 40
+       },
+       {
+        "below_profit": 5000,
+        "nq": 6,
+        "mnq": 60
+       },
+       {
+        "below_profit": 7000,
+        "nq": 10,
+        "mnq": 100
+       },
+       {
+        "below_profit": null,
+        "nq": 16,
+        "mnq": 160
+       }
+      ],
+      "payout": {
+       "split": 0.9,
+       "first_tier": null,
+       "min_days": 5,
+       "day_min_profit": 750,
+       "consistency": null,
+       "consistency_basis": "",
+       "min": null,
+       "cap": 10000,
+       "cap_list": null,
+       "share_of_profit": 0.5,
+       "buffer": 0,
+       "max_payouts": null,
+       "wait_days": null,
+       "floor_after": "Goes to start + $100 as soon as a payout is requested (or once the end-of-day profit reaches the drawdown + $100), then never moves again. The payout is taken off the balance, so the room left shrinks by the same amount.",
+       "cycle_profit_multiple": null,
+       "cycle_must_be_positive": true
+      },
+      "ends": "No fixed end. The firm may move the trader to a live account, usually considered after 3 approved payouts on one account or 10 in total; its own decision."
+     },
+     "notes": "The path (Daily or Flex) is chosen after passing and is final. options = the consistency rule picked at checkout. The 3 minimum days follow from the 40% rule; with 30% it works out at 4 days, with 50% at 2. Contract limit rises the next trading day after the end-of-day profit is reached and is kept afterwards.",
+     "sources": {
+      "rules": [
+       "https://tradeify.co/",
+       "https://tradeify.co/post/prop-firm-payout-rules-every-funded-trader-should-know",
+       "https://tradeify.co/education/maximum-drawdown",
+       "https://help.tradeify.co/en/articles/17845238-300k-select-account-permanent-plan"
+      ],
+      "fees": [
+       "https://tradeify.co/",
+       "https://help.tradeify.co/en/articles/14369021-tradeify-pricing-reference"
+      ],
+      "payout": [
+       "https://tradeify.co/",
+       "https://tradeify.co/post/prop-firm-payout-rules-every-funded-trader-should-know",
+       "https://help.tradeify.co/en/articles/17845238-300k-select-account-permanent-plan"
+      ]
+     },
+     "evidence": {
+      "read_directly": [
+       "target",
+       "loss",
+       "daily_loss",
+       "consistency",
+       "max_contracts",
+       "fees",
+       "funded.loss",
+       "funded.daily_loss",
+       "payout.split",
+       "payout.cap",
+       "payout.min_days",
+       "payout.share_of_profit"
+      ],
+      "search_excerpt_only": [
+       "funded.scaling",
+       "payout.day_min_profit"
+      ]
+     },
+     "flags": [
+      "Help-centre pages answered with a bot check and were not opened. The values under evidence.search_excerpt_only come from search excerpts of those official pages: confirm them there before relying on them.",
+      "Price: pricing panel $525, help-centre price list (excerpt) $570.",
+      "Evaluation daily loss limit $4,000 is on the pricing panel; whether it only pauses or fails the account was not read, so type is set to null.",
+      "Minimum payout for 300K not found.",
+      "Flex daily loss limit: pricing panel says $4,000, help-centre 300K article (excerpt) says none."
+     ],
+     "ready": false,
+     "complete": false
+    },
+    {
+     "id": "tradeify-lightning-25k",
+     "plan": "Lightning Funded",
+     "size": 25000,
+     "kind": "instant",
+     "steps": [],
+     "loss": {
+      "amount": 1000,
+      "type": "eod",
+      "locks_at": 100,
+      "counts_open_losses": true
+     },
+     "daily_loss": null,
+     "max_contracts": {
+      "nq": 1,
+      "mnq": 10
+     },
+     "fees": {
+      "price": 345,
+      "billing": "once",
+      "activation": 0,
+      "reset": null,
+      "max_resets": 0
+     },
+     "funded": {
+      "start": "Starts funded: balance $25,000, floor $24,000",
+      "loss": {
+       "amount": 1000,
+       "type": "eod",
+       "locks_at": 100,
+       "counts_open_losses": true
+      },
+      "daily_loss": null,
+      "scaling": null,
+      "payout": {
+       "split": 0.9,
+       "first_tier": null,
+       "min_days": null,
+       "day_min_profit": null,
+       "consistency": 0.2,
+       "consistency_list": [
+        0.2,
+        0.25,
+        0.3
+       ],
+       "consistency_basis": "best day / profit since the last payout; payout 1, 2, 3 and later",
+       "profit_goal_list": [
+        1500,
+        1000
+       ],
+       "min": 1000,
+       "cap": 1000,
+       "cap_list": [
+        1000
+       ],
+       "share_of_profit": null,
+       "buffer": 0,
+       "max_payouts": null,
+       "wait_days": 5,
+       "floor_after": "Goes to start + $100 as soon as a payout is requested (or once the end-of-day profit reaches the drawdown + $100), then never moves again. The payout is taken off the balance, so the room left shrinks by the same amount."
+      },
+      "ends": "No fixed end. The firm may move the trader to a live account, usually considered after 3 approved payouts on one account or 10 in total; its own decision."
+     },
+     "notes": "No evaluation. A payout needs a fresh profit goal since the last payout (profit_goal_list: first, then every later one). The last entry of each list applies to all later payouts. The daily limit only pauses trading until the next session and rises to the drawdown amount at 6% profit.",
+     "sources": {
+      "rules": [
+       "https://tradeify.co/",
+       "https://tradeify.co/education/maximum-drawdown",
+       "https://help.tradeify.co/en/articles/10495938-lightning-funded-accounts",
+       "https://help.tradeify.co/en/articles/10495897-rules-trailing-max-drawdowns"
+      ],
+      "fees": [
+       "https://tradeify.co/"
+      ],
+      "payout": [
+       "https://tradeify.co/post/prop-firm-payout-rules-every-funded-trader-should-know",
+       "https://help.tradeify.co/en/articles/10495932-lightning-funded-account-payout-policy"
+      ]
+     },
+     "evidence": {
+      "read_directly": [
+       "loss",
+       "daily_loss",
+       "max_contracts",
+       "fees.price",
+       "payout.split",
+       "payout.consistency_list",
+       "payout.min",
+       "payout.wait_days"
+      ],
+      "search_excerpt_only": [
+       "payout.cap_list",
+       "fees.reset",
+       "payout.profit_goal_list"
+      ]
+     },
+     "flags": [
+      "Help-centre pages answered with a bot check and were not opened. The values under evidence.search_excerpt_only come from search excerpts of those official pages: confirm them there before relying on them.",
+      "Payout rhythm: the firm says every 5 days, the help centre (excerpt) says no minimum number of trading days. Whether that means 5 calendar or trading days was not read."
+     ],
+     "ready": false,
+     "complete": true
+    },
+    {
+     "id": "tradeify-lightning-50k",
+     "plan": "Lightning Funded",
+     "size": 50000,
+     "kind": "instant",
+     "steps": [],
+     "loss": {
+      "amount": 2000,
+      "type": "eod",
+      "locks_at": 100,
+      "counts_open_losses": true
+     },
+     "daily_loss": {
+      "amount": 1250,
+      "type": "soft",
+      "raised_at_profit": 3000.0,
+      "raised_to": 2000
+     },
+     "max_contracts": {
+      "nq": 4,
+      "mnq": 40
+     },
+     "fees": {
+      "price": 492,
+      "billing": "once",
+      "activation": 0,
+      "reset": null,
+      "max_resets": 0
+     },
+     "funded": {
+      "start": "Starts funded: balance $50,000, floor $48,000",
+      "loss": {
+       "amount": 2000,
+       "type": "eod",
+       "locks_at": 100,
+       "counts_open_losses": true
+      },
+      "daily_loss": {
+       "amount": 1250,
+       "type": "soft",
+       "raised_at_profit": 3000.0,
+       "raised_to": 2000
+      },
+      "scaling": null,
+      "payout": {
+       "split": 0.9,
+       "first_tier": null,
+       "min_days": null,
+       "day_min_profit": null,
+       "consistency": 0.2,
+       "consistency_list": [
+        0.2,
+        0.25,
+        0.3
+       ],
+       "consistency_basis": "best day / profit since the last payout; payout 1, 2, 3 and later",
+       "profit_goal_list": [
+        3000,
+        2000
+       ],
+       "min": 1000,
+       "cap": 2000,
+       "cap_list": [
+        2000,
+        2000,
+        2000,
+        2500
+       ],
+       "share_of_profit": null,
+       "buffer": 0,
+       "max_payouts": null,
+       "wait_days": 5,
+       "floor_after": "Goes to start + $100 as soon as a payout is requested (or once the end-of-day profit reaches the drawdown + $100), then never moves again. The payout is taken off the balance, so the room left shrinks by the same amount."
+      },
+      "ends": "No fixed end. The firm may move the trader to a live account, usually considered after 3 approved payouts on one account or 10 in total; its own decision."
+     },
+     "notes": "No evaluation. A payout needs a fresh profit goal since the last payout (profit_goal_list: first, then every later one). The last entry of each list applies to all later payouts. The daily limit only pauses trading until the next session and rises to the drawdown amount at 6% profit.",
+     "sources": {
+      "rules": [
+       "https://tradeify.co/",
+       "https://tradeify.co/education/maximum-drawdown",
+       "https://help.tradeify.co/en/articles/10495938-lightning-funded-accounts",
+       "https://help.tradeify.co/en/articles/10495897-rules-trailing-max-drawdowns"
+      ],
+      "fees": [
+       "https://tradeify.co/"
+      ],
+      "payout": [
+       "https://tradeify.co/post/prop-firm-payout-rules-every-funded-trader-should-know",
+       "https://help.tradeify.co/en/articles/10495932-lightning-funded-account-payout-policy"
+      ]
+     },
+     "evidence": {
+      "read_directly": [
+       "loss",
+       "daily_loss",
+       "max_contracts",
+       "fees.price",
+       "payout.split",
+       "payout.consistency_list",
+       "payout.min",
+       "payout.wait_days",
+       "payout.profit_goal_list"
+      ],
+      "search_excerpt_only": [
+       "payout.cap_list",
+       "fees.reset"
+      ]
+     },
+     "flags": [
+      "Help-centre pages answered with a bot check and were not opened. The values under evidence.search_excerpt_only come from search excerpts of those official pages: confirm them there before relying on them.",
+      "Payout rhythm: the firm says every 5 days, the help centre (excerpt) says no minimum number of trading days. Whether that means 5 calendar or trading days was not read."
+     ],
+     "ready": false,
+     "complete": true
+    },
+    {
+     "id": "tradeify-lightning-100k",
+     "plan": "Lightning Funded",
+     "size": 100000,
+     "kind": "instant",
+     "steps": [],
+     "loss": {
+      "amount": 3500,
+      "type": "eod",
+      "locks_at": 100,
+      "counts_open_losses": true
+     },
+     "daily_loss": {
+      "amount": 2250,
+      "type": "soft",
+      "raised_at_profit": 6000.0,
+      "raised_to": 3500
+     },
+     "max_contracts": {
+      "nq": 8,
+      "mnq": 80
+     },
+     "fees": {
+      "price": 660,
+      "billing": "once",
+      "activation": 0,
+      "reset": null,
+      "max_resets": 0
+     },
+     "funded": {
+      "start": "Starts funded: balance $100,000, floor $96,500",
+      "loss": {
+       "amount": 3500,
+       "type": "eod",
+       "locks_at": 100,
+       "counts_open_losses": true
+      },
+      "daily_loss": {
+       "amount": 2250,
+       "type": "soft",
+       "raised_at_profit": 6000.0,
+       "raised_to": 3500
+      },
+      "scaling": null,
+      "payout": {
+       "split": 0.9,
+       "first_tier": null,
+       "min_days": null,
+       "day_min_profit": null,
+       "consistency": 0.2,
+       "consistency_list": [
+        0.2,
+        0.25,
+        0.3
+       ],
+       "consistency_basis": "best day / profit since the last payout; payout 1, 2, 3 and later",
+       "profit_goal_list": [
+        6000,
+        3500
+       ],
+       "min": 1000,
+       "cap": 2500,
+       "cap_list": [
+        2500,
+        2500,
+        2500,
+        3000
+       ],
+       "share_of_profit": null,
+       "buffer": 0,
+       "max_payouts": null,
+       "wait_days": 5,
+       "floor_after": "Goes to start + $100 as soon as a payout is requested (or once the end-of-day profit reaches the drawdown + $100), then never moves again. The payout is taken off the balance, so the room left shrinks by the same amount."
+      },
+      "ends": "No fixed end. The firm may move the trader to a live account, usually considered after 3 approved payouts on one account or 10 in total; its own decision."
+     },
+     "notes": "No evaluation. A payout needs a fresh profit goal since the last payout (profit_goal_list: first, then every later one). The last entry of each list applies to all later payouts. The daily limit only pauses trading until the next session and rises to the drawdown amount at 6% profit.",
+     "sources": {
+      "rules": [
+       "https://tradeify.co/",
+       "https://tradeify.co/education/maximum-drawdown",
+       "https://help.tradeify.co/en/articles/10495938-lightning-funded-accounts",
+       "https://help.tradeify.co/en/articles/10495897-rules-trailing-max-drawdowns"
+      ],
+      "fees": [
+       "https://tradeify.co/"
+      ],
+      "payout": [
+       "https://tradeify.co/post/prop-firm-payout-rules-every-funded-trader-should-know",
+       "https://help.tradeify.co/en/articles/10495932-lightning-funded-account-payout-policy"
+      ]
+     },
+     "evidence": {
+      "read_directly": [
+       "loss",
+       "daily_loss",
+       "max_contracts",
+       "fees.price",
+       "payout.split",
+       "payout.consistency_list",
+       "payout.min",
+       "payout.wait_days"
+      ],
+      "search_excerpt_only": [
+       "payout.cap_list",
+       "fees.reset",
+       "payout.profit_goal_list"
+      ]
+     },
+     "flags": [
+      "Help-centre pages answered with a bot check and were not opened. The values under evidence.search_excerpt_only come from search excerpts of those official pages: confirm them there before relying on them.",
+      "Older firm article says $4,000 drawdown and $2,500 daily limit; the pricing panel shows the version sold since 2026-11-23.",
+      "Payout rhythm: the firm says every 5 days, the help centre (excerpt) says no minimum number of trading days. Whether that means 5 calendar or trading days was not read."
+     ],
+     "ready": false,
+     "complete": true
+    },
+    {
+     "id": "tradeify-lightning-150k",
+     "plan": "Lightning Funded",
+     "size": 150000,
+     "kind": "instant",
+     "steps": [],
+     "loss": {
+      "amount": 5250,
+      "type": "eod",
+      "locks_at": 100,
+      "counts_open_losses": true
+     },
+     "daily_loss": {
+      "amount": 3000,
+      "type": "soft",
+      "raised_at_profit": 9000.0,
+      "raised_to": 5250
+     },
+     "max_contracts": {
+      "nq": 12,
+      "mnq": 120
+     },
+     "fees": {
+      "price": 796,
+      "billing": "once",
+      "activation": 0,
+      "reset": null,
+      "max_resets": 0
+     },
+     "funded": {
+      "start": "Starts funded: balance $150,000, floor $144,750",
+      "loss": {
+       "amount": 5250,
+       "type": "eod",
+       "locks_at": 100,
+       "counts_open_losses": true
+      },
+      "daily_loss": {
+       "amount": 3000,
+       "type": "soft",
+       "raised_at_profit": 9000.0,
+       "raised_to": 5250
+      },
+      "scaling": null,
+      "payout": {
+       "split": 0.9,
+       "first_tier": null,
+       "min_days": null,
+       "day_min_profit": null,
+       "consistency": 0.2,
+       "consistency_list": [
+        0.2,
+        0.25,
+        0.3
+       ],
+       "consistency_basis": "best day / profit since the last payout; payout 1, 2, 3 and later",
+       "profit_goal_list": [
+        9000,
+        4500
+       ],
+       "min": 1000,
+       "cap": 3000,
+       "cap_list": [
+        3000,
+        3000,
+        3000,
+        3500
+       ],
+       "share_of_profit": null,
+       "buffer": 0,
+       "max_payouts": null,
+       "wait_days": 5,
+       "floor_after": "Goes to start + $100 as soon as a payout is requested (or once the end-of-day profit reaches the drawdown + $100), then never moves again. The payout is taken off the balance, so the room left shrinks by the same amount."
+      },
+      "ends": "No fixed end. The firm may move the trader to a live account, usually considered after 3 approved payouts on one account or 10 in total; its own decision."
+     },
+     "notes": "No evaluation. A payout needs a fresh profit goal since the last payout (profit_goal_list: first, then every later one). The last entry of each list applies to all later payouts. The daily limit only pauses trading until the next session and rises to the drawdown amount at 6% profit.",
+     "sources": {
+      "rules": [
+       "https://tradeify.co/",
+       "https://tradeify.co/education/maximum-drawdown",
+       "https://help.tradeify.co/en/articles/10495938-lightning-funded-accounts",
+       "https://help.tradeify.co/en/articles/10495897-rules-trailing-max-drawdowns"
+      ],
+      "fees": [
+       "https://tradeify.co/"
+      ],
+      "payout": [
+       "https://tradeify.co/post/prop-firm-payout-rules-every-funded-trader-should-know",
+       "https://help.tradeify.co/en/articles/10495932-lightning-funded-account-payout-policy"
+      ]
+     },
+     "evidence": {
+      "read_directly": [
+       "loss",
+       "daily_loss",
+       "max_contracts",
+       "fees.price",
+       "payout.split",
+       "payout.consistency_list",
+       "payout.min",
+       "payout.wait_days"
+      ],
+      "search_excerpt_only": [
+       "payout.cap_list",
+       "fees.reset",
+       "payout.profit_goal_list"
+      ]
+     },
+     "flags": [
+      "Help-centre pages answered with a bot check and were not opened. The values under evidence.search_excerpt_only come from search excerpts of those official pages: confirm them there before relying on them.",
+      "Payout rhythm: the firm says every 5 days, the help centre (excerpt) says no minimum number of trading days. Whether that means 5 calendar or trading days was not read."
+     ],
+     "ready": false,
+     "complete": true
+    },
+    {
+     "id": "tradeify-growth-gauntlet-10k",
+     "plan": "Growth Gauntlet",
+     "size": 10000,
+     "kind": "evaluation",
+     "steps": [
+      {
+       "target": 1000,
+       "min_days": null,
+       "consistency": null,
+       "consistency_basis": null,
+       "max_calendar_days": null
+      }
+     ],
+     "loss": {
+      "amount": 600,
+      "type": "eod",
+      "locks_at": null,
+      "counts_open_losses": true
+     },
+     "daily_loss": {
+      "amount": 300,
+      "type": "soft"
+     },
+     "max_contracts": {
+      "nq": 0,
+      "mnq": 5
+     },
+     "fees": {
+      "price": 46,
+      "billing": "once",
+      "activation": 0,
+      "reset": null,
+      "max_resets": 0
+     },
+     "funded": {
+      "start": "New balance $10,000, floor $9,400",
+      "loss": {
+       "amount": 600,
+       "type": "eod",
+       "locks_at": 100,
+       "counts_open_losses": true
+      },
+      "daily_loss": {
+       "amount": 300,
+       "type": "soft",
+       "raised_at_profit": 600.0,
+       "raised_to": 600
+      },
+      "scaling": null,
+      "payout": {
+       "split": 0.9,
+       "first_tier": null,
+       "min_days": null,
+       "day_min_profit": null,
+       "consistency": 0.4,
+       "consistency_basis": "best day / profit since the last payout",
+       "min_profit_to_request": 1000,
+       "min": 100,
+       "cap": 500,
+       "cap_list": null,
+       "share_of_profit": null,
+       "buffer": 0,
+       "max_payouts": 5,
+       "wait_days": 3,
+       "floor_after": "Goes to start + $100 as soon as a payout is requested (or once the end-of-day profit reaches the drawdown + $100), then never moves again. The payout is taken off the balance, so the room left shrinks by the same amount."
+      },
+      "ends": "Closes with the 5th payout; what is left is lost and there is no live account."
+     },
+     "notes": "Can be passed in one day, no resets, no time limit. min_profit_to_request = profit the balance must show when a payout is asked for. The daily limit only pauses trading until the next session. Micros only: 5 MNQ, no NQ.",
+     "sources": {
+      "rules": [
+       "https://tradeify.co/",
+       "https://tradeify.co/education/maximum-drawdown",
+       "https://help.tradeify.co/en/articles/19080820-growth-gauntlet-faq"
+      ],
+      "fees": [
+       "https://tradeify.co/"
+      ],
+      "payout": [
+       "https://tradeify.co/",
+       "https://help.tradeify.co/en/articles/19080820-growth-gauntlet-faq"
+      ]
+     },
+     "evidence": {
+      "read_directly": [
+       "target",
+       "loss",
+       "daily_loss",
+       "max_contracts",
+       "fees",
+       "payout.split",
+       "payout.consistency",
+       "payout.min_profit_to_request",
+       "payout.min",
+       "payout.cap",
+       "payout.max_payouts"
+      ],
+      "search_excerpt_only": [
+       "payout.wait_days",
+       "funded.daily_loss.raised_to",
+       "floor lock on payout request for this plan"
+      ]
+     },
+     "flags": [
+      "Help-centre pages answered with a bot check and were not opened. The values under evidence.search_excerpt_only come from search excerpts of those official pages: confirm them there before relying on them.",
+      "Whether the payout balance is needed again for every later payout, and whether the balance may fall below it after one, was not read.",
+      "One older help page says there is no consistency rule at any stage; the pricing panel and the current FAQ (excerpt) say 40% for payouts."
+     ],
+     "ready": false,
+     "complete": true
+    },
+    {
+     "id": "tradeify-growth-gauntlet-25k",
+     "plan": "Growth Gauntlet",
+     "size": 25000,
+     "kind": "evaluation",
+     "steps": [
+      {
+       "target": 1500,
+       "min_days": null,
+       "consistency": null,
+       "consistency_basis": null,
+       "max_calendar_days": null
+      }
+     ],
+     "loss": {
+      "amount": 1000,
+      "type": "eod",
+      "locks_at": null,
+      "counts_open_losses": true
+     },
+     "daily_loss": {
+      "amount": 600,
+      "type": "soft"
+     },
+     "max_contracts": {
+      "nq": 1,
+      "mnq": 10
+     },
+     "fees": {
+      "price": 89,
+      "billing": "once",
+      "activation": 0,
+      "reset": null,
+      "max_resets": 0
+     },
+     "funded": {
+      "start": "New balance $25,000, floor $24,000",
+      "loss": {
+       "amount": 1000,
+       "type": "eod",
+       "locks_at": 100,
+       "counts_open_losses": true
+      },
+      "daily_loss": {
+       "amount": 600,
+       "type": "soft",
+       "raised_at_profit": 1500.0,
+       "raised_to": 1000
+      },
+      "scaling": null,
+      "payout": {
+       "split": 0.9,
+       "first_tier": null,
+       "min_days": null,
+       "day_min_profit": null,
+       "consistency": 0.4,
+       "consistency_basis": "best day / profit since the last payout",
+       "min_profit_to_request": 1500,
+       "min": 250,
+       "cap": 1000,
+       "cap_list": null,
+       "share_of_profit": null,
+       "buffer": 0,
+       "max_payouts": 5,
+       "wait_days": 3,
+       "floor_after": "Goes to start + $100 as soon as a payout is requested (or once the end-of-day profit reaches the drawdown + $100), then never moves again. The payout is taken off the balance, so the room left shrinks by the same amount."
+      },
+      "ends": "Closes with the 5th payout; what is left is lost and there is no live account."
+     },
+     "notes": "Can be passed in one day, no resets, no time limit. min_profit_to_request = profit the balance must show when a payout is asked for. The daily limit only pauses trading until the next session.",
+     "sources": {
+      "rules": [
+       "https://tradeify.co/",
+       "https://tradeify.co/education/maximum-drawdown",
+       "https://help.tradeify.co/en/articles/19080820-growth-gauntlet-faq"
+      ],
+      "fees": [
+       "https://tradeify.co/"
+      ],
+      "payout": [
+       "https://tradeify.co/",
+       "https://help.tradeify.co/en/articles/19080820-growth-gauntlet-faq"
+      ]
+     },
+     "evidence": {
+      "read_directly": [
+       "target",
+       "loss",
+       "daily_loss",
+       "max_contracts",
+       "fees",
+       "payout.split",
+       "payout.consistency",
+       "payout.min_profit_to_request",
+       "payout.min",
+       "payout.cap",
+       "payout.max_payouts"
+      ],
+      "search_excerpt_only": [
+       "payout.wait_days",
+       "funded.daily_loss.raised_to",
+       "floor lock on payout request for this plan"
+      ]
+     },
+     "flags": [
+      "Help-centre pages answered with a bot check and were not opened. The values under evidence.search_excerpt_only come from search excerpts of those official pages: confirm them there before relying on them.",
+      "Whether the payout balance is needed again for every later payout, and whether the balance may fall below it after one, was not read.",
+      "One older help page says there is no consistency rule at any stage; the pricing panel and the current FAQ (excerpt) say 40% for payouts."
+     ],
+     "ready": false,
+     "complete": true
+    },
+    {
+     "id": "tradeify-growth-gauntlet-50k",
+     "plan": "Growth Gauntlet",
+     "size": 50000,
+     "kind": "evaluation",
+     "steps": [
+      {
+       "target": 3000,
+       "min_days": null,
+       "consistency": null,
+       "consistency_basis": null,
+       "max_calendar_days": null
+      }
+     ],
+     "loss": {
+      "amount": 2000,
+      "type": "eod",
+      "locks_at": null,
+      "counts_open_losses": true
+     },
+     "daily_loss": {
+      "amount": 1250,
+      "type": "soft"
+     },
+     "max_contracts": {
+      "nq": 4,
+      "mnq": 40
+     },
+     "fees": {
+      "price": 136,
+      "billing": "once",
+      "activation": 0,
+      "reset": null,
+      "max_resets": 0
+     },
+     "funded": {
+      "start": "New balance $50,000, floor $48,000",
+      "loss": {
+       "amount": 2000,
+       "type": "eod",
+       "locks_at": 100,
+       "counts_open_losses": true
+      },
+      "daily_loss": {
+       "amount": 1250,
+       "type": "soft",
+       "raised_at_profit": 3000.0,
+       "raised_to": 2000
+      },
+      "scaling": null,
+      "payout": {
+       "split": 0.9,
+       "first_tier": null,
+       "min_days": null,
+       "day_min_profit": null,
+       "consistency": 0.4,
+       "consistency_basis": "best day / profit since the last payout",
+       "min_profit_to_request": 3000,
+       "min": 500,
+       "cap": 1500,
+       "cap_list": null,
+       "share_of_profit": null,
+       "buffer": 0,
+       "max_payouts": 5,
+       "wait_days": 3,
+       "floor_after": "Goes to start + $100 as soon as a payout is requested (or once the end-of-day profit reaches the drawdown + $100), then never moves again. The payout is taken off the balance, so the room left shrinks by the same amount."
+      },
+      "ends": "Closes with the 5th payout; what is left is lost and there is no live account."
+     },
+     "notes": "Can be passed in one day, no resets, no time limit. min_profit_to_request = profit the balance must show when a payout is asked for. The daily limit only pauses trading until the next session.",
+     "sources": {
+      "rules": [
+       "https://tradeify.co/",
+       "https://tradeify.co/education/maximum-drawdown",
+       "https://help.tradeify.co/en/articles/19080820-growth-gauntlet-faq"
+      ],
+      "fees": [
+       "https://tradeify.co/"
+      ],
+      "payout": [
+       "https://tradeify.co/",
+       "https://help.tradeify.co/en/articles/19080820-growth-gauntlet-faq"
+      ]
+     },
+     "evidence": {
+      "read_directly": [
+       "target",
+       "loss",
+       "daily_loss",
+       "max_contracts",
+       "fees",
+       "payout.split",
+       "payout.consistency",
+       "payout.min_profit_to_request",
+       "payout.min",
+       "payout.cap",
+       "payout.max_payouts"
+      ],
+      "search_excerpt_only": [
+       "payout.wait_days",
+       "funded.daily_loss.raised_to",
+       "floor lock on payout request for this plan"
+      ]
+     },
+     "flags": [
+      "Help-centre pages answered with a bot check and were not opened. The values under evidence.search_excerpt_only come from search excerpts of those official pages: confirm them there before relying on them.",
+      "Whether the payout balance is needed again for every later payout, and whether the balance may fall below it after one, was not read.",
+      "One older help page says there is no consistency rule at any stage; the pricing panel and the current FAQ (excerpt) say 40% for payouts."
+     ],
+     "ready": false,
+     "complete": true
+    },
+    {
+     "id": "tradeify-growth-gauntlet-100k",
+     "plan": "Growth Gauntlet",
+     "size": 100000,
+     "kind": "evaluation",
+     "steps": [
+      {
+       "target": 6000,
+       "min_days": null,
+       "consistency": null,
+       "consistency_basis": null,
+       "max_calendar_days": null
+      }
+     ],
+     "loss": {
+      "amount": 3500,
+      "type": "eod",
+      "locks_at": null,
+      "counts_open_losses": true
+     },
+     "daily_loss": {
+      "amount": 2500,
+      "type": "soft"
+     },
+     "max_contracts": {
+      "nq": 8,
+      "mnq": 80
+     },
+     "fees": {
+      "price": 243,
+      "billing": "once",
+      "activation": 0,
+      "reset": null,
+      "max_resets": 0
+     },
+     "funded": {
+      "start": "New balance $100,000, floor $96,500",
+      "loss": {
+       "amount": 3500,
+       "type": "eod",
+       "locks_at": 100,
+       "counts_open_losses": true
+      },
+      "daily_loss": {
+       "amount": 2500,
+       "type": "soft",
+       "raised_at_profit": 6000.0,
+       "raised_to": 3500
+      },
+      "scaling": null,
+      "payout": {
+       "split": 0.9,
+       "first_tier": null,
+       "min_days": null,
+       "day_min_profit": null,
+       "consistency": 0.4,
+       "consistency_basis": "best day / profit since the last payout",
+       "min_profit_to_request": 4500,
+       "min": 1000,
+       "cap": 2000,
+       "cap_list": null,
+       "share_of_profit": null,
+       "buffer": 0,
+       "max_payouts": 5,
+       "wait_days": 3,
+       "floor_after": "Goes to start + $100 as soon as a payout is requested (or once the end-of-day profit reaches the drawdown + $100), then never moves again. The payout is taken off the balance, so the room left shrinks by the same amount."
+      },
+      "ends": "Closes with the 5th payout; what is left is lost and there is no live account."
+     },
+     "notes": "Can be passed in one day, no resets, no time limit. min_profit_to_request = profit the balance must show when a payout is asked for. The daily limit only pauses trading until the next session.",
+     "sources": {
+      "rules": [
+       "https://tradeify.co/",
+       "https://tradeify.co/education/maximum-drawdown",
+       "https://help.tradeify.co/en/articles/19080820-growth-gauntlet-faq"
+      ],
+      "fees": [
+       "https://tradeify.co/"
+      ],
+      "payout": [
+       "https://tradeify.co/",
+       "https://help.tradeify.co/en/articles/19080820-growth-gauntlet-faq"
+      ]
+     },
+     "evidence": {
+      "read_directly": [
+       "target",
+       "loss",
+       "daily_loss",
+       "max_contracts",
+       "fees",
+       "payout.split",
+       "payout.consistency",
+       "payout.min_profit_to_request",
+       "payout.min",
+       "payout.cap",
+       "payout.max_payouts"
+      ],
+      "search_excerpt_only": [
+       "payout.wait_days",
+       "funded.daily_loss.raised_to",
+       "floor lock on payout request for this plan"
+      ]
+     },
+     "flags": [
+      "Help-centre pages answered with a bot check and were not opened. The values under evidence.search_excerpt_only come from search excerpts of those official pages: confirm them there before relying on them.",
+      "Whether the payout balance is needed again for every later payout, and whether the balance may fall below it after one, was not read.",
+      "One older help page says there is no consistency rule at any stage; the pricing panel and the current FAQ (excerpt) say 40% for payouts.",
+      "One help-centre excerpt gives a lower daily limit ($2,000 / $3,500 for 100K / 150K); the pricing panel figure is used."
+     ],
+     "ready": false,
+     "complete": true
+    },
+    {
+     "id": "tradeify-growth-gauntlet-150k",
+     "plan": "Growth Gauntlet",
+     "size": 150000,
+     "kind": "evaluation",
+     "steps": [
+      {
+       "target": 9000,
+       "min_days": null,
+       "consistency": null,
+       "consistency_basis": null,
+       "max_calendar_days": null
+      }
+     ],
+     "loss": {
+      "amount": 5000,
+      "type": "eod",
+      "locks_at": null,
+      "counts_open_losses": true
+     },
+     "daily_loss": {
+      "amount": 3750,
+      "type": "soft"
+     },
+     "max_contracts": {
+      "nq": 12,
+      "mnq": 120
+     },
+     "fees": {
+      "price": 384,
+      "billing": "once",
+      "activation": 0,
+      "reset": null,
+      "max_resets": 0
+     },
+     "funded": {
+      "start": "New balance $150,000, floor $145,000",
+      "loss": {
+       "amount": 5000,
+       "type": "eod",
+       "locks_at": 100,
+       "counts_open_losses": true
+      },
+      "daily_loss": {
+       "amount": 3750,
+       "type": "soft",
+       "raised_at_profit": 9000.0,
+       "raised_to": 5000
+      },
+      "scaling": null,
+      "payout": {
+       "split": 0.9,
+       "first_tier": null,
+       "min_days": null,
+       "day_min_profit": null,
+       "consistency": 0.4,
+       "consistency_basis": "best day / profit since the last payout",
+       "min_profit_to_request": 6500,
+       "min": 1500,
+       "cap": 2500,
+       "cap_list": null,
+       "share_of_profit": null,
+       "buffer": 0,
+       "max_payouts": 5,
+       "wait_days": 3,
+       "floor_after": "Goes to start + $100 as soon as a payout is requested (or once the end-of-day profit reaches the drawdown + $100), then never moves again. The payout is taken off the balance, so the room left shrinks by the same amount."
+      },
+      "ends": "Closes with the 5th payout; what is left is lost and there is no live account."
+     },
+     "notes": "Can be passed in one day, no resets, no time limit. min_profit_to_request = profit the balance must show when a payout is asked for. The daily limit only pauses trading until the next session.",
+     "sources": {
+      "rules": [
+       "https://tradeify.co/",
+       "https://tradeify.co/education/maximum-drawdown",
+       "https://help.tradeify.co/en/articles/19080820-growth-gauntlet-faq"
+      ],
+      "fees": [
+       "https://tradeify.co/"
+      ],
+      "payout": [
+       "https://tradeify.co/",
+       "https://help.tradeify.co/en/articles/19080820-growth-gauntlet-faq"
+      ]
+     },
+     "evidence": {
+      "read_directly": [
+       "target",
+       "loss",
+       "daily_loss",
+       "max_contracts",
+       "fees",
+       "payout.split",
+       "payout.consistency",
+       "payout.min_profit_to_request",
+       "payout.min",
+       "payout.cap",
+       "payout.max_payouts"
+      ],
+      "search_excerpt_only": [
+       "payout.wait_days",
+       "funded.daily_loss.raised_to",
+       "floor lock on payout request for this plan"
+      ]
+     },
+     "flags": [
+      "Help-centre pages answered with a bot check and were not opened. The values under evidence.search_excerpt_only come from search excerpts of those official pages: confirm them there before relying on them.",
+      "Whether the payout balance is needed again for every later payout, and whether the balance may fall below it after one, was not read.",
+      "One older help page says there is no consistency rule at any stage; the pricing panel and the current FAQ (excerpt) say 40% for payouts.",
+      "One help-centre excerpt gives a lower daily limit ($2,000 / $3,500 for 100K / 150K); the pricing panel figure is used."
+     ],
+     "ready": false,
+     "complete": true
+    },
+    {
+     "id": "tradeify-miami-10k",
+     "plan": "Miami",
+     "size": 10000,
+     "kind": "evaluation",
+     "steps": [
+      {
+       "target": 600,
+       "min_days": null,
+       "consistency": null,
+       "consistency_basis": null,
+       "max_calendar_days": null
+      }
+     ],
+     "loss": {
+      "amount": 500,
+      "type": "static",
+      "locks_at": null,
+      "counts_open_losses": true
+     },
+     "daily_loss": null,
+     "max_contracts": {
+      "nq": 1.0,
+      "mnq": 10
+     },
+     "fees": {
+      "price": 191,
+      "billing": "once",
+      "activation": 0,
+      "reset": null,
+      "max_resets": null
+     },
+     "options": [
+      {
+       "daily_loss": null,
+       "target": 500,
+       "split": 0.7,
+       "price": 207
+      },
+      {
+       "daily_loss": null,
+       "target": 500,
+       "split": 0.8,
+       "price": 230
+      },
+      {
+       "daily_loss": null,
+       "target": 500,
+       "split": 0.9,
+       "price": 264
+      },
+      {
+       "daily_loss": null,
+       "target": 600,
+       "split": 0.7,
+       "price": 172
+      },
+      {
+       "daily_loss": null,
+       "target": 600,
+       "split": 0.8,
+       "price": 191
+      },
+      {
+       "daily_loss": null,
+       "target": 600,
+       "split": 0.9,
+       "price": 220
+      },
+      {
+       "daily_loss": null,
+       "target": 700,
+       "split": 0.7,
+       "price": 155
+      },
+      {
+       "daily_loss": null,
+       "target": 700,
+       "split": 0.8,
+       "price": 172
+      },
+      {
+       "daily_loss": null,
+       "target": 700,
+       "split": 0.9,
+       "price": 198
+      },
+      {
+       "daily_loss": 300,
+       "target": 500,
+       "split": 0.7,
+       "price": 123
+      },
+      {
+       "daily_loss": 300,
+       "target": 500,
+       "split": 0.8,
+       "price": 136
+      },
+      {
+       "daily_loss": 300,
+       "target": 500,
+       "split": 0.9,
+       "price": 156
+      },
+      {
+       "daily_loss": 300,
+       "target": 600,
+       "split": 0.7,
+       "price": 102
+      },
+      {
+       "daily_loss": 300,
+       "target": 600,
+       "split": 0.8,
+       "price": 113
+      },
+      {
+       "daily_loss": 300,
+       "target": 600,
+       "split": 0.9,
+       "price": 130
+      },
+      {
+       "daily_loss": 300,
+       "target": 700,
+       "split": 0.7,
+       "price": 92
+      },
+      {
+       "daily_loss": 300,
+       "target": 700,
+       "split": 0.8,
+       "price": 102
+      },
+      {
+       "daily_loss": 300,
+       "target": 700,
+       "split": 0.9,
+       "price": 117
+      }
+     ],
+     "funded": {
+      "start": "New balance $10,000, floor fixed at $9,500",
+      "loss": {
+       "amount": 500,
+       "type": "static",
+       "locks_at": null,
+       "counts_open_losses": true
+      },
+      "daily_loss": null,
+      "scaling": null,
+      "payout": {
+       "split": 0.8,
+       "first_tier": null,
+       "min_days": null,
+       "day_min_profit": null,
+       "consistency": null,
+       "consistency_basis": "",
+       "min": 200,
+       "cap": null,
+       "cap_list": null,
+       "share_of_profit": null,
+       "buffer": 0,
+       "max_payouts": null,
+       "wait_days": null,
+       "floor_after": "Stays where it is (static).",
+       "live_fund_share": 0.1
+      },
+      "ends": "Goes live at $20,000 gross payouts on one account or $50,000 over all Miami accounts."
+     },
+     "notes": "Main entry = the default choice at checkout; options lists all 18 combinations of daily limit, target and split. 10% of every payout goes into a fund for the later live account (up to $5,000), so it is not paid out. Contract limit is stated in micros only; the NQ figure is that number divided by 10 (10 micros = 1 mini), not a published limit. The optional daily limit only pauses trading.",
+     "sources": {
+      "rules": [
+       "https://tradeify.co/",
+       "https://help.tradeify.co/en/articles/19156355-miami-plan-v3-customize-your-account"
+      ],
+      "fees": [
+       "https://tradeify.co/"
+      ],
+      "payout": [
+       "https://tradeify.co/",
+       "https://help.tradeify.co/en/articles/19156355-miami-plan-v3-customize-your-account",
+       "https://help.tradeify.co/en/articles/18370624-miami-plan-v1-v2-faq"
+      ]
+     },
+     "evidence": {
+      "read_directly": [
+       "target",
+       "loss",
+       "daily_loss",
+       "max_contracts.mnq",
+       "fees.price",
+       "options",
+       "payout.split",
+       "payout.min",
+       "payout frequency (anytime)",
+       "ends"
+      ],
+      "search_excerpt_only": [
+       "payout.cap (none)",
+       "payout.floor_after",
+       "payout.buffer",
+       "fees.activation"
+      ]
+     },
+     "flags": [
+      "Help-centre pages answered with a bot check and were not opened. The values under evidence.search_excerpt_only come from search excerpts of those official pages: confirm them there before relying on them.",
+      "That all profit above the starting balance may be withdrawn is only stated for the older Miami V1/V2.",
+      "The pricing code holds a value \"cap\" of $2,000 next to a \"daily profit cap\" label, but the page does not show it; the help centre (excerpt) says there is no payout cap.",
+      "Reset option and price not found.",
+      "Whether open losses count against the static floor was not read for Miami; assumed as on the other plans."
+     ],
+     "ready": false,
+     "complete": false
+    },
+    {
+     "id": "tradeify-miami-25k",
+     "plan": "Miami",
+     "size": 25000,
+     "kind": "evaluation",
+     "steps": [
+      {
+       "target": 1500,
+       "min_days": null,
+       "consistency": null,
+       "consistency_basis": null,
+       "max_calendar_days": null
+      }
+     ],
+     "loss": {
+      "amount": 1000,
+      "type": "static",
+      "locks_at": null,
+      "counts_open_losses": true
+     },
+     "daily_loss": null,
+     "max_contracts": {
+      "nq": 2.0,
+      "mnq": 20
+     },
+     "fees": {
+      "price": 368,
+      "billing": "once",
+      "activation": 0,
+      "reset": null,
+      "max_resets": null
+     },
+     "options": [
+      {
+       "daily_loss": null,
+       "target": 1250,
+       "split": 0.7,
+       "price": 398
+      },
+      {
+       "daily_loss": null,
+       "target": 1250,
+       "split": 0.8,
+       "price": 442
+      },
+      {
+       "daily_loss": null,
+       "target": 1250,
+       "split": 0.9,
+       "price": 508
+      },
+      {
+       "daily_loss": null,
+       "target": 1500,
+       "split": 0.7,
+       "price": 332
+      },
+      {
+       "daily_loss": null,
+       "target": 1500,
+       "split": 0.8,
+       "price": 368
+      },
+      {
+       "daily_loss": null,
+       "target": 1500,
+       "split": 0.9,
+       "price": 424
+      },
+      {
+       "daily_loss": null,
+       "target": 1750,
+       "split": 0.7,
+       "price": 299
+      },
+      {
+       "daily_loss": null,
+       "target": 1750,
+       "split": 0.8,
+       "price": 332
+      },
+      {
+       "daily_loss": null,
+       "target": 1750,
+       "split": 0.9,
+       "price": 381
+      },
+      {
+       "daily_loss": 600,
+       "target": 1250,
+       "split": 0.7,
+       "price": 237
+      },
+      {
+       "daily_loss": 600,
+       "target": 1250,
+       "split": 0.8,
+       "price": 263
+      },
+      {
+       "daily_loss": 600,
+       "target": 1250,
+       "split": 0.9,
+       "price": 303
+      },
+      {
+       "daily_loss": 600,
+       "target": 1500,
+       "split": 0.7,
+       "price": 198
+      },
+      {
+       "daily_loss": 600,
+       "target": 1500,
+       "split": 0.8,
+       "price": 219
+      },
+      {
+       "daily_loss": 600,
+       "target": 1500,
+       "split": 0.9,
+       "price": 252
+      },
+      {
+       "daily_loss": 600,
+       "target": 1750,
+       "split": 0.7,
+       "price": 178
+      },
+      {
+       "daily_loss": 600,
+       "target": 1750,
+       "split": 0.8,
+       "price": 198
+      },
+      {
+       "daily_loss": 600,
+       "target": 1750,
+       "split": 0.9,
+       "price": 227
+      }
+     ],
+     "funded": {
+      "start": "New balance $25,000, floor fixed at $24,000",
+      "loss": {
+       "amount": 1000,
+       "type": "static",
+       "locks_at": null,
+       "counts_open_losses": true
+      },
+      "daily_loss": null,
+      "scaling": null,
+      "payout": {
+       "split": 0.8,
+       "first_tier": null,
+       "min_days": null,
+       "day_min_profit": null,
+       "consistency": null,
+       "consistency_basis": "",
+       "min": 400,
+       "cap": null,
+       "cap_list": null,
+       "share_of_profit": null,
+       "buffer": 0,
+       "max_payouts": null,
+       "wait_days": null,
+       "floor_after": "Stays where it is (static).",
+       "live_fund_share": 0.1
+      },
+      "ends": "Goes live at $20,000 gross payouts on one account or $50,000 over all Miami accounts."
+     },
+     "notes": "Main entry = the default choice at checkout; options lists all 18 combinations of daily limit, target and split. 10% of every payout goes into a fund for the later live account (up to $5,000), so it is not paid out. Contract limit is stated in micros only; the NQ figure is that number divided by 10 (10 micros = 1 mini), not a published limit. The optional daily limit only pauses trading.",
+     "sources": {
+      "rules": [
+       "https://tradeify.co/",
+       "https://help.tradeify.co/en/articles/19156355-miami-plan-v3-customize-your-account"
+      ],
+      "fees": [
+       "https://tradeify.co/"
+      ],
+      "payout": [
+       "https://tradeify.co/",
+       "https://help.tradeify.co/en/articles/19156355-miami-plan-v3-customize-your-account",
+       "https://help.tradeify.co/en/articles/18370624-miami-plan-v1-v2-faq"
+      ]
+     },
+     "evidence": {
+      "read_directly": [
+       "target",
+       "loss",
+       "daily_loss",
+       "max_contracts.mnq",
+       "fees.price",
+       "options",
+       "payout.split",
+       "payout.min",
+       "payout frequency (anytime)",
+       "ends"
+      ],
+      "search_excerpt_only": [
+       "payout.cap (none)",
+       "payout.floor_after",
+       "payout.buffer",
+       "fees.activation"
+      ]
+     },
+     "flags": [
+      "Help-centre pages answered with a bot check and were not opened. The values under evidence.search_excerpt_only come from search excerpts of those official pages: confirm them there before relying on them.",
+      "That all profit above the starting balance may be withdrawn is only stated for the older Miami V1/V2.",
+      "The pricing code holds a value \"cap\" of $4,000 next to a \"daily profit cap\" label, but the page does not show it; the help centre (excerpt) says there is no payout cap.",
+      "Reset option and price not found.",
+      "Whether open losses count against the static floor was not read for Miami; assumed as on the other plans."
+     ],
+     "ready": false,
+     "complete": false
+    },
+    {
+     "id": "tradeify-miami-50k",
+     "plan": "Miami",
+     "size": 50000,
+     "kind": "evaluation",
+     "steps": [
+      {
+       "target": 3500,
+       "min_days": null,
+       "consistency": null,
+       "consistency_basis": null,
+       "max_calendar_days": null
+      }
+     ],
+     "loss": {
+      "amount": 1500,
+      "type": "static",
+      "locks_at": null,
+      "counts_open_losses": true
+     },
+     "daily_loss": null,
+     "max_contracts": {
+      "nq": 3.0,
+      "mnq": 30
+     },
+     "fees": {
+      "price": 591,
+      "billing": "once",
+      "activation": 0,
+      "reset": null,
+      "max_resets": null
+     },
+     "options": [
+      {
+       "daily_loss": null,
+       "target": 2500,
+       "split": 0.7,
+       "price": 709
+      },
+      {
+       "daily_loss": null,
+       "target": 2500,
+       "split": 0.8,
+       "price": 788
+      },
+      {
+       "daily_loss": null,
+       "target": 2500,
+       "split": 0.9,
+       "price": 906
+      },
+      {
+       "daily_loss": null,
+       "target": 3000,
+       "split": 0.7,
+       "price": 591
+      },
+      {
+       "daily_loss": null,
+       "target": 3000,
+       "split": 0.8,
+       "price": 656
+      },
+      {
+       "daily_loss": null,
+       "target": 3000,
+       "split": 0.9,
+       "price": 755
+      },
+      {
+       "daily_loss": null,
+       "target": 3500,
+       "split": 0.7,
+       "price": 532
+      },
+      {
+       "daily_loss": null,
+       "target": 3500,
+       "split": 0.8,
+       "price": 591
+      },
+      {
+       "daily_loss": null,
+       "target": 3500,
+       "split": 0.9,
+       "price": 679
+      },
+      {
+       "daily_loss": 900,
+       "target": 2500,
+       "split": 0.7,
+       "price": 425
+      },
+      {
+       "daily_loss": 900,
+       "target": 2500,
+       "split": 0.8,
+       "price": 472
+      },
+      {
+       "daily_loss": 900,
+       "target": 2500,
+       "split": 0.9,
+       "price": 542
+      },
+      {
+       "daily_loss": 900,
+       "target": 3000,
+       "split": 0.7,
+       "price": 354
+      },
+      {
+       "daily_loss": 900,
+       "target": 3000,
+       "split": 0.8,
+       "price": 393
+      },
+      {
+       "daily_loss": 900,
+       "target": 3000,
+       "split": 0.9,
+       "price": 452
+      },
+      {
+       "daily_loss": 900,
+       "target": 3500,
+       "split": 0.7,
+       "price": 319
+      },
+      {
+       "daily_loss": 900,
+       "target": 3500,
+       "split": 0.8,
+       "price": 354
+      },
+      {
+       "daily_loss": 900,
+       "target": 3500,
+       "split": 0.9,
+       "price": 407
+      }
+     ],
+     "funded": {
+      "start": "New balance $50,000, floor fixed at $48,500",
+      "loss": {
+       "amount": 1500,
+       "type": "static",
+       "locks_at": null,
+       "counts_open_losses": true
+      },
+      "daily_loss": null,
+      "scaling": null,
+      "payout": {
+       "split": 0.8,
+       "first_tier": null,
+       "min_days": null,
+       "day_min_profit": null,
+       "consistency": null,
+       "consistency_basis": "",
+       "min": 600,
+       "cap": null,
+       "cap_list": null,
+       "share_of_profit": null,
+       "buffer": 0,
+       "max_payouts": null,
+       "wait_days": null,
+       "floor_after": "Stays where it is (static).",
+       "live_fund_share": 0.1
+      },
+      "ends": "Goes live at $20,000 gross payouts on one account or $50,000 over all Miami accounts."
+     },
+     "notes": "Main entry = the default choice at checkout; options lists all 18 combinations of daily limit, target and split. 10% of every payout goes into a fund for the later live account (up to $5,000), so it is not paid out. Contract limit is stated in micros only; the NQ figure is that number divided by 10 (10 micros = 1 mini), not a published limit. The optional daily limit only pauses trading.",
+     "sources": {
+      "rules": [
+       "https://tradeify.co/",
+       "https://help.tradeify.co/en/articles/19156355-miami-plan-v3-customize-your-account"
+      ],
+      "fees": [
+       "https://tradeify.co/"
+      ],
+      "payout": [
+       "https://tradeify.co/",
+       "https://help.tradeify.co/en/articles/19156355-miami-plan-v3-customize-your-account",
+       "https://help.tradeify.co/en/articles/18370624-miami-plan-v1-v2-faq"
+      ]
+     },
+     "evidence": {
+      "read_directly": [
+       "target",
+       "loss",
+       "daily_loss",
+       "max_contracts.mnq",
+       "fees.price",
+       "options",
+       "payout.split",
+       "payout.min",
+       "payout frequency (anytime)",
+       "ends"
+      ],
+      "search_excerpt_only": [
+       "payout.cap (none)",
+       "payout.floor_after",
+       "payout.buffer",
+       "fees.activation"
+      ]
+     },
+     "flags": [
+      "Help-centre pages answered with a bot check and were not opened. The values under evidence.search_excerpt_only come from search excerpts of those official pages: confirm them there before relying on them.",
+      "That all profit above the starting balance may be withdrawn is only stated for the older Miami V1/V2.",
+      "The pricing code holds a value \"cap\" of $6,000 next to a \"daily profit cap\" label, but the page does not show it; the help centre (excerpt) says there is no payout cap.",
+      "Reset option and price not found.",
+      "Whether open losses count against the static floor was not read for Miami; assumed as on the other plans."
+     ],
+     "ready": false,
+     "complete": false
+    }
+   ]
+  }
+ ]
+}

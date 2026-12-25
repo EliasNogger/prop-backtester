@@ -1,0 +1,6389 @@
+{
+ "checked": "2026-12-23",
+ "excluded": [],
+ "firms": [
+  {
+   "firm": "Topstep",
+   "site": "https://www.topstep.com",
+   "automation": {
+    "eval": true,
+    "funded": true,
+    "conditions": "Own bots allowed in the Combine and the simulated funded account, via the TopstepX API (29 a month, 14.50 with the standing trader code; costs extra). Orders must come from the trader's own device: no VPS, VPN or remote server. No high-frequency trading, no exploiting of simulated fills, no hedging across accounts, no full size into major news. No support for malfunctions. The live stage does not allow the API.",
+    "source": "https://help.topstep.com/en/articles/8284197-trading-combine-parameters",
+    "sources": [
+     "https://help.topstep.com/en/articles/8284197-trading-combine-parameters",
+     "https://help.topstep.com/en/articles/8284215-express-funded-account-parameters",
+     "https://help.topstep.com/en/articles/11187768-topstepx-api-access",
+     "https://help.topstep.com/en/articles/10305426-prohibited-trading-strategies-at-topstep"
+    ]
+   },
+   "flat_by": "16:10",
+   "overnight": false,
+   "weekend": false,
+   "news": "From 5 minutes before to 5 minutes after CPI, PPI, NFP, FOMC decision and FOMC press conference: no new NQ positions, new MNQ positions capped (news_limit). Open positions may stay; stops and targets that reduce a position still work. New York time windows: 8:25-8:35, 13:55-14:05, 14:25-14:35.",
+   "commission": {
+    "per_side": {
+     "nq": 1.89,
+     "mnq": 0.61
+    },
+    "round_turn": {
+     "nq": 3.78,
+     "mnq": 1.22
+    },
+    "note": "Everything included (exchange, NFA, commission)",
+    "source": "https://help.topstep.com/en/articles/8284213-topstepx-commissions-and-fees"
+   },
+   "notes": "Trading day 18:00 to 16:10 New York time; no new positions after 16:08, from when Topstep starts closing them. Balance below or AT the loss floor ends the account, open losses count at any moment. The end-of-day floor uses the closing balance. Consistency 55%: total profit needed = the larger of the target and best day / 0.55. The best day is fixed at 16:10 New York time. Daily loss limit is soft: positions closed, trading resumes next session. Extra keys: on_sale (null = not confirmed), options, limits, eligibility, news_limit (contracts for new positions in news windows), funded.reactivation (Back2Funded), payout.floor_after_value (null = unchanged), payout.total_cap, payout.alternative, payout.processing_fee. A scaling or news row with below_profit null is the top level. Contract levels change from the next session, not during the day, and can fall after a payout. share_of_profit is a share of the funded balance, which starts at 0. Processing fee of 30 per payout applies to ACH and wire; US-only methods are free, traders outside the US get wire only. Sales tax or VAT is added to prices at checkout. Each monthly renewal adds one free reset credit, and a reset moves the renewal 30 days out. All evaluations, challenges and funded accounts close after 30 days without a trade (standard funded: 'may be closed'); standard Combines stay open while paid. The $149 activation is charged per funded account earned. Up to 5 active funded accounts over all products; challenges have their own limit of 5 in the payout round. Back2Funded window: help centre 30 days, the older rules page on topstep.com still says 7. Traders registered on the new dashboard before Jan 12, 2026 keep 100% of their first 10,000 (not on Best Combines). NQ and MNQ are allowed in every challenge except the $100 ones, which allow 1 MNQ and no NQ. The 'restricted products' are metals, energy and crypto. New customers in some countries may buy challenges only since Dec 15, 2026, 5 of each size a month; see https://help.topstep.com/en/articles/8284116-am-i-eligible-to-trade-with-topstep. Discounts: standing 15% referral code for a first purchase (50% until Dec 31, 2026) and 20% partner codes; Best Combines take no codes. Not included as plans: Launchpad Challenge (same as Starter, bought by e-mail invitation only, 1 reset for 10); $500K Combine (partner link only, https://help.topstep.com/en/articles/18515544-topstep-limited-products); Pro account (invitation); drops #003 to #005, listed as past drops not on sale; drops #007 and #008, whose numbers equal today's permanent $1.5K and $3K challenges; drop #009 Slasher (65, target 3,000, loss 500, 2 contracts), not offered anywhere public. The older rules page topstep.com/express-funded-account-rules mentions a 'Minimum Payout Balance' after the first payout without a number; the current payout policy instead asks only for a net profit since the last payout, which is what is entered.",
+   "plans": [
+    {
+     "id": "topstep-combine-50k-std-standard",
+     "plan": "Trading Combine 50K, Standard price, standard payouts",
+     "size": 50000,
+     "kind": "evaluation",
+     "on_sale": true,
+     "options": {
+      "price_path": "standard",
+      "daily_loss_limit": false,
+      "payout_path": "standard"
+     },
+     "steps": [
+      {
+       "target": 3000,
+       "min_days": 2,
+       "consistency": 0.55,
+       "consistency_basis": "share of total profit so far",
+       "max_calendar_days": null
+      }
+     ],
+     "loss": {
+      "amount": 2000,
+      "type": "eod",
+      "locks_at": 0,
+      "counts_open_losses": true
+     },
+     "daily_loss": null,
+     "max_contracts": {
+      "nq": 5,
+      "mnq": 50
+     },
+     "news_limit": {
+      "nq": 0,
+      "mnq": 3
+     },
+     "fees": {
+      "price": 49,
+      "billing": "monthly",
+      "activation": 149,
+      "reset": 49,
+      "max_resets": null
+     },
+     "limits": {
+      "buy_per_month": 5,
+      "max_funded_active": 5,
+      "resets_per_day": 2
+     },
+     "funded": {
+      "start": "Balance 0, floor -2000",
+      "loss": {
+       "amount": 2000,
+       "type": "eod",
+       "locks_at": 0,
+       "counts_open_losses": true
+      },
+      "daily_loss": null,
+      "scaling": [
+       {
+        "below_profit": 1500,
+        "nq": 2,
+        "mnq": 20
+       },
+       {
+        "below_profit": 2000,
+        "nq": 3,
+        "mnq": 30
+       },
+       {
+        "below_profit": null,
+        "nq": 5,
+        "mnq": 50
+       }
+      ],
+      "news_limit": [
+       {
+        "below_profit": 1500,
+        "nq": 0,
+        "mnq": 1
+       },
+       {
+        "below_profit": 2000,
+        "nq": 0,
+        "mnq": 1
+       },
+       {
+        "below_profit": null,
+        "nq": 0,
+        "mnq": 3
+       }
+      ],
+      "payout": {
+       "split": 0.9,
+       "first_tier": null,
+       "min_days": 5,
+       "day_min_profit": 150,
+       "consistency": null,
+       "consistency_basis": null,
+       "min": 125,
+       "cap": 2000,
+       "cap_list": null,
+       "share_of_profit": 0.5,
+       "buffer": 0,
+       "max_payouts": null,
+       "wait_days": null,
+       "floor_after": "Set to $0 (the start) by the first payout and stays there; what is left in the account is the room.",
+       "floor_after_value": 0,
+       "total_cap": null,
+       "needs_net_profit_since_last": true,
+       "payout_day_counts": false,
+       "processing_fee": 30
+      },
+      "reactivation": {
+       "fee": 599,
+       "max": 2,
+       "window_days": 30,
+       "only_before_first_payout": true
+      },
+      "ends": "Closes at the loss floor or after more than 30 days without a trade. No fixed number of payouts; a move to the live stage is at Topstep's discretion."
+     },
+     "sources": {
+      "rules": [
+       "https://help.topstep.com/en/articles/8284197-trading-combine-parameters",
+       "https://help.topstep.com/en/articles/8284204-what-is-the-maximum-loss-limit",
+       "https://help.topstep.com/en/articles/8284208-consistency-at-topstep",
+       "https://help.topstep.com/en/articles/10490293-daily-loss-limit-in-the-trading-combine-and-express-funded-account",
+       "https://help.topstep.com/en/articles/8284215-express-funded-account-parameters",
+       "https://help.topstep.com/en/articles/8284223-what-is-the-scaling-plan",
+       "https://help.topstep.com/en/articles/13613539-risk-adjustments-high-risk-high-volatility"
+      ],
+      "fees": [
+       "https://help.topstep.com/en/articles/14289835-topstep-pricing-and-payment-questions",
+       "https://www.topstep.com/topstep-prop",
+       "https://help.topstep.com/en/articles/8284128-what-is-a-reset",
+       "https://help.topstep.com/en/articles/12060405-back2funded-rules-guidelines-and-how-it-works",
+       "https://help.topstep.com/en/articles/8284217-express-funded-account-activation"
+      ],
+      "payout": [
+       "https://help.topstep.com/en/articles/8284233-topstep-payout-policy"
+      ]
+     },
+     "flags": [],
+     "ready": true
+    },
+    {
+     "id": "topstep-combine-50k-std-consistency",
+     "plan": "Trading Combine 50K, Standard price, consistency payouts",
+     "size": 50000,
+     "kind": "evaluation",
+     "on_sale": true,
+     "options": {
+      "price_path": "standard",
+      "daily_loss_limit": false,
+      "payout_path": "consistency"
+     },
+     "steps": [
+      {
+       "target": 3000,
+       "min_days": 2,
+       "consistency": 0.55,
+       "consistency_basis": "share of total profit so far",
+       "max_calendar_days": null
+      }
+     ],
+     "loss": {
+      "amount": 2000,
+      "type": "eod",
+      "locks_at": 0,
+      "counts_open_losses": true
+     },
+     "daily_loss": null,
+     "max_contracts": {
+      "nq": 5,
+      "mnq": 50
+     },
+     "news_limit": {
+      "nq": 0,
+      "mnq": 3
+     },
+     "fees": {
+      "price": 49,
+      "billing": "monthly",
+      "activation": 149,
+      "reset": 49,
+      "max_resets": null
+     },
+     "limits": {
+      "buy_per_month": 5,
+      "max_funded_active": 5,
+      "resets_per_day": 2
+     },
+     "funded": {
+      "start": "Balance 0, floor -2000",
+      "loss": {
+       "amount": 2000,
+       "type": "eod",
+       "locks_at": 0,
+       "counts_open_losses": true
+      },
+      "daily_loss": null,
+      "scaling": [
+       {
+        "below_profit": 1500,
+        "nq": 2,
+        "mnq": 20
+       },
+       {
+        "below_profit": 2000,
+        "nq": 3,
+        "mnq": 30
+       },
+       {
+        "below_profit": null,
+        "nq": 5,
+        "mnq": 50
+       }
+      ],
+      "news_limit": [
+       {
+        "below_profit": 1500,
+        "nq": 0,
+        "mnq": 1
+       },
+       {
+        "below_profit": 2000,
+        "nq": 0,
+        "mnq": 1
+       },
+       {
+        "below_profit": null,
+        "nq": 0,
+        "mnq": 3
+       }
+      ],
+      "payout": {
+       "split": 0.9,
+       "first_tier": null,
+       "min_days": 3,
+       "day_min_profit": null,
+       "consistency": 0.4,
+       "consistency_basis": "best day as share of total net profit since the last payout, at most 40%, not rounded",
+       "min": 125,
+       "cap": 3000,
+       "cap_list": null,
+       "share_of_profit": 0.5,
+       "buffer": 0,
+       "max_payouts": null,
+       "wait_days": null,
+       "floor_after": "Set to $0 (the start) by the first payout and stays there; what is left in the account is the room.",
+       "floor_after_value": 0,
+       "total_cap": null,
+       "needs_net_profit_since_last": null,
+       "payout_day_counts": false,
+       "processing_fee": 30
+      },
+      "reactivation": {
+       "fee": 599,
+       "max": 2,
+       "window_days": 30,
+       "only_before_first_payout": true
+      },
+      "ends": "Closes at the loss floor or after more than 30 days without a trade. No fixed number of payouts; a move to the live stage is at Topstep's discretion."
+     },
+     "sources": {
+      "rules": [
+       "https://help.topstep.com/en/articles/8284197-trading-combine-parameters",
+       "https://help.topstep.com/en/articles/8284204-what-is-the-maximum-loss-limit",
+       "https://help.topstep.com/en/articles/8284208-consistency-at-topstep",
+       "https://help.topstep.com/en/articles/10490293-daily-loss-limit-in-the-trading-combine-and-express-funded-account",
+       "https://help.topstep.com/en/articles/8284215-express-funded-account-parameters",
+       "https://help.topstep.com/en/articles/8284223-what-is-the-scaling-plan",
+       "https://help.topstep.com/en/articles/13613539-risk-adjustments-high-risk-high-volatility"
+      ],
+      "fees": [
+       "https://help.topstep.com/en/articles/14289835-topstep-pricing-and-payment-questions",
+       "https://www.topstep.com/topstep-prop",
+       "https://help.topstep.com/en/articles/8284128-what-is-a-reset",
+       "https://help.topstep.com/en/articles/12060405-back2funded-rules-guidelines-and-how-it-works",
+       "https://help.topstep.com/en/articles/8284217-express-funded-account-activation"
+      ],
+      "payout": [
+       "https://help.topstep.com/en/articles/8284233-topstep-payout-policy"
+      ]
+     },
+     "flags": [],
+     "ready": true
+    },
+    {
+     "id": "topstep-combine-50k-std-dll-standard",
+     "plan": "Trading Combine 50K, Standard price, with daily loss limit, standard payouts",
+     "size": 50000,
+     "kind": "evaluation",
+     "on_sale": true,
+     "options": {
+      "price_path": "standard",
+      "daily_loss_limit": true,
+      "payout_path": "standard"
+     },
+     "steps": [
+      {
+       "target": 3000,
+       "min_days": 2,
+       "consistency": 0.55,
+       "consistency_basis": "share of total profit so far",
+       "max_calendar_days": null
+      }
+     ],
+     "loss": {
+      "amount": 2000,
+      "type": "eod",
+      "locks_at": 0,
+      "counts_open_losses": true
+     },
+     "daily_loss": {
+      "amount": 1000,
+      "type": "soft"
+     },
+     "max_contracts": {
+      "nq": 5,
+      "mnq": 50
+     },
+     "news_limit": {
+      "nq": 0,
+      "mnq": 3
+     },
+     "fees": {
+      "price": 49,
+      "billing": "monthly",
+      "activation": 149,
+      "reset": 49,
+      "max_resets": null
+     },
+     "limits": {
+      "buy_per_month": 20,
+      "max_funded_active": 5,
+      "resets_per_day": 2
+     },
+     "funded": {
+      "start": "Balance 0, floor -2000",
+      "loss": {
+       "amount": 2000,
+       "type": "eod",
+       "locks_at": 0,
+       "counts_open_losses": true
+      },
+      "daily_loss": {
+       "amount": 1000,
+       "type": "soft"
+      },
+      "scaling": [
+       {
+        "below_profit": 1500,
+        "nq": 2,
+        "mnq": 20
+       },
+       {
+        "below_profit": 2000,
+        "nq": 3,
+        "mnq": 30
+       },
+       {
+        "below_profit": null,
+        "nq": 5,
+        "mnq": 50
+       }
+      ],
+      "news_limit": [
+       {
+        "below_profit": 1500,
+        "nq": 0,
+        "mnq": 1
+       },
+       {
+        "below_profit": 2000,
+        "nq": 0,
+        "mnq": 1
+       },
+       {
+        "below_profit": null,
+        "nq": 0,
+        "mnq": 3
+       }
+      ],
+      "payout": {
+       "split": 0.9,
+       "first_tier": null,
+       "min_days": 5,
+       "day_min_profit": 150,
+       "consistency": null,
+       "consistency_basis": null,
+       "min": 125,
+       "cap": 4000,
+       "cap_list": null,
+       "share_of_profit": 0.5,
+       "buffer": 0,
+       "max_payouts": null,
+       "wait_days": null,
+       "floor_after": "Set to $0 (the start) by the first payout and stays there; what is left in the account is the room.",
+       "floor_after_value": 0,
+       "total_cap": null,
+       "needs_net_profit_since_last": true,
+       "payout_day_counts": false,
+       "processing_fee": 30
+      },
+      "reactivation": {
+       "fee": 549,
+       "max": 2,
+       "window_days": 30,
+       "only_before_first_payout": true
+      },
+      "ends": "Closes at the loss floor or after more than 30 days without a trade. No fixed number of payouts; a move to the live stage is at Topstep's discretion."
+     },
+     "sources": {
+      "rules": [
+       "https://help.topstep.com/en/articles/8284197-trading-combine-parameters",
+       "https://help.topstep.com/en/articles/8284204-what-is-the-maximum-loss-limit",
+       "https://help.topstep.com/en/articles/8284208-consistency-at-topstep",
+       "https://help.topstep.com/en/articles/10490293-daily-loss-limit-in-the-trading-combine-and-express-funded-account",
+       "https://help.topstep.com/en/articles/8284215-express-funded-account-parameters",
+       "https://help.topstep.com/en/articles/8284223-what-is-the-scaling-plan",
+       "https://help.topstep.com/en/articles/13613539-risk-adjustments-high-risk-high-volatility"
+      ],
+      "fees": [
+       "https://help.topstep.com/en/articles/14289835-topstep-pricing-and-payment-questions",
+       "https://www.topstep.com/topstep-prop",
+       "https://help.topstep.com/en/articles/8284128-what-is-a-reset",
+       "https://help.topstep.com/en/articles/12060405-back2funded-rules-guidelines-and-how-it-works",
+       "https://help.topstep.com/en/articles/8284217-express-funded-account-activation"
+      ],
+      "payout": [
+       "https://help.topstep.com/en/articles/8284233-topstep-payout-policy",
+       "https://www.topstep.com/double-payout-caps-terms-conditions"
+      ]
+     },
+     "flags": [
+      "The doubled payout cap is a limited offer without an end date."
+     ],
+     "ready": true
+    },
+    {
+     "id": "topstep-combine-50k-std-dll-consistency",
+     "plan": "Trading Combine 50K, Standard price, with daily loss limit, consistency payouts",
+     "size": 50000,
+     "kind": "evaluation",
+     "on_sale": true,
+     "options": {
+      "price_path": "standard",
+      "daily_loss_limit": true,
+      "payout_path": "consistency"
+     },
+     "steps": [
+      {
+       "target": 3000,
+       "min_days": 2,
+       "consistency": 0.55,
+       "consistency_basis": "share of total profit so far",
+       "max_calendar_days": null
+      }
+     ],
+     "loss": {
+      "amount": 2000,
+      "type": "eod",
+      "locks_at": 0,
+      "counts_open_losses": true
+     },
+     "daily_loss": {
+      "amount": 1000,
+      "type": "soft"
+     },
+     "max_contracts": {
+      "nq": 5,
+      "mnq": 50
+     },
+     "news_limit": {
+      "nq": 0,
+      "mnq": 3
+     },
+     "fees": {
+      "price": 49,
+      "billing": "monthly",
+      "activation": 149,
+      "reset": 49,
+      "max_resets": null
+     },
+     "limits": {
+      "buy_per_month": 20,
+      "max_funded_active": 5,
+      "resets_per_day": 2
+     },
+     "funded": {
+      "start": "Balance 0, floor -2000",
+      "loss": {
+       "amount": 2000,
+       "type": "eod",
+       "locks_at": 0,
+       "counts_open_losses": true
+      },
+      "daily_loss": {
+       "amount": 1000,
+       "type": "soft"
+      },
+      "scaling": [
+       {
+        "below_profit": 1500,
+        "nq": 2,
+        "mnq": 20
+       },
+       {
+        "below_profit": 2000,
+        "nq": 3,
+        "mnq": 30
+       },
+       {
+        "below_profit": null,
+        "nq": 5,
+        "mnq": 50
+       }
+      ],
+      "news_limit": [
+       {
+        "below_profit": 1500,
+        "nq": 0,
+        "mnq": 1
+       },
+       {
+        "below_profit": 2000,
+        "nq": 0,
+        "mnq": 1
+       },
+       {
+        "below_profit": null,
+        "nq": 0,
+        "mnq": 3
+       }
+      ],
+      "payout": {
+       "split": 0.9,
+       "first_tier": null,
+       "min_days": 3,
+       "day_min_profit": null,
+       "consistency": 0.4,
+       "consistency_basis": "best day as share of total net profit since the last payout, at most 40%, not rounded",
+       "min": 125,
+       "cap": 6000,
+       "cap_list": null,
+       "share_of_profit": 0.5,
+       "buffer": 0,
+       "max_payouts": null,
+       "wait_days": null,
+       "floor_after": "Set to $0 (the start) by the first payout and stays there; what is left in the account is the room.",
+       "floor_after_value": 0,
+       "total_cap": null,
+       "needs_net_profit_since_last": null,
+       "payout_day_counts": false,
+       "processing_fee": 30
+      },
+      "reactivation": {
+       "fee": 549,
+       "max": 2,
+       "window_days": 30,
+       "only_before_first_payout": true
+      },
+      "ends": "Closes at the loss floor or after more than 30 days without a trade. No fixed number of payouts; a move to the live stage is at Topstep's discretion."
+     },
+     "sources": {
+      "rules": [
+       "https://help.topstep.com/en/articles/8284197-trading-combine-parameters",
+       "https://help.topstep.com/en/articles/8284204-what-is-the-maximum-loss-limit",
+       "https://help.topstep.com/en/articles/8284208-consistency-at-topstep",
+       "https://help.topstep.com/en/articles/10490293-daily-loss-limit-in-the-trading-combine-and-express-funded-account",
+       "https://help.topstep.com/en/articles/8284215-express-funded-account-parameters",
+       "https://help.topstep.com/en/articles/8284223-what-is-the-scaling-plan",
+       "https://help.topstep.com/en/articles/13613539-risk-adjustments-high-risk-high-volatility"
+      ],
+      "fees": [
+       "https://help.topstep.com/en/articles/14289835-topstep-pricing-and-payment-questions",
+       "https://www.topstep.com/topstep-prop",
+       "https://help.topstep.com/en/articles/8284128-what-is-a-reset",
+       "https://help.topstep.com/en/articles/12060405-back2funded-rules-guidelines-and-how-it-works",
+       "https://help.topstep.com/en/articles/8284217-express-funded-account-activation"
+      ],
+      "payout": [
+       "https://help.topstep.com/en/articles/8284233-topstep-payout-policy",
+       "https://www.topstep.com/double-payout-caps-terms-conditions"
+      ]
+     },
+     "flags": [
+      "The doubled payout cap is a limited offer without an end date."
+     ],
+     "ready": true
+    },
+    {
+     "id": "topstep-combine-50k-noact-standard",
+     "plan": "Trading Combine 50K, No Activation Fee price, standard payouts",
+     "size": 50000,
+     "kind": "evaluation",
+     "on_sale": true,
+     "options": {
+      "price_path": "noactivation",
+      "daily_loss_limit": false,
+      "payout_path": "standard"
+     },
+     "steps": [
+      {
+       "target": 3000,
+       "min_days": 2,
+       "consistency": 0.55,
+       "consistency_basis": "share of total profit so far",
+       "max_calendar_days": null
+      }
+     ],
+     "loss": {
+      "amount": 2000,
+      "type": "eod",
+      "locks_at": 0,
+      "counts_open_losses": true
+     },
+     "daily_loss": null,
+     "max_contracts": {
+      "nq": 5,
+      "mnq": 50
+     },
+     "news_limit": {
+      "nq": 0,
+      "mnq": 3
+     },
+     "fees": {
+      "price": 95,
+      "billing": "monthly",
+      "activation": 0,
+      "reset": 95,
+      "max_resets": null
+     },
+     "limits": {
+      "buy_per_month": 5,
+      "max_funded_active": 5,
+      "resets_per_day": 2
+     },
+     "funded": {
+      "start": "Balance 0, floor -2000",
+      "loss": {
+       "amount": 2000,
+       "type": "eod",
+       "locks_at": 0,
+       "counts_open_losses": true
+      },
+      "daily_loss": null,
+      "scaling": [
+       {
+        "below_profit": 1500,
+        "nq": 2,
+        "mnq": 20
+       },
+       {
+        "below_profit": 2000,
+        "nq": 3,
+        "mnq": 30
+       },
+       {
+        "below_profit": null,
+        "nq": 5,
+        "mnq": 50
+       }
+      ],
+      "news_limit": [
+       {
+        "below_profit": 1500,
+        "nq": 0,
+        "mnq": 1
+       },
+       {
+        "below_profit": 2000,
+        "nq": 0,
+        "mnq": 1
+       },
+       {
+        "below_profit": null,
+        "nq": 0,
+        "mnq": 3
+       }
+      ],
+      "payout": {
+       "split": 0.9,
+       "first_tier": null,
+       "min_days": 5,
+       "day_min_profit": 150,
+       "consistency": null,
+       "consistency_basis": null,
+       "min": 125,
+       "cap": 2000,
+       "cap_list": null,
+       "share_of_profit": 0.5,
+       "buffer": 0,
+       "max_payouts": null,
+       "wait_days": null,
+       "floor_after": "Set to $0 (the start) by the first payout and stays there; what is left in the account is the room.",
+       "floor_after_value": 0,
+       "total_cap": null,
+       "needs_net_profit_since_last": true,
+       "payout_day_counts": false,
+       "processing_fee": 30
+      },
+      "reactivation": {
+       "fee": 599,
+       "max": 2,
+       "window_days": 30,
+       "only_before_first_payout": true
+      },
+      "ends": "Closes at the loss floor or after more than 30 days without a trade. No fixed number of payouts; a move to the live stage is at Topstep's discretion."
+     },
+     "sources": {
+      "rules": [
+       "https://help.topstep.com/en/articles/8284197-trading-combine-parameters",
+       "https://help.topstep.com/en/articles/8284204-what-is-the-maximum-loss-limit",
+       "https://help.topstep.com/en/articles/8284208-consistency-at-topstep",
+       "https://help.topstep.com/en/articles/10490293-daily-loss-limit-in-the-trading-combine-and-express-funded-account",
+       "https://help.topstep.com/en/articles/8284215-express-funded-account-parameters",
+       "https://help.topstep.com/en/articles/8284223-what-is-the-scaling-plan",
+       "https://help.topstep.com/en/articles/13613539-risk-adjustments-high-risk-high-volatility"
+      ],
+      "fees": [
+       "https://help.topstep.com/en/articles/14289835-topstep-pricing-and-payment-questions",
+       "https://www.topstep.com/topstep-prop",
+       "https://help.topstep.com/en/articles/8284128-what-is-a-reset",
+       "https://help.topstep.com/en/articles/12060405-back2funded-rules-guidelines-and-how-it-works",
+       "https://help.topstep.com/en/articles/8284217-express-funded-account-activation"
+      ],
+      "payout": [
+       "https://help.topstep.com/en/articles/8284233-topstep-payout-policy"
+      ]
+     },
+     "flags": [],
+     "ready": true
+    },
+    {
+     "id": "topstep-combine-50k-noact-consistency",
+     "plan": "Trading Combine 50K, No Activation Fee price, consistency payouts",
+     "size": 50000,
+     "kind": "evaluation",
+     "on_sale": true,
+     "options": {
+      "price_path": "noactivation",
+      "daily_loss_limit": false,
+      "payout_path": "consistency"
+     },
+     "steps": [
+      {
+       "target": 3000,
+       "min_days": 2,
+       "consistency": 0.55,
+       "consistency_basis": "share of total profit so far",
+       "max_calendar_days": null
+      }
+     ],
+     "loss": {
+      "amount": 2000,
+      "type": "eod",
+      "locks_at": 0,
+      "counts_open_losses": true
+     },
+     "daily_loss": null,
+     "max_contracts": {
+      "nq": 5,
+      "mnq": 50
+     },
+     "news_limit": {
+      "nq": 0,
+      "mnq": 3
+     },
+     "fees": {
+      "price": 95,
+      "billing": "monthly",
+      "activation": 0,
+      "reset": 95,
+      "max_resets": null
+     },
+     "limits": {
+      "buy_per_month": 5,
+      "max_funded_active": 5,
+      "resets_per_day": 2
+     },
+     "funded": {
+      "start": "Balance 0, floor -2000",
+      "loss": {
+       "amount": 2000,
+       "type": "eod",
+       "locks_at": 0,
+       "counts_open_losses": true
+      },
+      "daily_loss": null,
+      "scaling": [
+       {
+        "below_profit": 1500,
+        "nq": 2,
+        "mnq": 20
+       },
+       {
+        "below_profit": 2000,
+        "nq": 3,
+        "mnq": 30
+       },
+       {
+        "below_profit": null,
+        "nq": 5,
+        "mnq": 50
+       }
+      ],
+      "news_limit": [
+       {
+        "below_profit": 1500,
+        "nq": 0,
+        "mnq": 1
+       },
+       {
+        "below_profit": 2000,
+        "nq": 0,
+        "mnq": 1
+       },
+       {
+        "below_profit": null,
+        "nq": 0,
+        "mnq": 3
+       }
+      ],
+      "payout": {
+       "split": 0.9,
+       "first_tier": null,
+       "min_days": 3,
+       "day_min_profit": null,
+       "consistency": 0.4,
+       "consistency_basis": "best day as share of total net profit since the last payout, at most 40%, not rounded",
+       "min": 125,
+       "cap": 3000,
+       "cap_list": null,
+       "share_of_profit": 0.5,
+       "buffer": 0,
+       "max_payouts": null,
+       "wait_days": null,
+       "floor_after": "Set to $0 (the start) by the first payout and stays there; what is left in the account is the room.",
+       "floor_after_value": 0,
+       "total_cap": null,
+       "needs_net_profit_since_last": null,
+       "payout_day_counts": false,
+       "processing_fee": 30
+      },
+      "reactivation": {
+       "fee": 599,
+       "max": 2,
+       "window_days": 30,
+       "only_before_first_payout": true
+      },
+      "ends": "Closes at the loss floor or after more than 30 days without a trade. No fixed number of payouts; a move to the live stage is at Topstep's discretion."
+     },
+     "sources": {
+      "rules": [
+       "https://help.topstep.com/en/articles/8284197-trading-combine-parameters",
+       "https://help.topstep.com/en/articles/8284204-what-is-the-maximum-loss-limit",
+       "https://help.topstep.com/en/articles/8284208-consistency-at-topstep",
+       "https://help.topstep.com/en/articles/10490293-daily-loss-limit-in-the-trading-combine-and-express-funded-account",
+       "https://help.topstep.com/en/articles/8284215-express-funded-account-parameters",
+       "https://help.topstep.com/en/articles/8284223-what-is-the-scaling-plan",
+       "https://help.topstep.com/en/articles/13613539-risk-adjustments-high-risk-high-volatility"
+      ],
+      "fees": [
+       "https://help.topstep.com/en/articles/14289835-topstep-pricing-and-payment-questions",
+       "https://www.topstep.com/topstep-prop",
+       "https://help.topstep.com/en/articles/8284128-what-is-a-reset",
+       "https://help.topstep.com/en/articles/12060405-back2funded-rules-guidelines-and-how-it-works",
+       "https://help.topstep.com/en/articles/8284217-express-funded-account-activation"
+      ],
+      "payout": [
+       "https://help.topstep.com/en/articles/8284233-topstep-payout-policy"
+      ]
+     },
+     "flags": [],
+     "ready": true
+    },
+    {
+     "id": "topstep-combine-50k-noact-dll-standard",
+     "plan": "Trading Combine 50K, No Activation Fee price, with daily loss limit, standard payouts",
+     "size": 50000,
+     "kind": "evaluation",
+     "on_sale": true,
+     "options": {
+      "price_path": "noactivation",
+      "daily_loss_limit": true,
+      "payout_path": "standard"
+     },
+     "steps": [
+      {
+       "target": 3000,
+       "min_days": 2,
+       "consistency": 0.55,
+       "consistency_basis": "share of total profit so far",
+       "max_calendar_days": null
+      }
+     ],
+     "loss": {
+      "amount": 2000,
+      "type": "eod",
+      "locks_at": 0,
+      "counts_open_losses": true
+     },
+     "daily_loss": {
+      "amount": 1000,
+      "type": "soft"
+     },
+     "max_contracts": {
+      "nq": 5,
+      "mnq": 50
+     },
+     "news_limit": {
+      "nq": 0,
+      "mnq": 3
+     },
+     "fees": {
+      "price": 85,
+      "billing": "monthly",
+      "activation": 0,
+      "reset": null,
+      "max_resets": null
+     },
+     "limits": {
+      "buy_per_month": 20,
+      "max_funded_active": 5,
+      "resets_per_day": 2
+     },
+     "funded": {
+      "start": "Balance 0, floor -2000",
+      "loss": {
+       "amount": 2000,
+       "type": "eod",
+       "locks_at": 0,
+       "counts_open_losses": true
+      },
+      "daily_loss": {
+       "amount": 1000,
+       "type": "soft"
+      },
+      "scaling": [
+       {
+        "below_profit": 1500,
+        "nq": 2,
+        "mnq": 20
+       },
+       {
+        "below_profit": 2000,
+        "nq": 3,
+        "mnq": 30
+       },
+       {
+        "below_profit": null,
+        "nq": 5,
+        "mnq": 50
+       }
+      ],
+      "news_limit": [
+       {
+        "below_profit": 1500,
+        "nq": 0,
+        "mnq": 1
+       },
+       {
+        "below_profit": 2000,
+        "nq": 0,
+        "mnq": 1
+       },
+       {
+        "below_profit": null,
+        "nq": 0,
+        "mnq": 3
+       }
+      ],
+      "payout": {
+       "split": 0.9,
+       "first_tier": null,
+       "min_days": 5,
+       "day_min_profit": 150,
+       "consistency": null,
+       "consistency_basis": null,
+       "min": 125,
+       "cap": 4000,
+       "cap_list": null,
+       "share_of_profit": 0.5,
+       "buffer": 0,
+       "max_payouts": null,
+       "wait_days": null,
+       "floor_after": "Set to $0 (the start) by the first payout and stays there; what is left in the account is the room.",
+       "floor_after_value": 0,
+       "total_cap": null,
+       "needs_net_profit_since_last": true,
+       "payout_day_counts": false,
+       "processing_fee": 30
+      },
+      "reactivation": {
+       "fee": 549,
+       "max": 2,
+       "window_days": 30,
+       "only_before_first_payout": true
+      },
+      "ends": "Closes at the loss floor or after more than 30 days without a trade. No fixed number of payouts; a move to the live stage is at Topstep's discretion."
+     },
+     "sources": {
+      "rules": [
+       "https://help.topstep.com/en/articles/8284197-trading-combine-parameters",
+       "https://help.topstep.com/en/articles/8284204-what-is-the-maximum-loss-limit",
+       "https://help.topstep.com/en/articles/8284208-consistency-at-topstep",
+       "https://help.topstep.com/en/articles/10490293-daily-loss-limit-in-the-trading-combine-and-express-funded-account",
+       "https://help.topstep.com/en/articles/8284215-express-funded-account-parameters",
+       "https://help.topstep.com/en/articles/8284223-what-is-the-scaling-plan",
+       "https://help.topstep.com/en/articles/13613539-risk-adjustments-high-risk-high-volatility"
+      ],
+      "fees": [
+       "https://help.topstep.com/en/articles/14289835-topstep-pricing-and-payment-questions",
+       "https://www.topstep.com/topstep-prop",
+       "https://help.topstep.com/en/articles/8284128-what-is-a-reset",
+       "https://help.topstep.com/en/articles/12060405-back2funded-rules-guidelines-and-how-it-works",
+       "https://help.topstep.com/en/articles/8284217-express-funded-account-activation"
+      ],
+      "payout": [
+       "https://help.topstep.com/en/articles/8284233-topstep-payout-policy",
+       "https://www.topstep.com/double-payout-caps-terms-conditions"
+      ]
+     },
+     "flags": [
+      "Reset price of this version with the daily loss limit is not published (95 without it; on the 100K the reset equals the discounted monthly price).",
+      "The doubled payout cap is a limited offer without an end date."
+     ],
+     "ready": false
+    },
+    {
+     "id": "topstep-combine-50k-noact-dll-consistency",
+     "plan": "Trading Combine 50K, No Activation Fee price, with daily loss limit, consistency payouts",
+     "size": 50000,
+     "kind": "evaluation",
+     "on_sale": true,
+     "options": {
+      "price_path": "noactivation",
+      "daily_loss_limit": true,
+      "payout_path": "consistency"
+     },
+     "steps": [
+      {
+       "target": 3000,
+       "min_days": 2,
+       "consistency": 0.55,
+       "consistency_basis": "share of total profit so far",
+       "max_calendar_days": null
+      }
+     ],
+     "loss": {
+      "amount": 2000,
+      "type": "eod",
+      "locks_at": 0,
+      "counts_open_losses": true
+     },
+     "daily_loss": {
+      "amount": 1000,
+      "type": "soft"
+     },
+     "max_contracts": {
+      "nq": 5,
+      "mnq": 50
+     },
+     "news_limit": {
+      "nq": 0,
+      "mnq": 3
+     },
+     "fees": {
+      "price": 85,
+      "billing": "monthly",
+      "activation": 0,
+      "reset": null,
+      "max_resets": null
+     },
+     "limits": {
+      "buy_per_month": 20,
+      "max_funded_active": 5,
+      "resets_per_day": 2
+     },
+     "funded": {
+      "start": "Balance 0, floor -2000",
+      "loss": {
+       "amount": 2000,
+       "type": "eod",
+       "locks_at": 0,
+       "counts_open_losses": true
+      },
+      "daily_loss": {
+       "amount": 1000,
+       "type": "soft"
+      },
+      "scaling": [
+       {
+        "below_profit": 1500,
+        "nq": 2,
+        "mnq": 20
+       },
+       {
+        "below_profit": 2000,
+        "nq": 3,
+        "mnq": 30
+       },
+       {
+        "below_profit": null,
+        "nq": 5,
+        "mnq": 50
+       }
+      ],
+      "news_limit": [
+       {
+        "below_profit": 1500,
+        "nq": 0,
+        "mnq": 1
+       },
+       {
+        "below_profit": 2000,
+        "nq": 0,
+        "mnq": 1
+       },
+       {
+        "below_profit": null,
+        "nq": 0,
+        "mnq": 3
+       }
+      ],
+      "payout": {
+       "split": 0.9,
+       "first_tier": null,
+       "min_days": 3,
+       "day_min_profit": null,
+       "consistency": 0.4,
+       "consistency_basis": "best day as share of total net profit since the last payout, at most 40%, not rounded",
+       "min": 125,
+       "cap": 6000,
+       "cap_list": null,
+       "share_of_profit": 0.5,
+       "buffer": 0,
+       "max_payouts": null,
+       "wait_days": null,
+       "floor_after": "Set to $0 (the start) by the first payout and stays there; what is left in the account is the room.",
+       "floor_after_value": 0,
+       "total_cap": null,
+       "needs_net_profit_since_last": null,
+       "payout_day_counts": false,
+       "processing_fee": 30
+      },
+      "reactivation": {
+       "fee": 549,
+       "max": 2,
+       "window_days": 30,
+       "only_before_first_payout": true
+      },
+      "ends": "Closes at the loss floor or after more than 30 days without a trade. No fixed number of payouts; a move to the live stage is at Topstep's discretion."
+     },
+     "sources": {
+      "rules": [
+       "https://help.topstep.com/en/articles/8284197-trading-combine-parameters",
+       "https://help.topstep.com/en/articles/8284204-what-is-the-maximum-loss-limit",
+       "https://help.topstep.com/en/articles/8284208-consistency-at-topstep",
+       "https://help.topstep.com/en/articles/10490293-daily-loss-limit-in-the-trading-combine-and-express-funded-account",
+       "https://help.topstep.com/en/articles/8284215-express-funded-account-parameters",
+       "https://help.topstep.com/en/articles/8284223-what-is-the-scaling-plan",
+       "https://help.topstep.com/en/articles/13613539-risk-adjustments-high-risk-high-volatility"
+      ],
+      "fees": [
+       "https://help.topstep.com/en/articles/14289835-topstep-pricing-and-payment-questions",
+       "https://www.topstep.com/topstep-prop",
+       "https://help.topstep.com/en/articles/8284128-what-is-a-reset",
+       "https://help.topstep.com/en/articles/12060405-back2funded-rules-guidelines-and-how-it-works",
+       "https://help.topstep.com/en/articles/8284217-express-funded-account-activation"
+      ],
+      "payout": [
+       "https://help.topstep.com/en/articles/8284233-topstep-payout-policy",
+       "https://www.topstep.com/double-payout-caps-terms-conditions"
+      ]
+     },
+     "flags": [
+      "Reset price of this version with the daily loss limit is not published (95 without it; on the 100K the reset equals the discounted monthly price).",
+      "The doubled payout cap is a limited offer without an end date."
+     ],
+     "ready": false
+    },
+    {
+     "id": "topstep-combine-100k-std-standard",
+     "plan": "Trading Combine 100K, Standard price, standard payouts",
+     "size": 100000,
+     "kind": "evaluation",
+     "on_sale": true,
+     "options": {
+      "price_path": "standard",
+      "daily_loss_limit": false,
+      "payout_path": "standard"
+     },
+     "steps": [
+      {
+       "target": 6000,
+       "min_days": 2,
+       "consistency": 0.55,
+       "consistency_basis": "share of total profit so far",
+       "max_calendar_days": null
+      }
+     ],
+     "loss": {
+      "amount": 3000,
+      "type": "eod",
+      "locks_at": 0,
+      "counts_open_losses": true
+     },
+     "daily_loss": null,
+     "max_contracts": {
+      "nq": 10,
+      "mnq": 100
+     },
+     "news_limit": {
+      "nq": 0,
+      "mnq": 6
+     },
+     "fees": {
+      "price": 99,
+      "billing": "monthly",
+      "activation": 149,
+      "reset": 99,
+      "max_resets": null
+     },
+     "limits": {
+      "buy_per_month": 5,
+      "max_funded_active": 5,
+      "resets_per_day": 2
+     },
+     "funded": {
+      "start": "Balance 0, floor -3000",
+      "loss": {
+       "amount": 3000,
+       "type": "eod",
+       "locks_at": 0,
+       "counts_open_losses": true
+      },
+      "daily_loss": null,
+      "scaling": [
+       {
+        "below_profit": 1500,
+        "nq": 3,
+        "mnq": 30
+       },
+       {
+        "below_profit": 2000,
+        "nq": 4,
+        "mnq": 40
+       },
+       {
+        "below_profit": 3000,
+        "nq": 5,
+        "mnq": 50
+       },
+       {
+        "below_profit": null,
+        "nq": 10,
+        "mnq": 100
+       }
+      ],
+      "news_limit": [
+       {
+        "below_profit": 1500,
+        "nq": 0,
+        "mnq": 1
+       },
+       {
+        "below_profit": 2000,
+        "nq": 0,
+        "mnq": 2
+       },
+       {
+        "below_profit": 3000,
+        "nq": 0,
+        "mnq": 3
+       },
+       {
+        "below_profit": null,
+        "nq": 0,
+        "mnq": 6
+       }
+      ],
+      "payout": {
+       "split": 0.9,
+       "first_tier": null,
+       "min_days": 5,
+       "day_min_profit": 150,
+       "consistency": null,
+       "consistency_basis": null,
+       "min": 125,
+       "cap": 3000,
+       "cap_list": null,
+       "share_of_profit": 0.5,
+       "buffer": 0,
+       "max_payouts": null,
+       "wait_days": null,
+       "floor_after": "Set to $0 (the start) by the first payout and stays there; what is left in the account is the room.",
+       "floor_after_value": 0,
+       "total_cap": null,
+       "needs_net_profit_since_last": true,
+       "payout_day_counts": false,
+       "processing_fee": 30
+      },
+      "reactivation": {
+       "fee": 699,
+       "max": 2,
+       "window_days": 30,
+       "only_before_first_payout": true
+      },
+      "ends": "Closes at the loss floor or after more than 30 days without a trade. No fixed number of payouts; a move to the live stage is at Topstep's discretion."
+     },
+     "sources": {
+      "rules": [
+       "https://help.topstep.com/en/articles/8284197-trading-combine-parameters",
+       "https://help.topstep.com/en/articles/8284204-what-is-the-maximum-loss-limit",
+       "https://help.topstep.com/en/articles/8284208-consistency-at-topstep",
+       "https://help.topstep.com/en/articles/10490293-daily-loss-limit-in-the-trading-combine-and-express-funded-account",
+       "https://help.topstep.com/en/articles/8284215-express-funded-account-parameters",
+       "https://help.topstep.com/en/articles/8284223-what-is-the-scaling-plan",
+       "https://help.topstep.com/en/articles/13613539-risk-adjustments-high-risk-high-volatility"
+      ],
+      "fees": [
+       "https://help.topstep.com/en/articles/14289835-topstep-pricing-and-payment-questions",
+       "https://www.topstep.com/topstep-prop",
+       "https://help.topstep.com/en/articles/8284128-what-is-a-reset",
+       "https://help.topstep.com/en/articles/12060405-back2funded-rules-guidelines-and-how-it-works",
+       "https://help.topstep.com/en/articles/8284217-express-funded-account-activation"
+      ],
+      "payout": [
+       "https://help.topstep.com/en/articles/8284233-topstep-payout-policy"
+      ]
+     },
+     "flags": [],
+     "ready": true
+    },
+    {
+     "id": "topstep-combine-100k-std-consistency",
+     "plan": "Trading Combine 100K, Standard price, consistency payouts",
+     "size": 100000,
+     "kind": "evaluation",
+     "on_sale": true,
+     "options": {
+      "price_path": "standard",
+      "daily_loss_limit": false,
+      "payout_path": "consistency"
+     },
+     "steps": [
+      {
+       "target": 6000,
+       "min_days": 2,
+       "consistency": 0.55,
+       "consistency_basis": "share of total profit so far",
+       "max_calendar_days": null
+      }
+     ],
+     "loss": {
+      "amount": 3000,
+      "type": "eod",
+      "locks_at": 0,
+      "counts_open_losses": true
+     },
+     "daily_loss": null,
+     "max_contracts": {
+      "nq": 10,
+      "mnq": 100
+     },
+     "news_limit": {
+      "nq": 0,
+      "mnq": 6
+     },
+     "fees": {
+      "price": 99,
+      "billing": "monthly",
+      "activation": 149,
+      "reset": 99,
+      "max_resets": null
+     },
+     "limits": {
+      "buy_per_month": 5,
+      "max_funded_active": 5,
+      "resets_per_day": 2
+     },
+     "funded": {
+      "start": "Balance 0, floor -3000",
+      "loss": {
+       "amount": 3000,
+       "type": "eod",
+       "locks_at": 0,
+       "counts_open_losses": true
+      },
+      "daily_loss": null,
+      "scaling": [
+       {
+        "below_profit": 1500,
+        "nq": 3,
+        "mnq": 30
+       },
+       {
+        "below_profit": 2000,
+        "nq": 4,
+        "mnq": 40
+       },
+       {
+        "below_profit": 3000,
+        "nq": 5,
+        "mnq": 50
+       },
+       {
+        "below_profit": null,
+        "nq": 10,
+        "mnq": 100
+       }
+      ],
+      "news_limit": [
+       {
+        "below_profit": 1500,
+        "nq": 0,
+        "mnq": 1
+       },
+       {
+        "below_profit": 2000,
+        "nq": 0,
+        "mnq": 2
+       },
+       {
+        "below_profit": 3000,
+        "nq": 0,
+        "mnq": 3
+       },
+       {
+        "below_profit": null,
+        "nq": 0,
+        "mnq": 6
+       }
+      ],
+      "payout": {
+       "split": 0.9,
+       "first_tier": null,
+       "min_days": 3,
+       "day_min_profit": null,
+       "consistency": 0.4,
+       "consistency_basis": "best day as share of total net profit since the last payout, at most 40%, not rounded",
+       "min": 125,
+       "cap": 4000,
+       "cap_list": null,
+       "share_of_profit": 0.5,
+       "buffer": 0,
+       "max_payouts": null,
+       "wait_days": null,
+       "floor_after": "Set to $0 (the start) by the first payout and stays there; what is left in the account is the room.",
+       "floor_after_value": 0,
+       "total_cap": null,
+       "needs_net_profit_since_last": null,
+       "payout_day_counts": false,
+       "processing_fee": 30
+      },
+      "reactivation": {
+       "fee": 699,
+       "max": 2,
+       "window_days": 30,
+       "only_before_first_payout": true
+      },
+      "ends": "Closes at the loss floor or after more than 30 days without a trade. No fixed number of payouts; a move to the live stage is at Topstep's discretion."
+     },
+     "sources": {
+      "rules": [
+       "https://help.topstep.com/en/articles/8284197-trading-combine-parameters",
+       "https://help.topstep.com/en/articles/8284204-what-is-the-maximum-loss-limit",
+       "https://help.topstep.com/en/articles/8284208-consistency-at-topstep",
+       "https://help.topstep.com/en/articles/10490293-daily-loss-limit-in-the-trading-combine-and-express-funded-account",
+       "https://help.topstep.com/en/articles/8284215-express-funded-account-parameters",
+       "https://help.topstep.com/en/articles/8284223-what-is-the-scaling-plan",
+       "https://help.topstep.com/en/articles/13613539-risk-adjustments-high-risk-high-volatility"
+      ],
+      "fees": [
+       "https://help.topstep.com/en/articles/14289835-topstep-pricing-and-payment-questions",
+       "https://www.topstep.com/topstep-prop",
+       "https://help.topstep.com/en/articles/8284128-what-is-a-reset",
+       "https://help.topstep.com/en/articles/12060405-back2funded-rules-guidelines-and-how-it-works",
+       "https://help.topstep.com/en/articles/8284217-express-funded-account-activation"
+      ],
+      "payout": [
+       "https://help.topstep.com/en/articles/8284233-topstep-payout-policy"
+      ]
+     },
+     "flags": [],
+     "ready": true
+    },
+    {
+     "id": "topstep-combine-100k-std-dll-standard",
+     "plan": "Trading Combine 100K, Standard price, with daily loss limit, standard payouts",
+     "size": 100000,
+     "kind": "evaluation",
+     "on_sale": true,
+     "options": {
+      "price_path": "standard",
+      "daily_loss_limit": true,
+      "payout_path": "standard"
+     },
+     "steps": [
+      {
+       "target": 6000,
+       "min_days": 2,
+       "consistency": 0.55,
+       "consistency_basis": "share of total profit so far",
+       "max_calendar_days": null
+      }
+     ],
+     "loss": {
+      "amount": 3000,
+      "type": "eod",
+      "locks_at": 0,
+      "counts_open_losses": true
+     },
+     "daily_loss": {
+      "amount": 2000,
+      "type": "soft"
+     },
+     "max_contracts": {
+      "nq": 10,
+      "mnq": 100
+     },
+     "news_limit": {
+      "nq": 0,
+      "mnq": 6
+     },
+     "fees": {
+      "price": 99,
+      "billing": "monthly",
+      "activation": 149,
+      "reset": 99,
+      "max_resets": null
+     },
+     "limits": {
+      "buy_per_month": 20,
+      "max_funded_active": 5,
+      "resets_per_day": 2
+     },
+     "funded": {
+      "start": "Balance 0, floor -3000",
+      "loss": {
+       "amount": 3000,
+       "type": "eod",
+       "locks_at": 0,
+       "counts_open_losses": true
+      },
+      "daily_loss": {
+       "amount": 2000,
+       "type": "soft"
+      },
+      "scaling": [
+       {
+        "below_profit": 1500,
+        "nq": 3,
+        "mnq": 30
+       },
+       {
+        "below_profit": 2000,
+        "nq": 4,
+        "mnq": 40
+       },
+       {
+        "below_profit": 3000,
+        "nq": 5,
+        "mnq": 50
+       },
+       {
+        "below_profit": null,
+        "nq": 10,
+        "mnq": 100
+       }
+      ],
+      "news_limit": [
+       {
+        "below_profit": 1500,
+        "nq": 0,
+        "mnq": 1
+       },
+       {
+        "below_profit": 2000,
+        "nq": 0,
+        "mnq": 2
+       },
+       {
+        "below_profit": 3000,
+        "nq": 0,
+        "mnq": 3
+       },
+       {
+        "below_profit": null,
+        "nq": 0,
+        "mnq": 6
+       }
+      ],
+      "payout": {
+       "split": 0.9,
+       "first_tier": null,
+       "min_days": 5,
+       "day_min_profit": 150,
+       "consistency": null,
+       "consistency_basis": null,
+       "min": 125,
+       "cap": 6000,
+       "cap_list": null,
+       "share_of_profit": 0.5,
+       "buffer": 0,
+       "max_payouts": null,
+       "wait_days": null,
+       "floor_after": "Set to $0 (the start) by the first payout and stays there; what is left in the account is the room.",
+       "floor_after_value": 0,
+       "total_cap": null,
+       "needs_net_profit_since_last": true,
+       "payout_day_counts": false,
+       "processing_fee": 30
+      },
+      "reactivation": {
+       "fee": 649,
+       "max": 2,
+       "window_days": 30,
+       "only_before_first_payout": true
+      },
+      "ends": "Closes at the loss floor or after more than 30 days without a trade. No fixed number of payouts; a move to the live stage is at Topstep's discretion."
+     },
+     "sources": {
+      "rules": [
+       "https://help.topstep.com/en/articles/8284197-trading-combine-parameters",
+       "https://help.topstep.com/en/articles/8284204-what-is-the-maximum-loss-limit",
+       "https://help.topstep.com/en/articles/8284208-consistency-at-topstep",
+       "https://help.topstep.com/en/articles/10490293-daily-loss-limit-in-the-trading-combine-and-express-funded-account",
+       "https://help.topstep.com/en/articles/8284215-express-funded-account-parameters",
+       "https://help.topstep.com/en/articles/8284223-what-is-the-scaling-plan",
+       "https://help.topstep.com/en/articles/13613539-risk-adjustments-high-risk-high-volatility"
+      ],
+      "fees": [
+       "https://help.topstep.com/en/articles/14289835-topstep-pricing-and-payment-questions",
+       "https://www.topstep.com/topstep-prop",
+       "https://help.topstep.com/en/articles/8284128-what-is-a-reset",
+       "https://help.topstep.com/en/articles/12060405-back2funded-rules-guidelines-and-how-it-works",
+       "https://help.topstep.com/en/articles/8284217-express-funded-account-activation"
+      ],
+      "payout": [
+       "https://help.topstep.com/en/articles/8284233-topstep-payout-policy",
+       "https://www.topstep.com/double-payout-caps-terms-conditions"
+      ]
+     },
+     "flags": [
+      "The doubled payout cap is a limited offer without an end date."
+     ],
+     "ready": true
+    },
+    {
+     "id": "topstep-combine-100k-std-dll-consistency",
+     "plan": "Trading Combine 100K, Standard price, with daily loss limit, consistency payouts",
+     "size": 100000,
+     "kind": "evaluation",
+     "on_sale": true,
+     "options": {
+      "price_path": "standard",
+      "daily_loss_limit": true,
+      "payout_path": "consistency"
+     },
+     "steps": [
+      {
+       "target": 6000,
+       "min_days": 2,
+       "consistency": 0.55,
+       "consistency_basis": "share of total profit so far",
+       "max_calendar_days": null
+      }
+     ],
+     "loss": {
+      "amount": 3000,
+      "type": "eod",
+      "locks_at": 0,
+      "counts_open_losses": true
+     },
+     "daily_loss": {
+      "amount": 2000,
+      "type": "soft"
+     },
+     "max_contracts": {
+      "nq": 10,
+      "mnq": 100
+     },
+     "news_limit": {
+      "nq": 0,
+      "mnq": 6
+     },
+     "fees": {
+      "price": 99,
+      "billing": "monthly",
+      "activation": 149,
+      "reset": 99,
+      "max_resets": null
+     },
+     "limits": {
+      "buy_per_month": 20,
+      "max_funded_active": 5,
+      "resets_per_day": 2
+     },
+     "funded": {
+      "start": "Balance 0, floor -3000",
+      "loss": {
+       "amount": 3000,
+       "type": "eod",
+       "locks_at": 0,
+       "counts_open_losses": true
+      },
+      "daily_loss": {
+       "amount": 2000,
+       "type": "soft"
+      },
+      "scaling": [
+       {
+        "below_profit": 1500,
+        "nq": 3,
+        "mnq": 30
+       },
+       {
+        "below_profit": 2000,
+        "nq": 4,
+        "mnq": 40
+       },
+       {
+        "below_profit": 3000,
+        "nq": 5,
+        "mnq": 50
+       },
+       {
+        "below_profit": null,
+        "nq": 10,
+        "mnq": 100
+       }
+      ],
+      "news_limit": [
+       {
+        "below_profit": 1500,
+        "nq": 0,
+        "mnq": 1
+       },
+       {
+        "below_profit": 2000,
+        "nq": 0,
+        "mnq": 2
+       },
+       {
+        "below_profit": 3000,
+        "nq": 0,
+        "mnq": 3
+       },
+       {
+        "below_profit": null,
+        "nq": 0,
+        "mnq": 6
+       }
+      ],
+      "payout": {
+       "split": 0.9,
+       "first_tier": null,
+       "min_days": 3,
+       "day_min_profit": null,
+       "consistency": 0.4,
+       "consistency_basis": "best day as share of total net profit since the last payout, at most 40%, not rounded",
+       "min": 125,
+       "cap": 8000,
+       "cap_list": null,
+       "share_of_profit": 0.5,
+       "buffer": 0,
+       "max_payouts": null,
+       "wait_days": null,
+       "floor_after": "Set to $0 (the start) by the first payout and stays there; what is left in the account is the room.",
+       "floor_after_value": 0,
+       "total_cap": null,
+       "needs_net_profit_since_last": null,
+       "payout_day_counts": false,
+       "processing_fee": 30
+      },
+      "reactivation": {
+       "fee": 649,
+       "max": 2,
+       "window_days": 30,
+       "only_before_first_payout": true
+      },
+      "ends": "Closes at the loss floor or after more than 30 days without a trade. No fixed number of payouts; a move to the live stage is at Topstep's discretion."
+     },
+     "sources": {
+      "rules": [
+       "https://help.topstep.com/en/articles/8284197-trading-combine-parameters",
+       "https://help.topstep.com/en/articles/8284204-what-is-the-maximum-loss-limit",
+       "https://help.topstep.com/en/articles/8284208-consistency-at-topstep",
+       "https://help.topstep.com/en/articles/10490293-daily-loss-limit-in-the-trading-combine-and-express-funded-account",
+       "https://help.topstep.com/en/articles/8284215-express-funded-account-parameters",
+       "https://help.topstep.com/en/articles/8284223-what-is-the-scaling-plan",
+       "https://help.topstep.com/en/articles/13613539-risk-adjustments-high-risk-high-volatility"
+      ],
+      "fees": [
+       "https://help.topstep.com/en/articles/14289835-topstep-pricing-and-payment-questions",
+       "https://www.topstep.com/topstep-prop",
+       "https://help.topstep.com/en/articles/8284128-what-is-a-reset",
+       "https://help.topstep.com/en/articles/12060405-back2funded-rules-guidelines-and-how-it-works",
+       "https://help.topstep.com/en/articles/8284217-express-funded-account-activation"
+      ],
+      "payout": [
+       "https://help.topstep.com/en/articles/8284233-topstep-payout-policy",
+       "https://www.topstep.com/double-payout-caps-terms-conditions"
+      ]
+     },
+     "flags": [
+      "The doubled payout cap is a limited offer without an end date."
+     ],
+     "ready": true
+    },
+    {
+     "id": "topstep-combine-100k-noact-standard",
+     "plan": "Trading Combine 100K, No Activation Fee price, standard payouts",
+     "size": 100000,
+     "kind": "evaluation",
+     "on_sale": true,
+     "options": {
+      "price_path": "noactivation",
+      "daily_loss_limit": false,
+      "payout_path": "standard"
+     },
+     "steps": [
+      {
+       "target": 6000,
+       "min_days": 2,
+       "consistency": 0.55,
+       "consistency_basis": "share of total profit so far",
+       "max_calendar_days": null
+      }
+     ],
+     "loss": {
+      "amount": 3000,
+      "type": "eod",
+      "locks_at": 0,
+      "counts_open_losses": true
+     },
+     "daily_loss": null,
+     "max_contracts": {
+      "nq": 10,
+      "mnq": 100
+     },
+     "news_limit": {
+      "nq": 0,
+      "mnq": 6
+     },
+     "fees": {
+      "price": 149,
+      "billing": "monthly",
+      "activation": 0,
+      "reset": 149,
+      "max_resets": null
+     },
+     "limits": {
+      "buy_per_month": 5,
+      "max_funded_active": 5,
+      "resets_per_day": 2
+     },
+     "funded": {
+      "start": "Balance 0, floor -3000",
+      "loss": {
+       "amount": 3000,
+       "type": "eod",
+       "locks_at": 0,
+       "counts_open_losses": true
+      },
+      "daily_loss": null,
+      "scaling": [
+       {
+        "below_profit": 1500,
+        "nq": 3,
+        "mnq": 30
+       },
+       {
+        "below_profit": 2000,
+        "nq": 4,
+        "mnq": 40
+       },
+       {
+        "below_profit": 3000,
+        "nq": 5,
+        "mnq": 50
+       },
+       {
+        "below_profit": null,
+        "nq": 10,
+        "mnq": 100
+       }
+      ],
+      "news_limit": [
+       {
+        "below_profit": 1500,
+        "nq": 0,
+        "mnq": 1
+       },
+       {
+        "below_profit": 2000,
+        "nq": 0,
+        "mnq": 2
+       },
+       {
+        "below_profit": 3000,
+        "nq": 0,
+        "mnq": 3
+       },
+       {
+        "below_profit": null,
+        "nq": 0,
+        "mnq": 6
+       }
+      ],
+      "payout": {
+       "split": 0.9,
+       "first_tier": null,
+       "min_days": 5,
+       "day_min_profit": 150,
+       "consistency": null,
+       "consistency_basis": null,
+       "min": 125,
+       "cap": 3000,
+       "cap_list": null,
+       "share_of_profit": 0.5,
+       "buffer": 0,
+       "max_payouts": null,
+       "wait_days": null,
+       "floor_after": "Set to $0 (the start) by the first payout and stays there; what is left in the account is the room.",
+       "floor_after_value": 0,
+       "total_cap": null,
+       "needs_net_profit_since_last": true,
+       "payout_day_counts": false,
+       "processing_fee": 30
+      },
+      "reactivation": {
+       "fee": 699,
+       "max": 2,
+       "window_days": 30,
+       "only_before_first_payout": true
+      },
+      "ends": "Closes at the loss floor or after more than 30 days without a trade. No fixed number of payouts; a move to the live stage is at Topstep's discretion."
+     },
+     "sources": {
+      "rules": [
+       "https://help.topstep.com/en/articles/8284197-trading-combine-parameters",
+       "https://help.topstep.com/en/articles/8284204-what-is-the-maximum-loss-limit",
+       "https://help.topstep.com/en/articles/8284208-consistency-at-topstep",
+       "https://help.topstep.com/en/articles/10490293-daily-loss-limit-in-the-trading-combine-and-express-funded-account",
+       "https://help.topstep.com/en/articles/8284215-express-funded-account-parameters",
+       "https://help.topstep.com/en/articles/8284223-what-is-the-scaling-plan",
+       "https://help.topstep.com/en/articles/13613539-risk-adjustments-high-risk-high-volatility"
+      ],
+      "fees": [
+       "https://help.topstep.com/en/articles/14289835-topstep-pricing-and-payment-questions",
+       "https://www.topstep.com/topstep-prop",
+       "https://help.topstep.com/en/articles/8284128-what-is-a-reset",
+       "https://help.topstep.com/en/articles/12060405-back2funded-rules-guidelines-and-how-it-works",
+       "https://help.topstep.com/en/articles/8284217-express-funded-account-activation"
+      ],
+      "payout": [
+       "https://help.topstep.com/en/articles/8284233-topstep-payout-policy"
+      ]
+     },
+     "flags": [],
+     "ready": true
+    },
+    {
+     "id": "topstep-combine-100k-noact-consistency",
+     "plan": "Trading Combine 100K, No Activation Fee price, consistency payouts",
+     "size": 100000,
+     "kind": "evaluation",
+     "on_sale": true,
+     "options": {
+      "price_path": "noactivation",
+      "daily_loss_limit": false,
+      "payout_path": "consistency"
+     },
+     "steps": [
+      {
+       "target": 6000,
+       "min_days": 2,
+       "consistency": 0.55,
+       "consistency_basis": "share of total profit so far",
+       "max_calendar_days": null
+      }
+     ],
+     "loss": {
+      "amount": 3000,
+      "type": "eod",
+      "locks_at": 0,
+      "counts_open_losses": true
+     },
+     "daily_loss": null,
+     "max_contracts": {
+      "nq": 10,
+      "mnq": 100
+     },
+     "news_limit": {
+      "nq": 0,
+      "mnq": 6
+     },
+     "fees": {
+      "price": 149,
+      "billing": "monthly",
+      "activation": 0,
+      "reset": 149,
+      "max_resets": null
+     },
+     "limits": {
+      "buy_per_month": 5,
+      "max_funded_active": 5,
+      "resets_per_day": 2
+     },
+     "funded": {
+      "start": "Balance 0, floor -3000",
+      "loss": {
+       "amount": 3000,
+       "type": "eod",
+       "locks_at": 0,
+       "counts_open_losses": true
+      },
+      "daily_loss": null,
+      "scaling": [
+       {
+        "below_profit": 1500,
+        "nq": 3,
+        "mnq": 30
+       },
+       {
+        "below_profit": 2000,
+        "nq": 4,
+        "mnq": 40
+       },
+       {
+        "below_profit": 3000,
+        "nq": 5,
+        "mnq": 50
+       },
+       {
+        "below_profit": null,
+        "nq": 10,
+        "mnq": 100
+       }
+      ],
+      "news_limit": [
+       {
+        "below_profit": 1500,
+        "nq": 0,
+        "mnq": 1
+       },
+       {
+        "below_profit": 2000,
+        "nq": 0,
+        "mnq": 2
+       },
+       {
+        "below_profit": 3000,
+        "nq": 0,
+        "mnq": 3
+       },
+       {
+        "below_profit": null,
+        "nq": 0,
+        "mnq": 6
+       }
+      ],
+      "payout": {
+       "split": 0.9,
+       "first_tier": null,
+       "min_days": 3,
+       "day_min_profit": null,
+       "consistency": 0.4,
+       "consistency_basis": "best day as share of total net profit since the last payout, at most 40%, not rounded",
+       "min": 125,
+       "cap": 4000,
+       "cap_list": null,
+       "share_of_profit": 0.5,
+       "buffer": 0,
+       "max_payouts": null,
+       "wait_days": null,
+       "floor_after": "Set to $0 (the start) by the first payout and stays there; what is left in the account is the room.",
+       "floor_after_value": 0,
+       "total_cap": null,
+       "needs_net_profit_since_last": null,
+       "payout_day_counts": false,
+       "processing_fee": 30
+      },
+      "reactivation": {
+       "fee": 699,
+       "max": 2,
+       "window_days": 30,
+       "only_before_first_payout": true
+      },
+      "ends": "Closes at the loss floor or after more than 30 days without a trade. No fixed number of payouts; a move to the live stage is at Topstep's discretion."
+     },
+     "sources": {
+      "rules": [
+       "https://help.topstep.com/en/articles/8284197-trading-combine-parameters",
+       "https://help.topstep.com/en/articles/8284204-what-is-the-maximum-loss-limit",
+       "https://help.topstep.com/en/articles/8284208-consistency-at-topstep",
+       "https://help.topstep.com/en/articles/10490293-daily-loss-limit-in-the-trading-combine-and-express-funded-account",
+       "https://help.topstep.com/en/articles/8284215-express-funded-account-parameters",
+       "https://help.topstep.com/en/articles/8284223-what-is-the-scaling-plan",
+       "https://help.topstep.com/en/articles/13613539-risk-adjustments-high-risk-high-volatility"
+      ],
+      "fees": [
+       "https://help.topstep.com/en/articles/14289835-topstep-pricing-and-payment-questions",
+       "https://www.topstep.com/topstep-prop",
+       "https://help.topstep.com/en/articles/8284128-what-is-a-reset",
+       "https://help.topstep.com/en/articles/12060405-back2funded-rules-guidelines-and-how-it-works",
+       "https://help.topstep.com/en/articles/8284217-express-funded-account-activation"
+      ],
+      "payout": [
+       "https://help.topstep.com/en/articles/8284233-topstep-payout-policy"
+      ]
+     },
+     "flags": [],
+     "ready": true
+    },
+    {
+     "id": "topstep-combine-100k-noact-dll-standard",
+     "plan": "Trading Combine 100K, No Activation Fee price, with daily loss limit, standard payouts",
+     "size": 100000,
+     "kind": "evaluation",
+     "on_sale": true,
+     "options": {
+      "price_path": "noactivation",
+      "daily_loss_limit": true,
+      "payout_path": "standard"
+     },
+     "steps": [
+      {
+       "target": 6000,
+       "min_days": 2,
+       "consistency": 0.55,
+       "consistency_basis": "share of total profit so far",
+       "max_calendar_days": null
+      }
+     ],
+     "loss": {
+      "amount": 3000,
+      "type": "eod",
+      "locks_at": 0,
+      "counts_open_losses": true
+     },
+     "daily_loss": {
+      "amount": 2000,
+      "type": "soft"
+     },
+     "max_contracts": {
+      "nq": 10,
+      "mnq": 100
+     },
+     "news_limit": {
+      "nq": 0,
+      "mnq": 6
+     },
+     "fees": {
+      "price": 129,
+      "billing": "monthly",
+      "activation": 0,
+      "reset": 129,
+      "max_resets": null
+     },
+     "limits": {
+      "buy_per_month": 20,
+      "max_funded_active": 5,
+      "resets_per_day": 2
+     },
+     "funded": {
+      "start": "Balance 0, floor -3000",
+      "loss": {
+       "amount": 3000,
+       "type": "eod",
+       "locks_at": 0,
+       "counts_open_losses": true
+      },
+      "daily_loss": {
+       "amount": 2000,
+       "type": "soft"
+      },
+      "scaling": [
+       {
+        "below_profit": 1500,
+        "nq": 3,
+        "mnq": 30
+       },
+       {
+        "below_profit": 2000,
+        "nq": 4,
+        "mnq": 40
+       },
+       {
+        "below_profit": 3000,
+        "nq": 5,
+        "mnq": 50
+       },
+       {
+        "below_profit": null,
+        "nq": 10,
+        "mnq": 100
+       }
+      ],
+      "news_limit": [
+       {
+        "below_profit": 1500,
+        "nq": 0,
+        "mnq": 1
+       },
+       {
+        "below_profit": 2000,
+        "nq": 0,
+        "mnq": 2
+       },
+       {
+        "below_profit": 3000,
+        "nq": 0,
+        "mnq": 3
+       },
+       {
+        "below_profit": null,
+        "nq": 0,
+        "mnq": 6
+       }
+      ],
+      "payout": {
+       "split": 0.9,
+       "first_tier": null,
+       "min_days": 5,
+       "day_min_profit": 150,
+       "consistency": null,
+       "consistency_basis": null,
+       "min": 125,
+       "cap": 6000,
+       "cap_list": null,
+       "share_of_profit": 0.5,
+       "buffer": 0,
+       "max_payouts": null,
+       "wait_days": null,
+       "floor_after": "Set to $0 (the start) by the first payout and stays there; what is left in the account is the room.",
+       "floor_after_value": 0,
+       "total_cap": null,
+       "needs_net_profit_since_last": true,
+       "payout_day_counts": false,
+       "processing_fee": 30
+      },
+      "reactivation": {
+       "fee": 649,
+       "max": 2,
+       "window_days": 30,
+       "only_before_first_payout": true
+      },
+      "ends": "Closes at the loss floor or after more than 30 days without a trade. No fixed number of payouts; a move to the live stage is at Topstep's discretion."
+     },
+     "sources": {
+      "rules": [
+       "https://help.topstep.com/en/articles/8284197-trading-combine-parameters",
+       "https://help.topstep.com/en/articles/8284204-what-is-the-maximum-loss-limit",
+       "https://help.topstep.com/en/articles/8284208-consistency-at-topstep",
+       "https://help.topstep.com/en/articles/10490293-daily-loss-limit-in-the-trading-combine-and-express-funded-account",
+       "https://help.topstep.com/en/articles/8284215-express-funded-account-parameters",
+       "https://help.topstep.com/en/articles/8284223-what-is-the-scaling-plan",
+       "https://help.topstep.com/en/articles/13613539-risk-adjustments-high-risk-high-volatility"
+      ],
+      "fees": [
+       "https://help.topstep.com/en/articles/14289835-topstep-pricing-and-payment-questions",
+       "https://www.topstep.com/topstep-prop",
+       "https://help.topstep.com/en/articles/8284128-what-is-a-reset",
+       "https://help.topstep.com/en/articles/12060405-back2funded-rules-guidelines-and-how-it-works",
+       "https://help.topstep.com/en/articles/8284217-express-funded-account-activation"
+      ],
+      "payout": [
+       "https://help.topstep.com/en/articles/8284233-topstep-payout-policy",
+       "https://www.topstep.com/double-payout-caps-terms-conditions"
+      ]
+     },
+     "flags": [
+      "Reset: the sales page shows $129 with the daily loss limit on; the help centre's table shows only $149 and does not mention the discounted version.",
+      "The doubled payout cap is a limited offer without an end date."
+     ],
+     "ready": true
+    },
+    {
+     "id": "topstep-combine-100k-noact-dll-consistency",
+     "plan": "Trading Combine 100K, No Activation Fee price, with daily loss limit, consistency payouts",
+     "size": 100000,
+     "kind": "evaluation",
+     "on_sale": true,
+     "options": {
+      "price_path": "noactivation",
+      "daily_loss_limit": true,
+      "payout_path": "consistency"
+     },
+     "steps": [
+      {
+       "target": 6000,
+       "min_days": 2,
+       "consistency": 0.55,
+       "consistency_basis": "share of total profit so far",
+       "max_calendar_days": null
+      }
+     ],
+     "loss": {
+      "amount": 3000,
+      "type": "eod",
+      "locks_at": 0,
+      "counts_open_losses": true
+     },
+     "daily_loss": {
+      "amount": 2000,
+      "type": "soft"
+     },
+     "max_contracts": {
+      "nq": 10,
+      "mnq": 100
+     },
+     "news_limit": {
+      "nq": 0,
+      "mnq": 6
+     },
+     "fees": {
+      "price": 129,
+      "billing": "monthly",
+      "activation": 0,
+      "reset": 129,
+      "max_resets": null
+     },
+     "limits": {
+      "buy_per_month": 20,
+      "max_funded_active": 5,
+      "resets_per_day": 2
+     },
+     "funded": {
+      "start": "Balance 0, floor -3000",
+      "loss": {
+       "amount": 3000,
+       "type": "eod",
+       "locks_at": 0,
+       "counts_open_losses": true
+      },
+      "daily_loss": {
+       "amount": 2000,
+       "type": "soft"
+      },
+      "scaling": [
+       {
+        "below_profit": 1500,
+        "nq": 3,
+        "mnq": 30
+       },
+       {
+        "below_profit": 2000,
+        "nq": 4,
+        "mnq": 40
+       },
+       {
+        "below_profit": 3000,
+        "nq": 5,
+        "mnq": 50
+       },
+       {
+        "below_profit": null,
+        "nq": 10,
+        "mnq": 100
+       }
+      ],
+      "news_limit": [
+       {
+        "below_profit": 1500,
+        "nq": 0,
+        "mnq": 1
+       },
+       {
+        "below_profit": 2000,
+        "nq": 0,
+        "mnq": 2
+       },
+       {
+        "below_profit": 3000,
+        "nq": 0,
+        "mnq": 3
+       },
+       {
+        "below_profit": null,
+        "nq": 0,
+        "mnq": 6
+       }
+      ],
+      "payout": {
+       "split": 0.9,
+       "first_tier": null,
+       "min_days": 3,
+       "day_min_profit": null,
+       "consistency": 0.4,
+       "consistency_basis": "best day as share of total net profit since the last payout, at most 40%, not rounded",
+       "min": 125,
+       "cap": 8000,
+       "cap_list": null,
+       "share_of_profit": 0.5,
+       "buffer": 0,
+       "max_payouts": null,
+       "wait_days": null,
+       "floor_after": "Set to $0 (the start) by the first payout and stays there; what is left in the account is the room.",
+       "floor_after_value": 0,
+       "total_cap": null,
+       "needs_net_profit_since_last": null,
+       "payout_day_counts": false,
+       "processing_fee": 30
+      },
+      "reactivation": {
+       "fee": 649,
+       "max": 2,
+       "window_days": 30,
+       "only_before_first_payout": true
+      },
+      "ends": "Closes at the loss floor or after more than 30 days without a trade. No fixed number of payouts; a move to the live stage is at Topstep's discretion."
+     },
+     "sources": {
+      "rules": [
+       "https://help.topstep.com/en/articles/8284197-trading-combine-parameters",
+       "https://help.topstep.com/en/articles/8284204-what-is-the-maximum-loss-limit",
+       "https://help.topstep.com/en/articles/8284208-consistency-at-topstep",
+       "https://help.topstep.com/en/articles/10490293-daily-loss-limit-in-the-trading-combine-and-express-funded-account",
+       "https://help.topstep.com/en/articles/8284215-express-funded-account-parameters",
+       "https://help.topstep.com/en/articles/8284223-what-is-the-scaling-plan",
+       "https://help.topstep.com/en/articles/13613539-risk-adjustments-high-risk-high-volatility"
+      ],
+      "fees": [
+       "https://help.topstep.com/en/articles/14289835-topstep-pricing-and-payment-questions",
+       "https://www.topstep.com/topstep-prop",
+       "https://help.topstep.com/en/articles/8284128-what-is-a-reset",
+       "https://help.topstep.com/en/articles/12060405-back2funded-rules-guidelines-and-how-it-works",
+       "https://help.topstep.com/en/articles/8284217-express-funded-account-activation"
+      ],
+      "payout": [
+       "https://help.topstep.com/en/articles/8284233-topstep-payout-policy",
+       "https://www.topstep.com/double-payout-caps-terms-conditions"
+      ]
+     },
+     "flags": [
+      "Reset: the sales page shows $129 with the daily loss limit on; the help centre's table shows only $149 and does not mention the discounted version.",
+      "The doubled payout cap is a limited offer without an end date."
+     ],
+     "ready": true
+    },
+    {
+     "id": "topstep-combine-150k-std-standard",
+     "plan": "Trading Combine 150K, Standard price, standard payouts",
+     "size": 150000,
+     "kind": "evaluation",
+     "on_sale": true,
+     "options": {
+      "price_path": "standard",
+      "daily_loss_limit": false,
+      "payout_path": "standard"
+     },
+     "steps": [
+      {
+       "target": 9000,
+       "min_days": 2,
+       "consistency": 0.55,
+       "consistency_basis": "share of total profit so far",
+       "max_calendar_days": null
+      }
+     ],
+     "loss": {
+      "amount": 4500,
+      "type": "eod",
+      "locks_at": 0,
+      "counts_open_losses": true
+     },
+     "daily_loss": null,
+     "max_contracts": {
+      "nq": 15,
+      "mnq": 150
+     },
+     "news_limit": {
+      "nq": 0,
+      "mnq": 9
+     },
+     "fees": {
+      "price": 199,
+      "billing": "monthly",
+      "activation": 149,
+      "reset": 199,
+      "max_resets": null
+     },
+     "limits": {
+      "buy_per_month": 5,
+      "max_funded_active": 5,
+      "resets_per_day": 2
+     },
+     "funded": {
+      "start": "Balance 0, floor -4500",
+      "loss": {
+       "amount": 4500,
+       "type": "eod",
+       "locks_at": 0,
+       "counts_open_losses": true
+      },
+      "daily_loss": null,
+      "scaling": [
+       {
+        "below_profit": 1500,
+        "nq": 3,
+        "mnq": 30
+       },
+       {
+        "below_profit": 2000,
+        "nq": 4,
+        "mnq": 40
+       },
+       {
+        "below_profit": 3000,
+        "nq": 5,
+        "mnq": 50
+       },
+       {
+        "below_profit": 4500,
+        "nq": 10,
+        "mnq": 100
+       },
+       {
+        "below_profit": null,
+        "nq": 15,
+        "mnq": 150
+       }
+      ],
+      "news_limit": [
+       {
+        "below_profit": 1500,
+        "nq": 0,
+        "mnq": 1
+       },
+       {
+        "below_profit": 2000,
+        "nq": 0,
+        "mnq": 2
+       },
+       {
+        "below_profit": 3000,
+        "nq": 0,
+        "mnq": 3
+       },
+       {
+        "below_profit": 4500,
+        "nq": 0,
+        "mnq": 6
+       },
+       {
+        "below_profit": null,
+        "nq": 0,
+        "mnq": 9
+       }
+      ],
+      "payout": {
+       "split": 0.9,
+       "first_tier": null,
+       "min_days": 5,
+       "day_min_profit": 150,
+       "consistency": null,
+       "consistency_basis": null,
+       "min": 125,
+       "cap": 5000,
+       "cap_list": null,
+       "share_of_profit": 0.5,
+       "buffer": 0,
+       "max_payouts": null,
+       "wait_days": null,
+       "floor_after": "Set to $0 (the start) by the first payout and stays there; what is left in the account is the room.",
+       "floor_after_value": 0,
+       "total_cap": null,
+       "needs_net_profit_since_last": true,
+       "payout_day_counts": false,
+       "processing_fee": 30
+      },
+      "reactivation": {
+       "fee": 829,
+       "max": 2,
+       "window_days": 30,
+       "only_before_first_payout": true
+      },
+      "ends": "Closes at the loss floor or after more than 30 days without a trade. No fixed number of payouts; a move to the live stage is at Topstep's discretion."
+     },
+     "sources": {
+      "rules": [
+       "https://help.topstep.com/en/articles/8284197-trading-combine-parameters",
+       "https://help.topstep.com/en/articles/8284204-what-is-the-maximum-loss-limit",
+       "https://help.topstep.com/en/articles/8284208-consistency-at-topstep",
+       "https://help.topstep.com/en/articles/10490293-daily-loss-limit-in-the-trading-combine-and-express-funded-account",
+       "https://help.topstep.com/en/articles/8284215-express-funded-account-parameters",
+       "https://help.topstep.com/en/articles/8284223-what-is-the-scaling-plan",
+       "https://help.topstep.com/en/articles/13613539-risk-adjustments-high-risk-high-volatility"
+      ],
+      "fees": [
+       "https://help.topstep.com/en/articles/14289835-topstep-pricing-and-payment-questions",
+       "https://www.topstep.com/topstep-prop",
+       "https://help.topstep.com/en/articles/8284128-what-is-a-reset",
+       "https://help.topstep.com/en/articles/12060405-back2funded-rules-guidelines-and-how-it-works",
+       "https://help.topstep.com/en/articles/8284217-express-funded-account-activation"
+      ],
+      "payout": [
+       "https://help.topstep.com/en/articles/8284233-topstep-payout-policy"
+      ]
+     },
+     "flags": [],
+     "ready": true
+    },
+    {
+     "id": "topstep-combine-150k-std-consistency",
+     "plan": "Trading Combine 150K, Standard price, consistency payouts",
+     "size": 150000,
+     "kind": "evaluation",
+     "on_sale": true,
+     "options": {
+      "price_path": "standard",
+      "daily_loss_limit": false,
+      "payout_path": "consistency"
+     },
+     "steps": [
+      {
+       "target": 9000,
+       "min_days": 2,
+       "consistency": 0.55,
+       "consistency_basis": "share of total profit so far",
+       "max_calendar_days": null
+      }
+     ],
+     "loss": {
+      "amount": 4500,
+      "type": "eod",
+      "locks_at": 0,
+      "counts_open_losses": true
+     },
+     "daily_loss": null,
+     "max_contracts": {
+      "nq": 15,
+      "mnq": 150
+     },
+     "news_limit": {
+      "nq": 0,
+      "mnq": 9
+     },
+     "fees": {
+      "price": 199,
+      "billing": "monthly",
+      "activation": 149,
+      "reset": 199,
+      "max_resets": null
+     },
+     "limits": {
+      "buy_per_month": 5,
+      "max_funded_active": 5,
+      "resets_per_day": 2
+     },
+     "funded": {
+      "start": "Balance 0, floor -4500",
+      "loss": {
+       "amount": 4500,
+       "type": "eod",
+       "locks_at": 0,
+       "counts_open_losses": true
+      },
+      "daily_loss": null,
+      "scaling": [
+       {
+        "below_profit": 1500,
+        "nq": 3,
+        "mnq": 30
+       },
+       {
+        "below_profit": 2000,
+        "nq": 4,
+        "mnq": 40
+       },
+       {
+        "below_profit": 3000,
+        "nq": 5,
+        "mnq": 50
+       },
+       {
+        "below_profit": 4500,
+        "nq": 10,
+        "mnq": 100
+       },
+       {
+        "below_profit": null,
+        "nq": 15,
+        "mnq": 150
+       }
+      ],
+      "news_limit": [
+       {
+        "below_profit": 1500,
+        "nq": 0,
+        "mnq": 1
+       },
+       {
+        "below_profit": 2000,
+        "nq": 0,
+        "mnq": 2
+       },
+       {
+        "below_profit": 3000,
+        "nq": 0,
+        "mnq": 3
+       },
+       {
+        "below_profit": 4500,
+        "nq": 0,
+        "mnq": 6
+       },
+       {
+        "below_profit": null,
+        "nq": 0,
+        "mnq": 9
+       }
+      ],
+      "payout": {
+       "split": 0.9,
+       "first_tier": null,
+       "min_days": 3,
+       "day_min_profit": null,
+       "consistency": 0.4,
+       "consistency_basis": "best day as share of total net profit since the last payout, at most 40%, not rounded",
+       "min": 125,
+       "cap": 6000,
+       "cap_list": null,
+       "share_of_profit": 0.5,
+       "buffer": 0,
+       "max_payouts": null,
+       "wait_days": null,
+       "floor_after": "Set to $0 (the start) by the first payout and stays there; what is left in the account is the room.",
+       "floor_after_value": 0,
+       "total_cap": null,
+       "needs_net_profit_since_last": null,
+       "payout_day_counts": false,
+       "processing_fee": 30
+      },
+      "reactivation": {
+       "fee": 829,
+       "max": 2,
+       "window_days": 30,
+       "only_before_first_payout": true
+      },
+      "ends": "Closes at the loss floor or after more than 30 days without a trade. No fixed number of payouts; a move to the live stage is at Topstep's discretion."
+     },
+     "sources": {
+      "rules": [
+       "https://help.topstep.com/en/articles/8284197-trading-combine-parameters",
+       "https://help.topstep.com/en/articles/8284204-what-is-the-maximum-loss-limit",
+       "https://help.topstep.com/en/articles/8284208-consistency-at-topstep",
+       "https://help.topstep.com/en/articles/10490293-daily-loss-limit-in-the-trading-combine-and-express-funded-account",
+       "https://help.topstep.com/en/articles/8284215-express-funded-account-parameters",
+       "https://help.topstep.com/en/articles/8284223-what-is-the-scaling-plan",
+       "https://help.topstep.com/en/articles/13613539-risk-adjustments-high-risk-high-volatility"
+      ],
+      "fees": [
+       "https://help.topstep.com/en/articles/14289835-topstep-pricing-and-payment-questions",
+       "https://www.topstep.com/topstep-prop",
+       "https://help.topstep.com/en/articles/8284128-what-is-a-reset",
+       "https://help.topstep.com/en/articles/12060405-back2funded-rules-guidelines-and-how-it-works",
+       "https://help.topstep.com/en/articles/8284217-express-funded-account-activation"
+      ],
+      "payout": [
+       "https://help.topstep.com/en/articles/8284233-topstep-payout-policy"
+      ]
+     },
+     "flags": [],
+     "ready": true
+    },
+    {
+     "id": "topstep-combine-150k-std-dll-standard",
+     "plan": "Trading Combine 150K, Standard price, with daily loss limit, standard payouts",
+     "size": 150000,
+     "kind": "evaluation",
+     "on_sale": true,
+     "options": {
+      "price_path": "standard",
+      "daily_loss_limit": true,
+      "payout_path": "standard"
+     },
+     "steps": [
+      {
+       "target": 9000,
+       "min_days": 2,
+       "consistency": 0.55,
+       "consistency_basis": "share of total profit so far",
+       "max_calendar_days": null
+      }
+     ],
+     "loss": {
+      "amount": 4500,
+      "type": "eod",
+      "locks_at": 0,
+      "counts_open_losses": true
+     },
+     "daily_loss": {
+      "amount": 3000,
+      "type": "soft"
+     },
+     "max_contracts": {
+      "nq": 15,
+      "mnq": 150
+     },
+     "news_limit": {
+      "nq": 0,
+      "mnq": 9
+     },
+     "fees": {
+      "price": 199,
+      "billing": "monthly",
+      "activation": 149,
+      "reset": 199,
+      "max_resets": null
+     },
+     "limits": {
+      "buy_per_month": 20,
+      "max_funded_active": 5,
+      "resets_per_day": 2
+     },
+     "funded": {
+      "start": "Balance 0, floor -4500",
+      "loss": {
+       "amount": 4500,
+       "type": "eod",
+       "locks_at": 0,
+       "counts_open_losses": true
+      },
+      "daily_loss": {
+       "amount": 3000,
+       "type": "soft"
+      },
+      "scaling": [
+       {
+        "below_profit": 1500,
+        "nq": 3,
+        "mnq": 30
+       },
+       {
+        "below_profit": 2000,
+        "nq": 4,
+        "mnq": 40
+       },
+       {
+        "below_profit": 3000,
+        "nq": 5,
+        "mnq": 50
+       },
+       {
+        "below_profit": 4500,
+        "nq": 10,
+        "mnq": 100
+       },
+       {
+        "below_profit": null,
+        "nq": 15,
+        "mnq": 150
+       }
+      ],
+      "news_limit": [
+       {
+        "below_profit": 1500,
+        "nq": 0,
+        "mnq": 1
+       },
+       {
+        "below_profit": 2000,
+        "nq": 0,
+        "mnq": 2
+       },
+       {
+        "below_profit": 3000,
+        "nq": 0,
+        "mnq": 3
+       },
+       {
+        "below_profit": 4500,
+        "nq": 0,
+        "mnq": 6
+       },
+       {
+        "below_profit": null,
+        "nq": 0,
+        "mnq": 9
+       }
+      ],
+      "payout": {
+       "split": 0.9,
+       "first_tier": null,
+       "min_days": 5,
+       "day_min_profit": 150,
+       "consistency": null,
+       "consistency_basis": null,
+       "min": 125,
+       "cap": 10000,
+       "cap_list": null,
+       "share_of_profit": 0.5,
+       "buffer": 0,
+       "max_payouts": null,
+       "wait_days": null,
+       "floor_after": "Set to $0 (the start) by the first payout and stays there; what is left in the account is the room.",
+       "floor_after_value": 0,
+       "total_cap": null,
+       "needs_net_profit_since_last": true,
+       "payout_day_counts": false,
+       "processing_fee": 30
+      },
+      "reactivation": {
+       "fee": 779,
+       "max": 2,
+       "window_days": 30,
+       "only_before_first_payout": true
+      },
+      "ends": "Closes at the loss floor or after more than 30 days without a trade. No fixed number of payouts; a move to the live stage is at Topstep's discretion."
+     },
+     "sources": {
+      "rules": [
+       "https://help.topstep.com/en/articles/8284197-trading-combine-parameters",
+       "https://help.topstep.com/en/articles/8284204-what-is-the-maximum-loss-limit",
+       "https://help.topstep.com/en/articles/8284208-consistency-at-topstep",
+       "https://help.topstep.com/en/articles/10490293-daily-loss-limit-in-the-trading-combine-and-express-funded-account",
+       "https://help.topstep.com/en/articles/8284215-express-funded-account-parameters",
+       "https://help.topstep.com/en/articles/8284223-what-is-the-scaling-plan",
+       "https://help.topstep.com/en/articles/13613539-risk-adjustments-high-risk-high-volatility"
+      ],
+      "fees": [
+       "https://help.topstep.com/en/articles/14289835-topstep-pricing-and-payment-questions",
+       "https://www.topstep.com/topstep-prop",
+       "https://help.topstep.com/en/articles/8284128-what-is-a-reset",
+       "https://help.topstep.com/en/articles/12060405-back2funded-rules-guidelines-and-how-it-works",
+       "https://help.topstep.com/en/articles/8284217-express-funded-account-activation"
+      ],
+      "payout": [
+       "https://help.topstep.com/en/articles/8284233-topstep-payout-policy",
+       "https://www.topstep.com/double-payout-caps-terms-conditions"
+      ]
+     },
+     "flags": [
+      "The doubled payout cap is a limited offer without an end date."
+     ],
+     "ready": true
+    },
+    {
+     "id": "topstep-combine-150k-std-dll-consistency",
+     "plan": "Trading Combine 150K, Standard price, with daily loss limit, consistency payouts",
+     "size": 150000,
+     "kind": "evaluation",
+     "on_sale": true,
+     "options": {
+      "price_path": "standard",
+      "daily_loss_limit": true,
+      "payout_path": "consistency"
+     },
+     "steps": [
+      {
+       "target": 9000,
+       "min_days": 2,
+       "consistency": 0.55,
+       "consistency_basis": "share of total profit so far",
+       "max_calendar_days": null
+      }
+     ],
+     "loss": {
+      "amount": 4500,
+      "type": "eod",
+      "locks_at": 0,
+      "counts_open_losses": true
+     },
+     "daily_loss": {
+      "amount": 3000,
+      "type": "soft"
+     },
+     "max_contracts": {
+      "nq": 15,
+      "mnq": 150
+     },
+     "news_limit": {
+      "nq": 0,
+      "mnq": 9
+     },
+     "fees": {
+      "price": 199,
+      "billing": "monthly",
+      "activation": 149,
+      "reset": 199,
+      "max_resets": null
+     },
+     "limits": {
+      "buy_per_month": 20,
+      "max_funded_active": 5,
+      "resets_per_day": 2
+     },
+     "funded": {
+      "start": "Balance 0, floor -4500",
+      "loss": {
+       "amount": 4500,
+       "type": "eod",
+       "locks_at": 0,
+       "counts_open_losses": true
+      },
+      "daily_loss": {
+       "amount": 3000,
+       "type": "soft"
+      },
+      "scaling": [
+       {
+        "below_profit": 1500,
+        "nq": 3,
+        "mnq": 30
+       },
+       {
+        "below_profit": 2000,
+        "nq": 4,
+        "mnq": 40
+       },
+       {
+        "below_profit": 3000,
+        "nq": 5,
+        "mnq": 50
+       },
+       {
+        "below_profit": 4500,
+        "nq": 10,
+        "mnq": 100
+       },
+       {
+        "below_profit": null,
+        "nq": 15,
+        "mnq": 150
+       }
+      ],
+      "news_limit": [
+       {
+        "below_profit": 1500,
+        "nq": 0,
+        "mnq": 1
+       },
+       {
+        "below_profit": 2000,
+        "nq": 0,
+        "mnq": 2
+       },
+       {
+        "below_profit": 3000,
+        "nq": 0,
+        "mnq": 3
+       },
+       {
+        "below_profit": 4500,
+        "nq": 0,
+        "mnq": 6
+       },
+       {
+        "below_profit": null,
+        "nq": 0,
+        "mnq": 9
+       }
+      ],
+      "payout": {
+       "split": 0.9,
+       "first_tier": null,
+       "min_days": 3,
+       "day_min_profit": null,
+       "consistency": 0.4,
+       "consistency_basis": "best day as share of total net profit since the last payout, at most 40%, not rounded",
+       "min": 125,
+       "cap": 12000,
+       "cap_list": null,
+       "share_of_profit": 0.5,
+       "buffer": 0,
+       "max_payouts": null,
+       "wait_days": null,
+       "floor_after": "Set to $0 (the start) by the first payout and stays there; what is left in the account is the room.",
+       "floor_after_value": 0,
+       "total_cap": null,
+       "needs_net_profit_since_last": null,
+       "payout_day_counts": false,
+       "processing_fee": 30
+      },
+      "reactivation": {
+       "fee": 779,
+       "max": 2,
+       "window_days": 30,
+       "only_before_first_payout": true
+      },
+      "ends": "Closes at the loss floor or after more than 30 days without a trade. No fixed number of payouts; a move to the live stage is at Topstep's discretion."
+     },
+     "sources": {
+      "rules": [
+       "https://help.topstep.com/en/articles/8284197-trading-combine-parameters",
+       "https://help.topstep.com/en/articles/8284204-what-is-the-maximum-loss-limit",
+       "https://help.topstep.com/en/articles/8284208-consistency-at-topstep",
+       "https://help.topstep.com/en/articles/10490293-daily-loss-limit-in-the-trading-combine-and-express-funded-account",
+       "https://help.topstep.com/en/articles/8284215-express-funded-account-parameters",
+       "https://help.topstep.com/en/articles/8284223-what-is-the-scaling-plan",
+       "https://help.topstep.com/en/articles/13613539-risk-adjustments-high-risk-high-volatility"
+      ],
+      "fees": [
+       "https://help.topstep.com/en/articles/14289835-topstep-pricing-and-payment-questions",
+       "https://www.topstep.com/topstep-prop",
+       "https://help.topstep.com/en/articles/8284128-what-is-a-reset",
+       "https://help.topstep.com/en/articles/12060405-back2funded-rules-guidelines-and-how-it-works",
+       "https://help.topstep.com/en/articles/8284217-express-funded-account-activation"
+      ],
+      "payout": [
+       "https://help.topstep.com/en/articles/8284233-topstep-payout-policy",
+       "https://www.topstep.com/double-payout-caps-terms-conditions"
+      ]
+     },
+     "flags": [
+      "The doubled payout cap is a limited offer without an end date."
+     ],
+     "ready": true
+    },
+    {
+     "id": "topstep-combine-150k-noact-standard",
+     "plan": "Trading Combine 150K, No Activation Fee price, standard payouts",
+     "size": 150000,
+     "kind": "evaluation",
+     "on_sale": true,
+     "options": {
+      "price_path": "noactivation",
+      "daily_loss_limit": false,
+      "payout_path": "standard"
+     },
+     "steps": [
+      {
+       "target": 9000,
+       "min_days": 2,
+       "consistency": 0.55,
+       "consistency_basis": "share of total profit so far",
+       "max_calendar_days": null
+      }
+     ],
+     "loss": {
+      "amount": 4500,
+      "type": "eod",
+      "locks_at": 0,
+      "counts_open_losses": true
+     },
+     "daily_loss": null,
+     "max_contracts": {
+      "nq": 15,
+      "mnq": 150
+     },
+     "news_limit": {
+      "nq": 0,
+      "mnq": 9
+     },
+     "fees": {
+      "price": 229,
+      "billing": "monthly",
+      "activation": 0,
+      "reset": 229,
+      "max_resets": null
+     },
+     "limits": {
+      "buy_per_month": 5,
+      "max_funded_active": 5,
+      "resets_per_day": 2
+     },
+     "funded": {
+      "start": "Balance 0, floor -4500",
+      "loss": {
+       "amount": 4500,
+       "type": "eod",
+       "locks_at": 0,
+       "counts_open_losses": true
+      },
+      "daily_loss": null,
+      "scaling": [
+       {
+        "below_profit": 1500,
+        "nq": 3,
+        "mnq": 30
+       },
+       {
+        "below_profit": 2000,
+        "nq": 4,
+        "mnq": 40
+       },
+       {
+        "below_profit": 3000,
+        "nq": 5,
+        "mnq": 50
+       },
+       {
+        "below_profit": 4500,
+        "nq": 10,
+        "mnq": 100
+       },
+       {
+        "below_profit": null,
+        "nq": 15,
+        "mnq": 150
+       }
+      ],
+      "news_limit": [
+       {
+        "below_profit": 1500,
+        "nq": 0,
+        "mnq": 1
+       },
+       {
+        "below_profit": 2000,
+        "nq": 0,
+        "mnq": 2
+       },
+       {
+        "below_profit": 3000,
+        "nq": 0,
+        "mnq": 3
+       },
+       {
+        "below_profit": 4500,
+        "nq": 0,
+        "mnq": 6
+       },
+       {
+        "below_profit": null,
+        "nq": 0,
+        "mnq": 9
+       }
+      ],
+      "payout": {
+       "split": 0.9,
+       "first_tier": null,
+       "min_days": 5,
+       "day_min_profit": 150,
+       "consistency": null,
+       "consistency_basis": null,
+       "min": 125,
+       "cap": 5000,
+       "cap_list": null,
+       "share_of_profit": 0.5,
+       "buffer": 0,
+       "max_payouts": null,
+       "wait_days": null,
+       "floor_after": "Set to $0 (the start) by the first payout and stays there; what is left in the account is the room.",
+       "floor_after_value": 0,
+       "total_cap": null,
+       "needs_net_profit_since_last": true,
+       "payout_day_counts": false,
+       "processing_fee": 30
+      },
+      "reactivation": {
+       "fee": 829,
+       "max": 2,
+       "window_days": 30,
+       "only_before_first_payout": true
+      },
+      "ends": "Closes at the loss floor or after more than 30 days without a trade. No fixed number of payouts; a move to the live stage is at Topstep's discretion."
+     },
+     "sources": {
+      "rules": [
+       "https://help.topstep.com/en/articles/8284197-trading-combine-parameters",
+       "https://help.topstep.com/en/articles/8284204-what-is-the-maximum-loss-limit",
+       "https://help.topstep.com/en/articles/8284208-consistency-at-topstep",
+       "https://help.topstep.com/en/articles/10490293-daily-loss-limit-in-the-trading-combine-and-express-funded-account",
+       "https://help.topstep.com/en/articles/8284215-express-funded-account-parameters",
+       "https://help.topstep.com/en/articles/8284223-what-is-the-scaling-plan",
+       "https://help.topstep.com/en/articles/13613539-risk-adjustments-high-risk-high-volatility"
+      ],
+      "fees": [
+       "https://help.topstep.com/en/articles/14289835-topstep-pricing-and-payment-questions",
+       "https://www.topstep.com/topstep-prop",
+       "https://help.topstep.com/en/articles/8284128-what-is-a-reset",
+       "https://help.topstep.com/en/articles/12060405-back2funded-rules-guidelines-and-how-it-works",
+       "https://help.topstep.com/en/articles/8284217-express-funded-account-activation"
+      ],
+      "payout": [
+       "https://help.topstep.com/en/articles/8284233-topstep-payout-policy"
+      ]
+     },
+     "flags": [],
+     "ready": true
+    },
+    {
+     "id": "topstep-combine-150k-noact-consistency",
+     "plan": "Trading Combine 150K, No Activation Fee price, consistency payouts",
+     "size": 150000,
+     "kind": "evaluation",
+     "on_sale": true,
+     "options": {
+      "price_path": "noactivation",
+      "daily_loss_limit": false,
+      "payout_path": "consistency"
+     },
+     "steps": [
+      {
+       "target": 9000,
+       "min_days": 2,
+       "consistency": 0.55,
+       "consistency_basis": "share of total profit so far",
+       "max_calendar_days": null
+      }
+     ],
+     "loss": {
+      "amount": 4500,
+      "type": "eod",
+      "locks_at": 0,
+      "counts_open_losses": true
+     },
+     "daily_loss": null,
+     "max_contracts": {
+      "nq": 15,
+      "mnq": 150
+     },
+     "news_limit": {
+      "nq": 0,
+      "mnq": 9
+     },
+     "fees": {
+      "price": 229,
+      "billing": "monthly",
+      "activation": 0,
+      "reset": 229,
+      "max_resets": null
+     },
+     "limits": {
+      "buy_per_month": 5,
+      "max_funded_active": 5,
+      "resets_per_day": 2
+     },
+     "funded": {
+      "start": "Balance 0, floor -4500",
+      "loss": {
+       "amount": 4500,
+       "type": "eod",
+       "locks_at": 0,
+       "counts_open_losses": true
+      },
+      "daily_loss": null,
+      "scaling": [
+       {
+        "below_profit": 1500,
+        "nq": 3,
+        "mnq": 30
+       },
+       {
+        "below_profit": 2000,
+        "nq": 4,
+        "mnq": 40
+       },
+       {
+        "below_profit": 3000,
+        "nq": 5,
+        "mnq": 50
+       },
+       {
+        "below_profit": 4500,
+        "nq": 10,
+        "mnq": 100
+       },
+       {
+        "below_profit": null,
+        "nq": 15,
+        "mnq": 150
+       }
+      ],
+      "news_limit": [
+       {
+        "below_profit": 1500,
+        "nq": 0,
+        "mnq": 1
+       },
+       {
+        "below_profit": 2000,
+        "nq": 0,
+        "mnq": 2
+       },
+       {
+        "below_profit": 3000,
+        "nq": 0,
+        "mnq": 3
+       },
+       {
+        "below_profit": 4500,
+        "nq": 0,
+        "mnq": 6
+       },
+       {
+        "below_profit": null,
+        "nq": 0,
+        "mnq": 9
+       }
+      ],
+      "payout": {
+       "split": 0.9,
+       "first_tier": null,
+       "min_days": 3,
+       "day_min_profit": null,
+       "consistency": 0.4,
+       "consistency_basis": "best day as share of total net profit since the last payout, at most 40%, not rounded",
+       "min": 125,
+       "cap": 6000,
+       "cap_list": null,
+       "share_of_profit": 0.5,
+       "buffer": 0,
+       "max_payouts": null,
+       "wait_days": null,
+       "floor_after": "Set to $0 (the start) by the first payout and stays there; what is left in the account is the room.",
+       "floor_after_value": 0,
+       "total_cap": null,
+       "needs_net_profit_since_last": null,
+       "payout_day_counts": false,
+       "processing_fee": 30
+      },
+      "reactivation": {
+       "fee": 829,
+       "max": 2,
+       "window_days": 30,
+       "only_before_first_payout": true
+      },
+      "ends": "Closes at the loss floor or after more than 30 days without a trade. No fixed number of payouts; a move to the live stage is at Topstep's discretion."
+     },
+     "sources": {
+      "rules": [
+       "https://help.topstep.com/en/articles/8284197-trading-combine-parameters",
+       "https://help.topstep.com/en/articles/8284204-what-is-the-maximum-loss-limit",
+       "https://help.topstep.com/en/articles/8284208-consistency-at-topstep",
+       "https://help.topstep.com/en/articles/10490293-daily-loss-limit-in-the-trading-combine-and-express-funded-account",
+       "https://help.topstep.com/en/articles/8284215-express-funded-account-parameters",
+       "https://help.topstep.com/en/articles/8284223-what-is-the-scaling-plan",
+       "https://help.topstep.com/en/articles/13613539-risk-adjustments-high-risk-high-volatility"
+      ],
+      "fees": [
+       "https://help.topstep.com/en/articles/14289835-topstep-pricing-and-payment-questions",
+       "https://www.topstep.com/topstep-prop",
+       "https://help.topstep.com/en/articles/8284128-what-is-a-reset",
+       "https://help.topstep.com/en/articles/12060405-back2funded-rules-guidelines-and-how-it-works",
+       "https://help.topstep.com/en/articles/8284217-express-funded-account-activation"
+      ],
+      "payout": [
+       "https://help.topstep.com/en/articles/8284233-topstep-payout-policy"
+      ]
+     },
+     "flags": [],
+     "ready": true
+    },
+    {
+     "id": "topstep-combine-150k-noact-dll-standard",
+     "plan": "Trading Combine 150K, No Activation Fee price, with daily loss limit, standard payouts",
+     "size": 150000,
+     "kind": "evaluation",
+     "on_sale": true,
+     "options": {
+      "price_path": "noactivation",
+      "daily_loss_limit": true,
+      "payout_path": "standard"
+     },
+     "steps": [
+      {
+       "target": 9000,
+       "min_days": 2,
+       "consistency": 0.55,
+       "consistency_basis": "share of total profit so far",
+       "max_calendar_days": null
+      }
+     ],
+     "loss": {
+      "amount": 4500,
+      "type": "eod",
+      "locks_at": 0,
+      "counts_open_losses": true
+     },
+     "daily_loss": {
+      "amount": 3000,
+      "type": "soft"
+     },
+     "max_contracts": {
+      "nq": 15,
+      "mnq": 150
+     },
+     "news_limit": {
+      "nq": 0,
+      "mnq": 9
+     },
+     "fees": {
+      "price": 199,
+      "billing": "monthly",
+      "activation": 0,
+      "reset": null,
+      "max_resets": null
+     },
+     "limits": {
+      "buy_per_month": 20,
+      "max_funded_active": 5,
+      "resets_per_day": 2
+     },
+     "funded": {
+      "start": "Balance 0, floor -4500",
+      "loss": {
+       "amount": 4500,
+       "type": "eod",
+       "locks_at": 0,
+       "counts_open_losses": true
+      },
+      "daily_loss": {
+       "amount": 3000,
+       "type": "soft"
+      },
+      "scaling": [
+       {
+        "below_profit": 1500,
+        "nq": 3,
+        "mnq": 30
+       },
+       {
+        "below_profit": 2000,
+        "nq": 4,
+        "mnq": 40
+       },
+       {
+        "below_profit": 3000,
+        "nq": 5,
+        "mnq": 50
+       },
+       {
+        "below_profit": 4500,
+        "nq": 10,
+        "mnq": 100
+       },
+       {
+        "below_profit": null,
+        "nq": 15,
+        "mnq": 150
+       }
+      ],
+      "news_limit": [
+       {
+        "below_profit": 1500,
+        "nq": 0,
+        "mnq": 1
+       },
+       {
+        "below_profit": 2000,
+        "nq": 0,
+        "mnq": 2
+       },
+       {
+        "below_profit": 3000,
+        "nq": 0,
+        "mnq": 3
+       },
+       {
+        "below_profit": 4500,
+        "nq": 0,
+        "mnq": 6
+       },
+       {
+        "below_profit": null,
+        "nq": 0,
+        "mnq": 9
+       }
+      ],
+      "payout": {
+       "split": 0.9,
+       "first_tier": null,
+       "min_days": 5,
+       "day_min_profit": 150,
+       "consistency": null,
+       "consistency_basis": null,
+       "min": 125,
+       "cap": 10000,
+       "cap_list": null,
+       "share_of_profit": 0.5,
+       "buffer": 0,
+       "max_payouts": null,
+       "wait_days": null,
+       "floor_after": "Set to $0 (the start) by the first payout and stays there; what is left in the account is the room.",
+       "floor_after_value": 0,
+       "total_cap": null,
+       "needs_net_profit_since_last": true,
+       "payout_day_counts": false,
+       "processing_fee": 30
+      },
+      "reactivation": {
+       "fee": 779,
+       "max": 2,
+       "window_days": 30,
+       "only_before_first_payout": true
+      },
+      "ends": "Closes at the loss floor or after more than 30 days without a trade. No fixed number of payouts; a move to the live stage is at Topstep's discretion."
+     },
+     "sources": {
+      "rules": [
+       "https://help.topstep.com/en/articles/8284197-trading-combine-parameters",
+       "https://help.topstep.com/en/articles/8284204-what-is-the-maximum-loss-limit",
+       "https://help.topstep.com/en/articles/8284208-consistency-at-topstep",
+       "https://help.topstep.com/en/articles/10490293-daily-loss-limit-in-the-trading-combine-and-express-funded-account",
+       "https://help.topstep.com/en/articles/8284215-express-funded-account-parameters",
+       "https://help.topstep.com/en/articles/8284223-what-is-the-scaling-plan",
+       "https://help.topstep.com/en/articles/13613539-risk-adjustments-high-risk-high-volatility"
+      ],
+      "fees": [
+       "https://help.topstep.com/en/articles/14289835-topstep-pricing-and-payment-questions",
+       "https://www.topstep.com/topstep-prop",
+       "https://help.topstep.com/en/articles/8284128-what-is-a-reset",
+       "https://help.topstep.com/en/articles/12060405-back2funded-rules-guidelines-and-how-it-works",
+       "https://help.topstep.com/en/articles/8284217-express-funded-account-activation"
+      ],
+      "payout": [
+       "https://help.topstep.com/en/articles/8284233-topstep-payout-policy",
+       "https://www.topstep.com/double-payout-caps-terms-conditions"
+      ]
+     },
+     "flags": [
+      "Reset price of this version with the daily loss limit is not published (229 without it; on the 100K the reset equals the discounted monthly price).",
+      "The doubled payout cap is a limited offer without an end date."
+     ],
+     "ready": false
+    },
+    {
+     "id": "topstep-combine-150k-noact-dll-consistency",
+     "plan": "Trading Combine 150K, No Activation Fee price, with daily loss limit, consistency payouts",
+     "size": 150000,
+     "kind": "evaluation",
+     "on_sale": true,
+     "options": {
+      "price_path": "noactivation",
+      "daily_loss_limit": true,
+      "payout_path": "consistency"
+     },
+     "steps": [
+      {
+       "target": 9000,
+       "min_days": 2,
+       "consistency": 0.55,
+       "consistency_basis": "share of total profit so far",
+       "max_calendar_days": null
+      }
+     ],
+     "loss": {
+      "amount": 4500,
+      "type": "eod",
+      "locks_at": 0,
+      "counts_open_losses": true
+     },
+     "daily_loss": {
+      "amount": 3000,
+      "type": "soft"
+     },
+     "max_contracts": {
+      "nq": 15,
+      "mnq": 150
+     },
+     "news_limit": {
+      "nq": 0,
+      "mnq": 9
+     },
+     "fees": {
+      "price": 199,
+      "billing": "monthly",
+      "activation": 0,
+      "reset": null,
+      "max_resets": null
+     },
+     "limits": {
+      "buy_per_month": 20,
+      "max_funded_active": 5,
+      "resets_per_day": 2
+     },
+     "funded": {
+      "start": "Balance 0, floor -4500",
+      "loss": {
+       "amount": 4500,
+       "type": "eod",
+       "locks_at": 0,
+       "counts_open_losses": true
+      },
+      "daily_loss": {
+       "amount": 3000,
+       "type": "soft"
+      },
+      "scaling": [
+       {
+        "below_profit": 1500,
+        "nq": 3,
+        "mnq": 30
+       },
+       {
+        "below_profit": 2000,
+        "nq": 4,
+        "mnq": 40
+       },
+       {
+        "below_profit": 3000,
+        "nq": 5,
+        "mnq": 50
+       },
+       {
+        "below_profit": 4500,
+        "nq": 10,
+        "mnq": 100
+       },
+       {
+        "below_profit": null,
+        "nq": 15,
+        "mnq": 150
+       }
+      ],
+      "news_limit": [
+       {
+        "below_profit": 1500,
+        "nq": 0,
+        "mnq": 1
+       },
+       {
+        "below_profit": 2000,
+        "nq": 0,
+        "mnq": 2
+       },
+       {
+        "below_profit": 3000,
+        "nq": 0,
+        "mnq": 3
+       },
+       {
+        "below_profit": 4500,
+        "nq": 0,
+        "mnq": 6
+       },
+       {
+        "below_profit": null,
+        "nq": 0,
+        "mnq": 9
+       }
+      ],
+      "payout": {
+       "split": 0.9,
+       "first_tier": null,
+       "min_days": 3,
+       "day_min_profit": null,
+       "consistency": 0.4,
+       "consistency_basis": "best day as share of total net profit since the last payout, at most 40%, not rounded",
+       "min": 125,
+       "cap": 12000,
+       "cap_list": null,
+       "share_of_profit": 0.5,
+       "buffer": 0,
+       "max_payouts": null,
+       "wait_days": null,
+       "floor_after": "Set to $0 (the start) by the first payout and stays there; what is left in the account is the room.",
+       "floor_after_value": 0,
+       "total_cap": null,
+       "needs_net_profit_since_last": null,
+       "payout_day_counts": false,
+       "processing_fee": 30
+      },
+      "reactivation": {
+       "fee": 779,
+       "max": 2,
+       "window_days": 30,
+       "only_before_first_payout": true
+      },
+      "ends": "Closes at the loss floor or after more than 30 days without a trade. No fixed number of payouts; a move to the live stage is at Topstep's discretion."
+     },
+     "sources": {
+      "rules": [
+       "https://help.topstep.com/en/articles/8284197-trading-combine-parameters",
+       "https://help.topstep.com/en/articles/8284204-what-is-the-maximum-loss-limit",
+       "https://help.topstep.com/en/articles/8284208-consistency-at-topstep",
+       "https://help.topstep.com/en/articles/10490293-daily-loss-limit-in-the-trading-combine-and-express-funded-account",
+       "https://help.topstep.com/en/articles/8284215-express-funded-account-parameters",
+       "https://help.topstep.com/en/articles/8284223-what-is-the-scaling-plan",
+       "https://help.topstep.com/en/articles/13613539-risk-adjustments-high-risk-high-volatility"
+      ],
+      "fees": [
+       "https://help.topstep.com/en/articles/14289835-topstep-pricing-and-payment-questions",
+       "https://www.topstep.com/topstep-prop",
+       "https://help.topstep.com/en/articles/8284128-what-is-a-reset",
+       "https://help.topstep.com/en/articles/12060405-back2funded-rules-guidelines-and-how-it-works",
+       "https://help.topstep.com/en/articles/8284217-express-funded-account-activation"
+      ],
+      "payout": [
+       "https://help.topstep.com/en/articles/8284233-topstep-payout-policy",
+       "https://www.topstep.com/double-payout-caps-terms-conditions"
+      ]
+     },
+     "flags": [
+      "Reset price of this version with the daily loss limit is not published (229 without it; on the 100K the reset equals the discounted monthly price).",
+      "The doubled payout cap is a limited offer without an end date."
+     ],
+     "ready": false
+    },
+    {
+     "id": "topstep-static-25k-standard",
+     "plan": "Labs Static Combine 25K (drop #001), standard payouts",
+     "size": 25000,
+     "kind": "evaluation",
+     "on_sale": true,
+     "options": {
+      "payout_path": "standard"
+     },
+     "steps": [
+      {
+       "target": 2000,
+       "min_days": 2,
+       "consistency": 0.55,
+       "consistency_basis": "share of total profit so far",
+       "max_calendar_days": 90
+      }
+     ],
+     "loss": {
+      "amount": 1000,
+      "type": "static",
+      "locks_at": null,
+      "counts_open_losses": true
+     },
+     "daily_loss": {
+      "amount": 500,
+      "type": "soft"
+     },
+     "max_contracts": {
+      "nq": 2,
+      "mnq": 20
+     },
+     "news_limit": {
+      "nq": 0,
+      "mnq": 1
+     },
+     "fees": {
+      "price": 75,
+      "billing": "once",
+      "activation": 0,
+      "reset": null,
+      "max_resets": 0
+     },
+     "limits": {
+      "buy_per_month": 5,
+      "max_funded_active": 5
+     },
+     "funded": {
+      "start": "Balance 0, floor -1000",
+      "loss": {
+       "amount": 1000,
+       "type": "static",
+       "locks_at": null,
+       "counts_open_losses": true
+      },
+      "daily_loss": {
+       "amount": 500,
+       "type": "soft"
+      },
+      "scaling": null,
+      "max_contracts": {
+       "nq": 2,
+       "mnq": 20
+      },
+      "news_limit": null,
+      "payout": {
+       "split": 0.9,
+       "first_tier": null,
+       "min_days": 5,
+       "day_min_profit": 150,
+       "consistency": null,
+       "consistency_basis": null,
+       "min": 125,
+       "cap": 4000,
+       "cap_list": null,
+       "share_of_profit": 0.5,
+       "buffer": 0,
+       "max_payouts": null,
+       "wait_days": null,
+       "floor_after": "Set to $0 (the start) by the first payout and stays there; what is left in the account is the room.",
+       "floor_after_value": 0,
+       "total_cap": null,
+       "needs_net_profit_since_last": true,
+       "payout_day_counts": false,
+       "processing_fee": 30
+      },
+      "reactivation": null,
+      "ends": "Closes at the loss floor or after more than 30 days without a trade. No fixed number of payouts; a move to the live stage is at Topstep's discretion."
+     },
+     "sources": {
+      "rules": [
+       "https://help.topstep.com/en/articles/15520357-topstep-labs",
+       "https://www.topstep.com/labs",
+       "https://help.topstep.com/en/articles/8284204-what-is-the-maximum-loss-limit",
+       "https://help.topstep.com/en/articles/8284208-consistency-at-topstep",
+       "https://help.topstep.com/en/articles/8284223-what-is-the-scaling-plan",
+       "https://help.topstep.com/en/articles/13613539-risk-adjustments-high-risk-high-volatility"
+      ],
+      "fees": [
+       "https://help.topstep.com/en/articles/15520357-topstep-labs",
+       "https://help.topstep.com/en/articles/10370307-purchase-limits"
+      ],
+      "payout": [
+       "https://help.topstep.com/en/articles/15520357-topstep-labs",
+       "https://help.topstep.com/en/articles/8284233-topstep-payout-policy"
+      ]
+     },
+     "flags": [
+      "Minimum trading days are not stated; 2 follows from the 55% rule (one day is always 100% of the profit).",
+      "Funded news cap for MNQ by balance is not published for this size."
+     ],
+     "ready": true
+    },
+    {
+     "id": "topstep-static-25k-consistency",
+     "plan": "Labs Static Combine 25K (drop #001), consistency payouts",
+     "size": 25000,
+     "kind": "evaluation",
+     "on_sale": true,
+     "options": {
+      "payout_path": "consistency"
+     },
+     "steps": [
+      {
+       "target": 2000,
+       "min_days": 2,
+       "consistency": 0.55,
+       "consistency_basis": "share of total profit so far",
+       "max_calendar_days": 90
+      }
+     ],
+     "loss": {
+      "amount": 1000,
+      "type": "static",
+      "locks_at": null,
+      "counts_open_losses": true
+     },
+     "daily_loss": {
+      "amount": 500,
+      "type": "soft"
+     },
+     "max_contracts": {
+      "nq": 2,
+      "mnq": 20
+     },
+     "news_limit": {
+      "nq": 0,
+      "mnq": 1
+     },
+     "fees": {
+      "price": 75,
+      "billing": "once",
+      "activation": 0,
+      "reset": null,
+      "max_resets": 0
+     },
+     "limits": {
+      "buy_per_month": 5,
+      "max_funded_active": 5
+     },
+     "funded": {
+      "start": "Balance 0, floor -1000",
+      "loss": {
+       "amount": 1000,
+       "type": "static",
+       "locks_at": null,
+       "counts_open_losses": true
+      },
+      "daily_loss": {
+       "amount": 500,
+       "type": "soft"
+      },
+      "scaling": null,
+      "max_contracts": {
+       "nq": 2,
+       "mnq": 20
+      },
+      "news_limit": null,
+      "payout": {
+       "split": 0.9,
+       "first_tier": null,
+       "min_days": 3,
+       "day_min_profit": null,
+       "consistency": 0.4,
+       "consistency_basis": "best day as share of total net profit since the last payout, at most 40%, not rounded",
+       "min": 125,
+       "cap": 4000,
+       "cap_list": null,
+       "share_of_profit": 0.5,
+       "buffer": 0,
+       "max_payouts": null,
+       "wait_days": null,
+       "floor_after": "Set to $0 (the start) by the first payout and stays there; what is left in the account is the room.",
+       "floor_after_value": 0,
+       "total_cap": null,
+       "needs_net_profit_since_last": null,
+       "payout_day_counts": false,
+       "processing_fee": 30
+      },
+      "reactivation": null,
+      "ends": "Closes at the loss floor or after more than 30 days without a trade. No fixed number of payouts; a move to the live stage is at Topstep's discretion."
+     },
+     "sources": {
+      "rules": [
+       "https://help.topstep.com/en/articles/15520357-topstep-labs",
+       "https://www.topstep.com/labs",
+       "https://help.topstep.com/en/articles/8284204-what-is-the-maximum-loss-limit",
+       "https://help.topstep.com/en/articles/8284208-consistency-at-topstep",
+       "https://help.topstep.com/en/articles/8284223-what-is-the-scaling-plan",
+       "https://help.topstep.com/en/articles/13613539-risk-adjustments-high-risk-high-volatility"
+      ],
+      "fees": [
+       "https://help.topstep.com/en/articles/15520357-topstep-labs",
+       "https://help.topstep.com/en/articles/10370307-purchase-limits"
+      ],
+      "payout": [
+       "https://help.topstep.com/en/articles/15520357-topstep-labs",
+       "https://help.topstep.com/en/articles/8284233-topstep-payout-policy"
+      ]
+     },
+     "flags": [
+      "Minimum trading days are not stated; 2 follows from the 55% rule (one day is always 100% of the profit).",
+      "Funded news cap for MNQ by balance is not published for this size."
+     ],
+     "ready": true
+    },
+    {
+     "id": "topstep-static-50k-standard",
+     "plan": "Labs Static Combine 50K (drop #006), standard payouts",
+     "size": 50000,
+     "kind": "evaluation",
+     "on_sale": true,
+     "options": {
+      "payout_path": "standard"
+     },
+     "steps": [
+      {
+       "target": 4000,
+       "min_days": 2,
+       "consistency": 0.55,
+       "consistency_basis": "share of total profit so far",
+       "max_calendar_days": 90
+      }
+     ],
+     "loss": {
+      "amount": 2000,
+      "type": "static",
+      "locks_at": null,
+      "counts_open_losses": true
+     },
+     "daily_loss": {
+      "amount": 1000,
+      "type": "soft"
+     },
+     "max_contracts": {
+      "nq": 4,
+      "mnq": 40
+     },
+     "news_limit": {
+      "nq": 0,
+      "mnq": 2
+     },
+     "fees": {
+      "price": 149,
+      "billing": "once",
+      "activation": 0,
+      "reset": null,
+      "max_resets": 0
+     },
+     "limits": {
+      "buy_per_month": 5,
+      "max_funded_active": 5
+     },
+     "funded": {
+      "start": "Balance 0, floor -2000",
+      "loss": {
+       "amount": 2000,
+       "type": "static",
+       "locks_at": null,
+       "counts_open_losses": true
+      },
+      "daily_loss": {
+       "amount": 1000,
+       "type": "soft"
+      },
+      "scaling": [
+       {
+        "below_profit": 1500,
+        "nq": 2,
+        "mnq": 20
+       },
+       {
+        "below_profit": 2000,
+        "nq": 3,
+        "mnq": 30
+       },
+       {
+        "below_profit": null,
+        "nq": 4,
+        "mnq": 40
+       }
+      ],
+      "max_contracts": {
+       "nq": 4,
+       "mnq": 40
+      },
+      "news_limit": null,
+      "payout": {
+       "split": 0.9,
+       "first_tier": null,
+       "min_days": 5,
+       "day_min_profit": 150,
+       "consistency": null,
+       "consistency_basis": null,
+       "min": 125,
+       "cap": 8000,
+       "cap_list": null,
+       "share_of_profit": 0.5,
+       "buffer": 0,
+       "max_payouts": null,
+       "wait_days": null,
+       "floor_after": "Set to $0 (the start) by the first payout and stays there; what is left in the account is the room.",
+       "floor_after_value": 0,
+       "total_cap": null,
+       "needs_net_profit_since_last": true,
+       "payout_day_counts": false,
+       "processing_fee": 30
+      },
+      "reactivation": null,
+      "ends": "Closes at the loss floor or after more than 30 days without a trade. No fixed number of payouts; a move to the live stage is at Topstep's discretion."
+     },
+     "sources": {
+      "rules": [
+       "https://help.topstep.com/en/articles/15520357-topstep-labs",
+       "https://www.topstep.com/labs",
+       "https://help.topstep.com/en/articles/8284204-what-is-the-maximum-loss-limit",
+       "https://help.topstep.com/en/articles/8284208-consistency-at-topstep",
+       "https://help.topstep.com/en/articles/8284223-what-is-the-scaling-plan",
+       "https://help.topstep.com/en/articles/13613539-risk-adjustments-high-risk-high-volatility"
+      ],
+      "fees": [
+       "https://help.topstep.com/en/articles/15520357-topstep-labs",
+       "https://help.topstep.com/en/articles/10370307-purchase-limits"
+      ],
+      "payout": [
+       "https://help.topstep.com/en/articles/15520357-topstep-labs",
+       "https://help.topstep.com/en/articles/8284233-topstep-payout-policy"
+      ]
+     },
+     "flags": [
+      "Minimum trading days are not stated; 2 follows from the 55% rule (one day is always 100% of the profit).",
+      "Scaling steps 2/3/4 are official; the balance levels 1,500 and 2,000 are those of the standard 50K plan the page links to, not printed for this product.",
+      "Funded news cap for MNQ by balance is not published for this size."
+     ],
+     "ready": true
+    },
+    {
+     "id": "topstep-static-50k-consistency",
+     "plan": "Labs Static Combine 50K (drop #006), consistency payouts",
+     "size": 50000,
+     "kind": "evaluation",
+     "on_sale": true,
+     "options": {
+      "payout_path": "consistency"
+     },
+     "steps": [
+      {
+       "target": 4000,
+       "min_days": 2,
+       "consistency": 0.55,
+       "consistency_basis": "share of total profit so far",
+       "max_calendar_days": 90
+      }
+     ],
+     "loss": {
+      "amount": 2000,
+      "type": "static",
+      "locks_at": null,
+      "counts_open_losses": true
+     },
+     "daily_loss": {
+      "amount": 1000,
+      "type": "soft"
+     },
+     "max_contracts": {
+      "nq": 4,
+      "mnq": 40
+     },
+     "news_limit": {
+      "nq": 0,
+      "mnq": 2
+     },
+     "fees": {
+      "price": 149,
+      "billing": "once",
+      "activation": 0,
+      "reset": null,
+      "max_resets": 0
+     },
+     "limits": {
+      "buy_per_month": 5,
+      "max_funded_active": 5
+     },
+     "funded": {
+      "start": "Balance 0, floor -2000",
+      "loss": {
+       "amount": 2000,
+       "type": "static",
+       "locks_at": null,
+       "counts_open_losses": true
+      },
+      "daily_loss": {
+       "amount": 1000,
+       "type": "soft"
+      },
+      "scaling": [
+       {
+        "below_profit": 1500,
+        "nq": 2,
+        "mnq": 20
+       },
+       {
+        "below_profit": 2000,
+        "nq": 3,
+        "mnq": 30
+       },
+       {
+        "below_profit": null,
+        "nq": 4,
+        "mnq": 40
+       }
+      ],
+      "max_contracts": {
+       "nq": 4,
+       "mnq": 40
+      },
+      "news_limit": null,
+      "payout": {
+       "split": 0.9,
+       "first_tier": null,
+       "min_days": 3,
+       "day_min_profit": null,
+       "consistency": 0.4,
+       "consistency_basis": "best day as share of total net profit since the last payout, at most 40%, not rounded",
+       "min": 125,
+       "cap": 8000,
+       "cap_list": null,
+       "share_of_profit": 0.5,
+       "buffer": 0,
+       "max_payouts": null,
+       "wait_days": null,
+       "floor_after": "Set to $0 (the start) by the first payout and stays there; what is left in the account is the room.",
+       "floor_after_value": 0,
+       "total_cap": null,
+       "needs_net_profit_since_last": null,
+       "payout_day_counts": false,
+       "processing_fee": 30
+      },
+      "reactivation": null,
+      "ends": "Closes at the loss floor or after more than 30 days without a trade. No fixed number of payouts; a move to the live stage is at Topstep's discretion."
+     },
+     "sources": {
+      "rules": [
+       "https://help.topstep.com/en/articles/15520357-topstep-labs",
+       "https://www.topstep.com/labs",
+       "https://help.topstep.com/en/articles/8284204-what-is-the-maximum-loss-limit",
+       "https://help.topstep.com/en/articles/8284208-consistency-at-topstep",
+       "https://help.topstep.com/en/articles/8284223-what-is-the-scaling-plan",
+       "https://help.topstep.com/en/articles/13613539-risk-adjustments-high-risk-high-volatility"
+      ],
+      "fees": [
+       "https://help.topstep.com/en/articles/15520357-topstep-labs",
+       "https://help.topstep.com/en/articles/10370307-purchase-limits"
+      ],
+      "payout": [
+       "https://help.topstep.com/en/articles/15520357-topstep-labs",
+       "https://help.topstep.com/en/articles/8284233-topstep-payout-policy"
+      ]
+     },
+     "flags": [
+      "Minimum trading days are not stated; 2 follows from the 55% rule (one day is always 100% of the profit).",
+      "Scaling steps 2/3/4 are official; the balance levels 1,500 and 2,000 are those of the standard 50K plan the page links to, not printed for this product.",
+      "Funded news cap for MNQ by balance is not published for this size."
+     ],
+     "ready": true
+    },
+    {
+     "id": "topstep-static-100k-standard",
+     "plan": "Labs Static Combine 100K (drop #012), standard payouts",
+     "size": 100000,
+     "kind": "evaluation",
+     "on_sale": true,
+     "options": {
+      "payout_path": "standard"
+     },
+     "steps": [
+      {
+       "target": 8000,
+       "min_days": 2,
+       "consistency": 0.55,
+       "consistency_basis": "share of total profit so far",
+       "max_calendar_days": 90
+      }
+     ],
+     "loss": {
+      "amount": 4000,
+      "type": "static",
+      "locks_at": null,
+      "counts_open_losses": true
+     },
+     "daily_loss": {
+      "amount": 2000,
+      "type": "soft"
+     },
+     "max_contracts": {
+      "nq": 10,
+      "mnq": 100
+     },
+     "news_limit": {
+      "nq": 0,
+      "mnq": 6
+     },
+     "fees": {
+      "price": 199,
+      "billing": "once",
+      "activation": 0,
+      "reset": null,
+      "max_resets": 0
+     },
+     "limits": {
+      "buy_per_month": 5,
+      "max_funded_active": 5
+     },
+     "funded": {
+      "start": "Balance 0, floor -4000",
+      "loss": {
+       "amount": 4000,
+       "type": "static",
+       "locks_at": null,
+       "counts_open_losses": true
+      },
+      "daily_loss": {
+       "amount": 2000,
+       "type": "soft"
+      },
+      "scaling": [
+       {
+        "below_profit": 1500,
+        "nq": 3,
+        "mnq": 30
+       },
+       {
+        "below_profit": 2000,
+        "nq": 4,
+        "mnq": 40
+       },
+       {
+        "below_profit": 3000,
+        "nq": 5,
+        "mnq": 50
+       },
+       {
+        "below_profit": null,
+        "nq": 10,
+        "mnq": 100
+       }
+      ],
+      "max_contracts": {
+       "nq": 10,
+       "mnq": 100
+      },
+      "news_limit": [
+       {
+        "below_profit": 1500,
+        "nq": 0,
+        "mnq": 1
+       },
+       {
+        "below_profit": 2000,
+        "nq": 0,
+        "mnq": 2
+       },
+       {
+        "below_profit": 3000,
+        "nq": 0,
+        "mnq": 3
+       },
+       {
+        "below_profit": null,
+        "nq": 0,
+        "mnq": 6
+       }
+      ],
+      "payout": {
+       "split": 0.9,
+       "first_tier": null,
+       "min_days": 5,
+       "day_min_profit": 150,
+       "consistency": null,
+       "consistency_basis": null,
+       "min": 125,
+       "cap": 10000,
+       "cap_list": null,
+       "share_of_profit": 0.5,
+       "buffer": 0,
+       "max_payouts": null,
+       "wait_days": null,
+       "floor_after": "Set to $0 (the start) by the first payout and stays there; what is left in the account is the room.",
+       "floor_after_value": 0,
+       "total_cap": null,
+       "needs_net_profit_since_last": true,
+       "payout_day_counts": false,
+       "processing_fee": 30
+      },
+      "reactivation": null,
+      "ends": "Closes at the loss floor or after more than 30 days without a trade. No fixed number of payouts; a move to the live stage is at Topstep's discretion."
+     },
+     "sources": {
+      "rules": [
+       "https://help.topstep.com/en/articles/15520357-topstep-labs",
+       "https://www.topstep.com/labs",
+       "https://help.topstep.com/en/articles/8284204-what-is-the-maximum-loss-limit",
+       "https://help.topstep.com/en/articles/8284208-consistency-at-topstep",
+       "https://help.topstep.com/en/articles/8284223-what-is-the-scaling-plan",
+       "https://help.topstep.com/en/articles/13613539-risk-adjustments-high-risk-high-volatility"
+      ],
+      "fees": [
+       "https://help.topstep.com/en/articles/15520357-topstep-labs",
+       "https://help.topstep.com/en/articles/10370307-purchase-limits"
+      ],
+      "payout": [
+       "https://help.topstep.com/en/articles/15520357-topstep-labs",
+       "https://help.topstep.com/en/articles/8284233-topstep-payout-policy"
+      ]
+     },
+     "flags": [
+      "Minimum trading days are not stated; 2 follows from the 55% rule (one day is always 100% of the profit)."
+     ],
+     "ready": true
+    },
+    {
+     "id": "topstep-static-100k-consistency",
+     "plan": "Labs Static Combine 100K (drop #012), consistency payouts",
+     "size": 100000,
+     "kind": "evaluation",
+     "on_sale": true,
+     "options": {
+      "payout_path": "consistency"
+     },
+     "steps": [
+      {
+       "target": 8000,
+       "min_days": 2,
+       "consistency": 0.55,
+       "consistency_basis": "share of total profit so far",
+       "max_calendar_days": 90
+      }
+     ],
+     "loss": {
+      "amount": 4000,
+      "type": "static",
+      "locks_at": null,
+      "counts_open_losses": true
+     },
+     "daily_loss": {
+      "amount": 2000,
+      "type": "soft"
+     },
+     "max_contracts": {
+      "nq": 10,
+      "mnq": 100
+     },
+     "news_limit": {
+      "nq": 0,
+      "mnq": 6
+     },
+     "fees": {
+      "price": 199,
+      "billing": "once",
+      "activation": 0,
+      "reset": null,
+      "max_resets": 0
+     },
+     "limits": {
+      "buy_per_month": 5,
+      "max_funded_active": 5
+     },
+     "funded": {
+      "start": "Balance 0, floor -4000",
+      "loss": {
+       "amount": 4000,
+       "type": "static",
+       "locks_at": null,
+       "counts_open_losses": true
+      },
+      "daily_loss": {
+       "amount": 2000,
+       "type": "soft"
+      },
+      "scaling": [
+       {
+        "below_profit": 1500,
+        "nq": 3,
+        "mnq": 30
+       },
+       {
+        "below_profit": 2000,
+        "nq": 4,
+        "mnq": 40
+       },
+       {
+        "below_profit": 3000,
+        "nq": 5,
+        "mnq": 50
+       },
+       {
+        "below_profit": null,
+        "nq": 10,
+        "mnq": 100
+       }
+      ],
+      "max_contracts": {
+       "nq": 10,
+       "mnq": 100
+      },
+      "news_limit": [
+       {
+        "below_profit": 1500,
+        "nq": 0,
+        "mnq": 1
+       },
+       {
+        "below_profit": 2000,
+        "nq": 0,
+        "mnq": 2
+       },
+       {
+        "below_profit": 3000,
+        "nq": 0,
+        "mnq": 3
+       },
+       {
+        "below_profit": null,
+        "nq": 0,
+        "mnq": 6
+       }
+      ],
+      "payout": {
+       "split": 0.9,
+       "first_tier": null,
+       "min_days": 3,
+       "day_min_profit": null,
+       "consistency": 0.4,
+       "consistency_basis": "best day as share of total net profit since the last payout, at most 40%, not rounded",
+       "min": 125,
+       "cap": 10000,
+       "cap_list": null,
+       "share_of_profit": 0.5,
+       "buffer": 0,
+       "max_payouts": null,
+       "wait_days": null,
+       "floor_after": "Set to $0 (the start) by the first payout and stays there; what is left in the account is the room.",
+       "floor_after_value": 0,
+       "total_cap": null,
+       "needs_net_profit_since_last": null,
+       "payout_day_counts": false,
+       "processing_fee": 30
+      },
+      "reactivation": null,
+      "ends": "Closes at the loss floor or after more than 30 days without a trade. No fixed number of payouts; a move to the live stage is at Topstep's discretion."
+     },
+     "sources": {
+      "rules": [
+       "https://help.topstep.com/en/articles/15520357-topstep-labs",
+       "https://www.topstep.com/labs",
+       "https://help.topstep.com/en/articles/8284204-what-is-the-maximum-loss-limit",
+       "https://help.topstep.com/en/articles/8284208-consistency-at-topstep",
+       "https://help.topstep.com/en/articles/8284223-what-is-the-scaling-plan",
+       "https://help.topstep.com/en/articles/13613539-risk-adjustments-high-risk-high-volatility"
+      ],
+      "fees": [
+       "https://help.topstep.com/en/articles/15520357-topstep-labs",
+       "https://help.topstep.com/en/articles/10370307-purchase-limits"
+      ],
+      "payout": [
+       "https://help.topstep.com/en/articles/15520357-topstep-labs",
+       "https://help.topstep.com/en/articles/8284233-topstep-payout-policy"
+      ]
+     },
+     "flags": [
+      "Minimum trading days are not stated; 2 follows from the 55% rule (one day is always 100% of the profit)."
+     ],
+     "ready": true
+    },
+    {
+     "id": "topstep-static-150k-standard",
+     "plan": "Labs Static Combine 150K (drop #013), standard payouts",
+     "size": 150000,
+     "kind": "evaluation",
+     "on_sale": true,
+     "options": {
+      "payout_path": "standard"
+     },
+     "steps": [
+      {
+       "target": 12000,
+       "min_days": 2,
+       "consistency": 0.55,
+       "consistency_basis": "share of total profit so far",
+       "max_calendar_days": 90
+      }
+     ],
+     "loss": {
+      "amount": 6000,
+      "type": "static",
+      "locks_at": null,
+      "counts_open_losses": true
+     },
+     "daily_loss": {
+      "amount": 3000,
+      "type": "soft"
+     },
+     "max_contracts": {
+      "nq": 15,
+      "mnq": 150
+     },
+     "news_limit": {
+      "nq": 0,
+      "mnq": 9
+     },
+     "fees": {
+      "price": 279,
+      "billing": "once",
+      "activation": 0,
+      "reset": null,
+      "max_resets": 0
+     },
+     "limits": {
+      "buy_per_month": 5,
+      "max_funded_active": 5
+     },
+     "funded": {
+      "start": "Balance 0, floor -6000",
+      "loss": {
+       "amount": 6000,
+       "type": "static",
+       "locks_at": null,
+       "counts_open_losses": true
+      },
+      "daily_loss": {
+       "amount": 3000,
+       "type": "soft"
+      },
+      "scaling": [
+       {
+        "below_profit": 1500,
+        "nq": 3,
+        "mnq": 30
+       },
+       {
+        "below_profit": 2000,
+        "nq": 4,
+        "mnq": 40
+       },
+       {
+        "below_profit": 3000,
+        "nq": 5,
+        "mnq": 50
+       },
+       {
+        "below_profit": 4500,
+        "nq": 10,
+        "mnq": 100
+       },
+       {
+        "below_profit": null,
+        "nq": 15,
+        "mnq": 150
+       }
+      ],
+      "max_contracts": {
+       "nq": 15,
+       "mnq": 150
+      },
+      "news_limit": [
+       {
+        "below_profit": 1500,
+        "nq": 0,
+        "mnq": 1
+       },
+       {
+        "below_profit": 2000,
+        "nq": 0,
+        "mnq": 2
+       },
+       {
+        "below_profit": 3000,
+        "nq": 0,
+        "mnq": 3
+       },
+       {
+        "below_profit": 4500,
+        "nq": 0,
+        "mnq": 6
+       },
+       {
+        "below_profit": null,
+        "nq": 0,
+        "mnq": 9
+       }
+      ],
+      "payout": {
+       "split": 0.9,
+       "first_tier": null,
+       "min_days": 5,
+       "day_min_profit": 150,
+       "consistency": null,
+       "consistency_basis": null,
+       "min": 125,
+       "cap": 12000,
+       "cap_list": null,
+       "share_of_profit": 0.5,
+       "buffer": 0,
+       "max_payouts": null,
+       "wait_days": null,
+       "floor_after": "Set to $0 (the start) by the first payout and stays there; what is left in the account is the room.",
+       "floor_after_value": 0,
+       "total_cap": null,
+       "needs_net_profit_since_last": true,
+       "payout_day_counts": false,
+       "processing_fee": 30
+      },
+      "reactivation": null,
+      "ends": "Closes at the loss floor or after more than 30 days without a trade. No fixed number of payouts; a move to the live stage is at Topstep's discretion."
+     },
+     "sources": {
+      "rules": [
+       "https://help.topstep.com/en/articles/15520357-topstep-labs",
+       "https://www.topstep.com/labs",
+       "https://help.topstep.com/en/articles/8284204-what-is-the-maximum-loss-limit",
+       "https://help.topstep.com/en/articles/8284208-consistency-at-topstep",
+       "https://help.topstep.com/en/articles/8284223-what-is-the-scaling-plan",
+       "https://help.topstep.com/en/articles/13613539-risk-adjustments-high-risk-high-volatility"
+      ],
+      "fees": [
+       "https://help.topstep.com/en/articles/15520357-topstep-labs",
+       "https://help.topstep.com/en/articles/10370307-purchase-limits"
+      ],
+      "payout": [
+       "https://help.topstep.com/en/articles/15520357-topstep-labs",
+       "https://help.topstep.com/en/articles/8284233-topstep-payout-policy"
+      ]
+     },
+     "flags": [
+      "Minimum trading days are not stated; 2 follows from the 55% rule (one day is always 100% of the profit)."
+     ],
+     "ready": true
+    },
+    {
+     "id": "topstep-static-150k-consistency",
+     "plan": "Labs Static Combine 150K (drop #013), consistency payouts",
+     "size": 150000,
+     "kind": "evaluation",
+     "on_sale": true,
+     "options": {
+      "payout_path": "consistency"
+     },
+     "steps": [
+      {
+       "target": 12000,
+       "min_days": 2,
+       "consistency": 0.55,
+       "consistency_basis": "share of total profit so far",
+       "max_calendar_days": 90
+      }
+     ],
+     "loss": {
+      "amount": 6000,
+      "type": "static",
+      "locks_at": null,
+      "counts_open_losses": true
+     },
+     "daily_loss": {
+      "amount": 3000,
+      "type": "soft"
+     },
+     "max_contracts": {
+      "nq": 15,
+      "mnq": 150
+     },
+     "news_limit": {
+      "nq": 0,
+      "mnq": 9
+     },
+     "fees": {
+      "price": 279,
+      "billing": "once",
+      "activation": 0,
+      "reset": null,
+      "max_resets": 0
+     },
+     "limits": {
+      "buy_per_month": 5,
+      "max_funded_active": 5
+     },
+     "funded": {
+      "start": "Balance 0, floor -6000",
+      "loss": {
+       "amount": 6000,
+       "type": "static",
+       "locks_at": null,
+       "counts_open_losses": true
+      },
+      "daily_loss": {
+       "amount": 3000,
+       "type": "soft"
+      },
+      "scaling": [
+       {
+        "below_profit": 1500,
+        "nq": 3,
+        "mnq": 30
+       },
+       {
+        "below_profit": 2000,
+        "nq": 4,
+        "mnq": 40
+       },
+       {
+        "below_profit": 3000,
+        "nq": 5,
+        "mnq": 50
+       },
+       {
+        "below_profit": 4500,
+        "nq": 10,
+        "mnq": 100
+       },
+       {
+        "below_profit": null,
+        "nq": 15,
+        "mnq": 150
+       }
+      ],
+      "max_contracts": {
+       "nq": 15,
+       "mnq": 150
+      },
+      "news_limit": [
+       {
+        "below_profit": 1500,
+        "nq": 0,
+        "mnq": 1
+       },
+       {
+        "below_profit": 2000,
+        "nq": 0,
+        "mnq": 2
+       },
+       {
+        "below_profit": 3000,
+        "nq": 0,
+        "mnq": 3
+       },
+       {
+        "below_profit": 4500,
+        "nq": 0,
+        "mnq": 6
+       },
+       {
+        "below_profit": null,
+        "nq": 0,
+        "mnq": 9
+       }
+      ],
+      "payout": {
+       "split": 0.9,
+       "first_tier": null,
+       "min_days": 3,
+       "day_min_profit": null,
+       "consistency": 0.4,
+       "consistency_basis": "best day as share of total net profit since the last payout, at most 40%, not rounded",
+       "min": 125,
+       "cap": 12000,
+       "cap_list": null,
+       "share_of_profit": 0.5,
+       "buffer": 0,
+       "max_payouts": null,
+       "wait_days": null,
+       "floor_after": "Set to $0 (the start) by the first payout and stays there; what is left in the account is the room.",
+       "floor_after_value": 0,
+       "total_cap": null,
+       "needs_net_profit_since_last": null,
+       "payout_day_counts": false,
+       "processing_fee": 30
+      },
+      "reactivation": null,
+      "ends": "Closes at the loss floor or after more than 30 days without a trade. No fixed number of payouts; a move to the live stage is at Topstep's discretion."
+     },
+     "sources": {
+      "rules": [
+       "https://help.topstep.com/en/articles/15520357-topstep-labs",
+       "https://www.topstep.com/labs",
+       "https://help.topstep.com/en/articles/8284204-what-is-the-maximum-loss-limit",
+       "https://help.topstep.com/en/articles/8284208-consistency-at-topstep",
+       "https://help.topstep.com/en/articles/8284223-what-is-the-scaling-plan",
+       "https://help.topstep.com/en/articles/13613539-risk-adjustments-high-risk-high-volatility"
+      ],
+      "fees": [
+       "https://help.topstep.com/en/articles/15520357-topstep-labs",
+       "https://help.topstep.com/en/articles/10370307-purchase-limits"
+      ],
+      "payout": [
+       "https://help.topstep.com/en/articles/15520357-topstep-labs",
+       "https://help.topstep.com/en/articles/8284233-topstep-payout-policy"
+      ]
+     },
+     "flags": [
+      "Minimum trading days are not stated; 2 follows from the 55% rule (one day is always 100% of the profit)."
+     ],
+     "ready": true
+    },
+    {
+     "id": "topstep-freedom-250k",
+     "plan": "Labs Freedom Combine 250K (drop #002)",
+     "size": 250000,
+     "kind": "evaluation",
+     "on_sale": true,
+     "options": {
+      "payout_path": "standard"
+     },
+     "steps": [
+      {
+       "target": 15000,
+       "min_days": 2,
+       "consistency": 0.55,
+       "consistency_basis": "share of total profit so far",
+       "max_calendar_days": 90
+      }
+     ],
+     "loss": {
+      "amount": 10000,
+      "type": "eod",
+      "locks_at": 0,
+      "counts_open_losses": true
+     },
+     "daily_loss": {
+      "amount": 5000,
+      "type": "soft"
+     },
+     "max_contracts": {
+      "nq": 25,
+      "mnq": 250
+     },
+     "news_limit": {
+      "nq": 0,
+      "mnq": 15
+     },
+     "fees": {
+      "price": 499,
+      "billing": "once",
+      "activation": 0,
+      "reset": null,
+      "max_resets": 0
+     },
+     "limits": {
+      "buy_per_month": 5,
+      "max_funded_active": 5
+     },
+     "funded": {
+      "start": "Balance 0, floor -10000",
+      "loss": {
+       "amount": 10000,
+       "type": "eod",
+       "locks_at": 0,
+       "counts_open_losses": true
+      },
+      "daily_loss": {
+       "amount": 5000,
+       "type": "soft"
+      },
+      "scaling": [
+       {
+        "below_profit": 1500,
+        "nq": 3,
+        "mnq": 30
+       },
+       {
+        "below_profit": 2000,
+        "nq": 4,
+        "mnq": 40
+       },
+       {
+        "below_profit": 3000,
+        "nq": 5,
+        "mnq": 50
+       },
+       {
+        "below_profit": 4500,
+        "nq": 10,
+        "mnq": 100
+       },
+       {
+        "below_profit": 6000,
+        "nq": 15,
+        "mnq": 150
+       },
+       {
+        "below_profit": 8000,
+        "nq": 20,
+        "mnq": 200
+       },
+       {
+        "below_profit": null,
+        "nq": 25,
+        "mnq": 250
+       }
+      ],
+      "news_limit": null,
+      "payout": {
+       "split": 0.9,
+       "first_tier": null,
+       "min_days": 5,
+       "day_min_profit": 1000,
+       "consistency": null,
+       "consistency_basis": null,
+       "min": 125,
+       "cap": 25000,
+       "cap_list": null,
+       "share_of_profit": 0.5,
+       "buffer": 0,
+       "max_payouts": null,
+       "wait_days": null,
+       "floor_after": "Set to $0 (the start) by the first payout and stays there; what is left in the account is the room.",
+       "floor_after_value": 0,
+       "total_cap": null,
+       "needs_net_profit_since_last": true,
+       "payout_day_counts": false,
+       "processing_fee": 30
+      },
+      "reactivation": null,
+      "ends": "Closes at the loss floor or after more than 30 days without a trade. No fixed number of payouts; a move to the live stage is at Topstep's discretion."
+     },
+     "sources": {
+      "rules": [
+       "https://help.topstep.com/en/articles/15520357-topstep-labs",
+       "https://www.topstep.com/labs",
+       "https://help.topstep.com/en/articles/8284204-what-is-the-maximum-loss-limit",
+       "https://help.topstep.com/en/articles/10490293-daily-loss-limit-in-the-trading-combine-and-express-funded-account",
+       "https://help.topstep.com/en/articles/13613539-risk-adjustments-high-risk-high-volatility"
+      ],
+      "fees": [
+       "https://help.topstep.com/en/articles/15520357-topstep-labs",
+       "https://help.topstep.com/en/articles/10370307-purchase-limits"
+      ],
+      "payout": [
+       "https://help.topstep.com/en/articles/15520357-topstep-labs",
+       "https://help.topstep.com/en/articles/8284233-topstep-payout-policy"
+      ]
+     },
+     "flags": [
+      "Funded daily loss limit of 5,000 is not in the product's funded table. It is entered from the general rule that a limit set at purchase carries over to the funded account. Confirm before relying on it.",
+      "Loss limit type is settled for the evaluation: the Labs page now says '$10,000 Trailing', and the help centre says anything not called static trails at the end of day. For the funded stage it rests on that general rule.",
+      "Minimum trading days are not stated; 2 follows from the 55% rule.",
+      "Funded news cap for MNQ by balance is not published for this size."
+     ],
+     "ready": false
+    },
+    {
+     "id": "topstep-best-5k",
+     "plan": "Labs Best Trading Combine 5K (drop #014)",
+     "size": 5000,
+     "kind": "evaluation",
+     "on_sale": true,
+     "options": {},
+     "steps": [
+      {
+       "target": 600,
+       "min_days": 1,
+       "consistency": null,
+       "consistency_basis": null,
+       "max_calendar_days": 90
+      }
+     ],
+     "loss": {
+      "amount": 300,
+      "type": "static",
+      "locks_at": null,
+      "counts_open_losses": true
+     },
+     "daily_loss": null,
+     "max_contracts": {
+      "nq": 2,
+      "mnq": 20
+     },
+     "news_limit": {
+      "nq": 0,
+      "mnq": 1
+     },
+     "fees": {
+      "price": 79,
+      "billing": "once",
+      "activation": 0,
+      "reset": null,
+      "max_resets": 0
+     },
+     "limits": {
+      "buy_per_month": 10,
+      "max_funded_active": 5
+     },
+     "funded": {
+      "start": "Balance 0, floor -300",
+      "loss": {
+       "amount": 300,
+       "type": "static",
+       "locks_at": null,
+       "counts_open_losses": true
+      },
+      "daily_loss": null,
+      "scaling": null,
+      "max_contracts": {
+       "nq": 2,
+       "mnq": 20
+      },
+      "news_limit": [
+       {
+        "below_profit": null,
+        "nq": 0,
+        "mnq": 1
+       }
+      ],
+      "payout": {
+       "split": 0.8,
+       "first_tier": null,
+       "min_days": 0,
+       "day_min_profit": null,
+       "consistency": null,
+       "consistency_basis": null,
+       "min": 125,
+       "cap": null,
+       "cap_list": null,
+       "share_of_profit": 1.0,
+       "buffer": 0,
+       "max_payouts": null,
+       "wait_days": 0,
+       "floor_after": "Does not move, stays below the start by the full loss amount.",
+       "floor_after_value": null,
+       "total_cap": 50000,
+       "needs_net_profit_since_last": false,
+       "payout_day_counts": null,
+       "processing_fee": 30
+      },
+      "reactivation": null,
+      "ends": "Closes after 50,000 in total payouts, at the loss floor, or after 30 days without a trade. No path to the live stage."
+     },
+     "sources": {
+      "rules": [
+       "https://help.topstep.com/en/articles/15520357-topstep-labs",
+       "https://www.topstep.com/labs",
+       "https://help.topstep.com/en/articles/13613539-risk-adjustments-high-risk-high-volatility"
+      ],
+      "fees": [
+       "https://help.topstep.com/en/articles/15520357-topstep-labs",
+       "https://www.topstep.com/labs",
+       "https://help.topstep.com/en/articles/10370307-purchase-limits"
+      ],
+      "payout": [
+       "https://help.topstep.com/en/articles/15520357-topstep-labs",
+       "https://www.topstep.com/labs"
+      ]
+     },
+     "flags": [
+      "Limited units, released in daily batches; can be sold out on a given day.",
+      "Purchase limit: help centre and Labs page say 10 per size a month, the launch post of Dec 17 says 3 per size."
+     ],
+     "ready": true
+    },
+    {
+     "id": "topstep-best-10k",
+     "plan": "Labs Best Trading Combine 10K (drop #014)",
+     "size": 10000,
+     "kind": "evaluation",
+     "on_sale": true,
+     "options": {},
+     "steps": [
+      {
+       "target": 1200,
+       "min_days": 1,
+       "consistency": null,
+       "consistency_basis": null,
+       "max_calendar_days": 90
+      }
+     ],
+     "loss": {
+      "amount": 600,
+      "type": "static",
+      "locks_at": null,
+      "counts_open_losses": true
+     },
+     "daily_loss": null,
+     "max_contracts": {
+      "nq": 3,
+      "mnq": 30
+     },
+     "news_limit": {
+      "nq": 0,
+      "mnq": 1
+     },
+     "fees": {
+      "price": 159,
+      "billing": "once",
+      "activation": 0,
+      "reset": null,
+      "max_resets": 0
+     },
+     "limits": {
+      "buy_per_month": 10,
+      "max_funded_active": 5
+     },
+     "funded": {
+      "start": "Balance 0, floor -600",
+      "loss": {
+       "amount": 600,
+       "type": "static",
+       "locks_at": null,
+       "counts_open_losses": true
+      },
+      "daily_loss": null,
+      "scaling": null,
+      "max_contracts": {
+       "nq": 3,
+       "mnq": 30
+      },
+      "news_limit": [
+       {
+        "below_profit": null,
+        "nq": 0,
+        "mnq": 1
+       }
+      ],
+      "payout": {
+       "split": 0.8,
+       "first_tier": null,
+       "min_days": 0,
+       "day_min_profit": null,
+       "consistency": null,
+       "consistency_basis": null,
+       "min": 125,
+       "cap": null,
+       "cap_list": null,
+       "share_of_profit": 1.0,
+       "buffer": 0,
+       "max_payouts": null,
+       "wait_days": 0,
+       "floor_after": "Does not move, stays below the start by the full loss amount.",
+       "floor_after_value": null,
+       "total_cap": 50000,
+       "needs_net_profit_since_last": false,
+       "payout_day_counts": null,
+       "processing_fee": 30
+      },
+      "reactivation": null,
+      "ends": "Closes after 50,000 in total payouts, at the loss floor, or after 30 days without a trade. No path to the live stage."
+     },
+     "sources": {
+      "rules": [
+       "https://help.topstep.com/en/articles/15520357-topstep-labs",
+       "https://www.topstep.com/labs",
+       "https://help.topstep.com/en/articles/13613539-risk-adjustments-high-risk-high-volatility"
+      ],
+      "fees": [
+       "https://help.topstep.com/en/articles/15520357-topstep-labs",
+       "https://www.topstep.com/labs",
+       "https://help.topstep.com/en/articles/10370307-purchase-limits"
+      ],
+      "payout": [
+       "https://help.topstep.com/en/articles/15520357-topstep-labs",
+       "https://www.topstep.com/labs"
+      ]
+     },
+     "flags": [
+      "Limited units, released in daily batches; can be sold out on a given day.",
+      "Purchase limit: help centre and Labs page say 10 per size a month, the launch post of Dec 17 says 3 per size."
+     ],
+     "ready": true
+    },
+    {
+     "id": "topstep-best-20k",
+     "plan": "Labs Best Trading Combine 20K (drop #014)",
+     "size": 20000,
+     "kind": "evaluation",
+     "on_sale": true,
+     "options": {},
+     "steps": [
+      {
+       "target": 2000,
+       "min_days": 1,
+       "consistency": null,
+       "consistency_basis": null,
+       "max_calendar_days": 90
+      }
+     ],
+     "loss": {
+      "amount": 1000,
+      "type": "static",
+      "locks_at": null,
+      "counts_open_losses": true
+     },
+     "daily_loss": null,
+     "max_contracts": {
+      "nq": 4,
+      "mnq": 40
+     },
+     "news_limit": {
+      "nq": 0,
+      "mnq": 2
+     },
+     "fees": {
+      "price": 267,
+      "billing": "once",
+      "activation": 0,
+      "reset": null,
+      "max_resets": 0
+     },
+     "limits": {
+      "buy_per_month": 10,
+      "max_funded_active": 5
+     },
+     "funded": {
+      "start": "Balance 0, floor -1000",
+      "loss": {
+       "amount": 1000,
+       "type": "static",
+       "locks_at": null,
+       "counts_open_losses": true
+      },
+      "daily_loss": null,
+      "scaling": null,
+      "max_contracts": {
+       "nq": 4,
+       "mnq": 40
+      },
+      "news_limit": [
+       {
+        "below_profit": null,
+        "nq": 0,
+        "mnq": 2
+       }
+      ],
+      "payout": {
+       "split": 0.8,
+       "first_tier": null,
+       "min_days": 0,
+       "day_min_profit": null,
+       "consistency": null,
+       "consistency_basis": null,
+       "min": 125,
+       "cap": null,
+       "cap_list": null,
+       "share_of_profit": 1.0,
+       "buffer": 0,
+       "max_payouts": null,
+       "wait_days": 0,
+       "floor_after": "Does not move, stays below the start by the full loss amount.",
+       "floor_after_value": null,
+       "total_cap": 50000,
+       "needs_net_profit_since_last": false,
+       "payout_day_counts": null,
+       "processing_fee": 30
+      },
+      "reactivation": null,
+      "ends": "Closes after 50,000 in total payouts, at the loss floor, or after 30 days without a trade. No path to the live stage."
+     },
+     "sources": {
+      "rules": [
+       "https://help.topstep.com/en/articles/15520357-topstep-labs",
+       "https://www.topstep.com/labs",
+       "https://help.topstep.com/en/articles/13613539-risk-adjustments-high-risk-high-volatility"
+      ],
+      "fees": [
+       "https://help.topstep.com/en/articles/15520357-topstep-labs",
+       "https://www.topstep.com/labs",
+       "https://help.topstep.com/en/articles/10370307-purchase-limits"
+      ],
+      "payout": [
+       "https://help.topstep.com/en/articles/15520357-topstep-labs",
+       "https://www.topstep.com/labs"
+      ]
+     },
+     "flags": [
+      "Limited units, released in daily batches; can be sold out on a given day.",
+      "Purchase limit: help centre and Labs page say 10 per size a month, the launch post of Dec 17 says 3 per size."
+     ],
+     "ready": true
+    },
+    {
+     "id": "topstep-best-25k",
+     "plan": "Labs Best Trading Combine 25K (drop #014)",
+     "size": 25000,
+     "kind": "evaluation",
+     "on_sale": true,
+     "options": {},
+     "steps": [
+      {
+       "target": 3000,
+       "min_days": 1,
+       "consistency": null,
+       "consistency_basis": null,
+       "max_calendar_days": 90
+      }
+     ],
+     "loss": {
+      "amount": 1500,
+      "type": "static",
+      "locks_at": null,
+      "counts_open_losses": true
+     },
+     "daily_loss": null,
+     "max_contracts": {
+      "nq": 4,
+      "mnq": 40
+     },
+     "news_limit": {
+      "nq": 0,
+      "mnq": 2
+     },
+     "fees": {
+      "price": 399,
+      "billing": "once",
+      "activation": 0,
+      "reset": null,
+      "max_resets": 0
+     },
+     "limits": {
+      "buy_per_month": 10,
+      "max_funded_active": 5
+     },
+     "funded": {
+      "start": "Balance 0, floor -1500",
+      "loss": {
+       "amount": 1500,
+       "type": "static",
+       "locks_at": null,
+       "counts_open_losses": true
+      },
+      "daily_loss": null,
+      "scaling": null,
+      "max_contracts": {
+       "nq": 4,
+       "mnq": 40
+      },
+      "news_limit": [
+       {
+        "below_profit": null,
+        "nq": 0,
+        "mnq": 2
+       }
+      ],
+      "payout": {
+       "split": 0.8,
+       "first_tier": null,
+       "min_days": 0,
+       "day_min_profit": null,
+       "consistency": null,
+       "consistency_basis": null,
+       "min": 125,
+       "cap": null,
+       "cap_list": null,
+       "share_of_profit": 1.0,
+       "buffer": 0,
+       "max_payouts": null,
+       "wait_days": 0,
+       "floor_after": "Does not move, stays below the start by the full loss amount.",
+       "floor_after_value": null,
+       "total_cap": 50000,
+       "needs_net_profit_since_last": false,
+       "payout_day_counts": null,
+       "processing_fee": 30
+      },
+      "reactivation": null,
+      "ends": "Closes after 50,000 in total payouts, at the loss floor, or after 30 days without a trade. No path to the live stage."
+     },
+     "sources": {
+      "rules": [
+       "https://help.topstep.com/en/articles/15520357-topstep-labs",
+       "https://www.topstep.com/labs",
+       "https://help.topstep.com/en/articles/13613539-risk-adjustments-high-risk-high-volatility"
+      ],
+      "fees": [
+       "https://help.topstep.com/en/articles/15520357-topstep-labs",
+       "https://www.topstep.com/labs",
+       "https://help.topstep.com/en/articles/10370307-purchase-limits"
+      ],
+      "payout": [
+       "https://help.topstep.com/en/articles/15520357-topstep-labs",
+       "https://www.topstep.com/labs"
+      ]
+     },
+     "flags": [
+      "Limited units, released in daily batches; can be sold out on a given day.",
+      "Purchase limit: help centre and Labs page say 10 per size a month, the launch post of Dec 17 says 3 per size."
+     ],
+     "ready": true
+    },
+    {
+     "id": "topstep-best-50k",
+     "plan": "Labs Best Trading Combine 50K (drop #014)",
+     "size": 50000,
+     "kind": "evaluation",
+     "on_sale": true,
+     "options": {},
+     "steps": [
+      {
+       "target": 6000,
+       "min_days": 1,
+       "consistency": null,
+       "consistency_basis": null,
+       "max_calendar_days": 90
+      }
+     ],
+     "loss": {
+      "amount": 3000,
+      "type": "static",
+      "locks_at": null,
+      "counts_open_losses": true
+     },
+     "daily_loss": null,
+     "max_contracts": {
+      "nq": 5,
+      "mnq": 50
+     },
+     "news_limit": {
+      "nq": 0,
+      "mnq": 3
+     },
+     "fees": {
+      "price": 799,
+      "billing": "once",
+      "activation": 0,
+      "reset": null,
+      "max_resets": 0
+     },
+     "limits": {
+      "buy_per_month": 10,
+      "max_funded_active": 5
+     },
+     "funded": {
+      "start": "Balance 0, floor -3000",
+      "loss": {
+       "amount": 3000,
+       "type": "static",
+       "locks_at": null,
+       "counts_open_losses": true
+      },
+      "daily_loss": null,
+      "scaling": null,
+      "max_contracts": {
+       "nq": 5,
+       "mnq": 50
+      },
+      "news_limit": [
+       {
+        "below_profit": null,
+        "nq": 0,
+        "mnq": 3
+       }
+      ],
+      "payout": {
+       "split": 0.8,
+       "first_tier": null,
+       "min_days": 0,
+       "day_min_profit": null,
+       "consistency": null,
+       "consistency_basis": null,
+       "min": 125,
+       "cap": null,
+       "cap_list": null,
+       "share_of_profit": 1.0,
+       "buffer": 0,
+       "max_payouts": null,
+       "wait_days": 0,
+       "floor_after": "Does not move, stays below the start by the full loss amount.",
+       "floor_after_value": null,
+       "total_cap": 50000,
+       "needs_net_profit_since_last": false,
+       "payout_day_counts": null,
+       "processing_fee": 30
+      },
+      "reactivation": null,
+      "ends": "Closes after 50,000 in total payouts, at the loss floor, or after 30 days without a trade. No path to the live stage."
+     },
+     "sources": {
+      "rules": [
+       "https://help.topstep.com/en/articles/15520357-topstep-labs",
+       "https://www.topstep.com/labs",
+       "https://help.topstep.com/en/articles/13613539-risk-adjustments-high-risk-high-volatility"
+      ],
+      "fees": [
+       "https://help.topstep.com/en/articles/15520357-topstep-labs",
+       "https://www.topstep.com/labs",
+       "https://help.topstep.com/en/articles/10370307-purchase-limits"
+      ],
+      "payout": [
+       "https://help.topstep.com/en/articles/15520357-topstep-labs",
+       "https://www.topstep.com/labs"
+      ]
+     },
+     "flags": [
+      "Limited units, released in daily batches; can be sold out on a given day.",
+      "Purchase limit: help centre and Labs page say 10 per size a month, the launch post of Dec 17 says 3 per size."
+     ],
+     "ready": true
+    },
+    {
+     "id": "topstep-daily-50k-eod",
+     "plan": "Labs Daily Payouts+ 50K EOD (drop #010)",
+     "size": 50000,
+     "kind": "evaluation",
+     "on_sale": null,
+     "options": {},
+     "steps": [
+      {
+       "target": 3000,
+       "min_days": 2,
+       "consistency": 0.55,
+       "consistency_basis": "share of total profit so far",
+       "max_calendar_days": 90
+      }
+     ],
+     "loss": {
+      "amount": 2000,
+      "type": "eod",
+      "locks_at": 0,
+      "counts_open_losses": true
+     },
+     "daily_loss": {
+      "amount": 1000,
+      "type": "soft"
+     },
+     "max_contracts": {
+      "nq": 5,
+      "mnq": 50
+     },
+     "news_limit": null,
+     "fees": {
+      "price": 119,
+      "billing": "once",
+      "activation": 0,
+      "reset": null,
+      "max_resets": 0
+     },
+     "limits": {
+      "buy_total": 5,
+      "max_funded_active": 5
+     },
+     "funded": {
+      "start": "Balance 0, floor -2000",
+      "loss": {
+       "amount": 2000,
+       "type": "eod",
+       "locks_at": 0,
+       "counts_open_losses": true
+      },
+      "daily_loss": {
+       "amount": 1000,
+       "type": "soft"
+      },
+      "scaling": [
+       {
+        "below_profit": 1500,
+        "nq": 2,
+        "mnq": 20
+       },
+       {
+        "below_profit": 2000,
+        "nq": 3,
+        "mnq": 30
+       },
+       {
+        "below_profit": null,
+        "nq": 5,
+        "mnq": 50
+       }
+      ],
+      "news_limit": null,
+      "payout": {
+       "split": 0.9,
+       "first_tier": null,
+       "min_days": 5,
+       "day_min_profit": 150,
+       "consistency": null,
+       "consistency_basis": null,
+       "min": 125,
+       "cap": 4000,
+       "cap_list": null,
+       "share_of_profit": 0.5,
+       "buffer": 0,
+       "max_payouts": null,
+       "wait_days": null,
+       "floor_after": "Set to $0 (the start) by the first payout and stays there; what is left in the account is the room.",
+       "floor_after_value": 0,
+       "total_cap": null,
+       "needs_net_profit_since_last": true,
+       "payout_day_counts": false,
+       "processing_fee": 30,
+       "alternative": {
+        "name": "daily payout, may be chosen at each request",
+        "split": 0.9,
+        "min_days": null,
+        "min": 250,
+        "cap": 1500,
+        "share_of_profit": 1.0,
+        "buffer": 2000,
+        "max_per_trading_day": 1,
+        "needs": "a new net-positive trading day since the last payout",
+        "resets_day_count": true,
+        "floor_after_value": 0
+       }
+      },
+      "reactivation": null,
+      "ends": "Closes at the loss floor or after more than 30 days without a trade. No fixed number of payouts; a move to the live stage is at Topstep's discretion."
+     },
+     "sources": {
+      "rules": [
+       "https://help.topstep.com/en/articles/15520357-topstep-labs",
+       "https://help.topstep.com/en/articles/8284204-what-is-the-maximum-loss-limit",
+       "https://help.topstep.com/en/articles/8284223-what-is-the-scaling-plan"
+      ],
+      "fees": [
+       "https://help.topstep.com/en/articles/15520357-topstep-labs"
+      ],
+      "payout": [
+       "https://help.topstep.com/en/articles/15520357-topstep-labs",
+       "https://www.topstep.com/blog/daily-payouts",
+       "https://help.topstep.com/en/articles/8284233-topstep-payout-policy"
+      ]
+     },
+     "flags": [
+      "Not confirmed on sale: the public Labs page of Dec 23, 2026 offers it neither as current drop nor under 'Always Open', and does not list it among past drops either. The Nov 5 post called it limited. The numbers themselves are complete.",
+      "Purchase limit: the table says 5 in total for both versions, the questions section of the same article says 5 a month but names the 50K Static Combine.",
+      "Minimum trading days are not stated; 2 follows from the 55% rule.",
+      "MNQ news cap is not published for this product."
+     ],
+     "ready": false
+    },
+    {
+     "id": "topstep-daily-50k-static",
+     "plan": "Labs Daily Payouts+ 50K Static (drop #011)",
+     "size": 50000,
+     "kind": "evaluation",
+     "on_sale": null,
+     "options": {},
+     "steps": [
+      {
+       "target": 4000,
+       "min_days": 2,
+       "consistency": 0.55,
+       "consistency_basis": "share of total profit so far",
+       "max_calendar_days": 90
+      }
+     ],
+     "loss": {
+      "amount": 2000,
+      "type": "static",
+      "locks_at": null,
+      "counts_open_losses": true
+     },
+     "daily_loss": {
+      "amount": 1000,
+      "type": "soft"
+     },
+     "max_contracts": {
+      "nq": 5,
+      "mnq": 50
+     },
+     "news_limit": null,
+     "fees": {
+      "price": 149,
+      "billing": "once",
+      "activation": 0,
+      "reset": null,
+      "max_resets": 0
+     },
+     "limits": {
+      "buy_total": 5,
+      "max_funded_active": 5
+     },
+     "funded": {
+      "start": "Balance 0, floor -2000",
+      "loss": {
+       "amount": 2000,
+       "type": "static",
+       "locks_at": null,
+       "counts_open_losses": true
+      },
+      "daily_loss": {
+       "amount": 1000,
+       "type": "soft"
+      },
+      "scaling": [
+       {
+        "below_profit": 1500,
+        "nq": 2,
+        "mnq": 20
+       },
+       {
+        "below_profit": 2000,
+        "nq": 3,
+        "mnq": 30
+       },
+       {
+        "below_profit": null,
+        "nq": 5,
+        "mnq": 50
+       }
+      ],
+      "news_limit": null,
+      "payout": {
+       "split": 0.9,
+       "first_tier": null,
+       "min_days": 5,
+       "day_min_profit": 150,
+       "consistency": null,
+       "consistency_basis": null,
+       "min": 125,
+       "cap": 8000,
+       "cap_list": null,
+       "share_of_profit": 0.5,
+       "buffer": 0,
+       "max_payouts": null,
+       "wait_days": null,
+       "floor_after": "Set to $0 (the start) by the first payout and stays there; what is left in the account is the room.",
+       "floor_after_value": 0,
+       "total_cap": null,
+       "needs_net_profit_since_last": true,
+       "payout_day_counts": false,
+       "processing_fee": 30,
+       "alternative": {
+        "name": "daily payout, may be chosen at each request",
+        "split": 0.9,
+        "min_days": null,
+        "min": 250,
+        "cap": 1500,
+        "share_of_profit": 1.0,
+        "buffer": 2000,
+        "max_per_trading_day": 1,
+        "needs": "a new net-positive trading day since the last payout",
+        "resets_day_count": true,
+        "floor_after_value": 0
+       }
+      },
+      "reactivation": null,
+      "ends": "Closes at the loss floor or after more than 30 days without a trade. No fixed number of payouts; a move to the live stage is at Topstep's discretion."
+     },
+     "sources": {
+      "rules": [
+       "https://help.topstep.com/en/articles/15520357-topstep-labs",
+       "https://help.topstep.com/en/articles/8284204-what-is-the-maximum-loss-limit",
+       "https://help.topstep.com/en/articles/8284223-what-is-the-scaling-plan"
+      ],
+      "fees": [
+       "https://help.topstep.com/en/articles/15520357-topstep-labs"
+      ],
+      "payout": [
+       "https://help.topstep.com/en/articles/15520357-topstep-labs",
+       "https://www.topstep.com/blog/daily-payouts",
+       "https://help.topstep.com/en/articles/8284233-topstep-payout-policy"
+      ]
+     },
+     "flags": [
+      "Not confirmed on sale: the public Labs page of Dec 23, 2026 offers it neither as current drop nor under 'Always Open', and does not list it among past drops either. The Nov 5 post called it limited. The numbers themselves are complete.",
+      "Purchase limit: the table says 5 in total for both versions, the questions section of the same article says 5 a month but names the 50K Static Combine.",
+      "Minimum trading days are not stated; 2 follows from the 55% rule.",
+      "MNQ news cap is not published for this product."
+     ],
+     "ready": false
+    },
+    {
+     "id": "topstep-challenge-100",
+     "plan": "Starter Challenge ($100)",
+     "size": null,
+     "kind": "challenge",
+     "on_sale": true,
+     "options": {},
+     "steps": [
+      {
+       "target": 100,
+       "min_days": 1,
+       "consistency": null,
+       "consistency_basis": null,
+       "max_calendar_days": 90,
+       "name": "Challenge Round"
+      },
+      {
+       "target": 100,
+       "min_days": 1,
+       "consistency": null,
+       "consistency_basis": null,
+       "max_calendar_days": 90,
+       "name": "Payout Round"
+      }
+     ],
+     "loss": {
+      "amount": 100,
+      "type": "static",
+      "locks_at": null,
+      "counts_open_losses": true
+     },
+     "daily_loss": null,
+     "max_contracts": {
+      "nq": 0,
+      "mnq": 1
+     },
+     "news_limit": {
+      "nq": 0,
+      "mnq": 0
+     },
+     "fees": {
+      "price": 10,
+      "billing": "once",
+      "activation": 0,
+      "reset": 0,
+      "max_resets": 2,
+      "resets_only_step": 1
+     },
+     "eligibility": "Only people who have never bought anything from Topstep",
+     "limits": {
+      "buy_total": 1
+     },
+     "funded": {
+      "fixed_payout": 100
+     },
+     "sources": {
+      "rules": [
+       "https://help.topstep.com/en/articles/18482122-starter-challenge",
+       "https://help.topstep.com/en/articles/18466040-topstep-challenges",
+       "https://www.topstep.com/challenges-terms-and-conditions",
+       "https://help.topstep.com/en/articles/8284204-what-is-the-maximum-loss-limit",
+       "https://help.topstep.com/en/articles/13613539-risk-adjustments-high-risk-high-volatility"
+      ],
+      "fees": [
+       "https://help.topstep.com/en/articles/18482122-starter-challenge",
+       "https://help.topstep.com/en/articles/18466040-topstep-challenges",
+       "https://help.topstep.com/en/articles/14289835-topstep-pricing-and-payment-questions",
+       "https://help.topstep.com/en/articles/10370307-purchase-limits"
+      ],
+      "payout": [
+       "https://help.topstep.com/en/articles/18482122-starter-challenge",
+       "https://www.topstep.com/challenges-terms-and-conditions"
+      ]
+     },
+     "flags": [
+      "Automation: no page names Challenges explicitly. Own bots are allowed through the platform's API on simulated accounts and no page excludes Challenges.",
+      "Public pages call the two resets free and limit them to round 1."
+     ],
+     "ready": true
+    },
+    {
+     "id": "topstep-challenge-500",
+     "plan": "$500 Challenge",
+     "size": null,
+     "kind": "challenge",
+     "on_sale": true,
+     "options": {},
+     "steps": [
+      {
+       "target": 500,
+       "min_days": 1,
+       "consistency": null,
+       "consistency_basis": null,
+       "max_calendar_days": 90,
+       "name": "Challenge Round"
+      },
+      {
+       "target": 500,
+       "min_days": 1,
+       "consistency": null,
+       "consistency_basis": null,
+       "max_calendar_days": 90,
+       "name": "Payout Round"
+      }
+     ],
+     "loss": {
+      "amount": 200,
+      "type": "static",
+      "locks_at": null,
+      "counts_open_losses": true
+     },
+     "daily_loss": null,
+     "max_contracts": {
+      "nq": 1,
+      "mnq": 10
+     },
+     "news_limit": {
+      "nq": 0,
+      "mnq": 0
+     },
+     "fees": {
+      "price": 49,
+      "billing": "once",
+      "activation": 0,
+      "reset": null,
+      "max_resets": 0,
+      "resets_only_step": null
+     },
+     "eligibility": "Everyone, new or existing",
+     "limits": {
+      "buy_per_month": 20,
+      "max_in_round_1": null,
+      "max_in_payout_round": 5
+     },
+     "funded": {
+      "fixed_payout": 500
+     },
+     "sources": {
+      "rules": [
+       "https://help.topstep.com/en/articles/18466040-topstep-challenges",
+       "https://www.topstep.com/challenges-terms-and-conditions",
+       "https://help.topstep.com/en/articles/8284204-what-is-the-maximum-loss-limit",
+       "https://help.topstep.com/en/articles/13613539-risk-adjustments-high-risk-high-volatility"
+      ],
+      "fees": [
+       "https://www.topstep.com/challenges",
+       "https://help.topstep.com/en/articles/18466040-topstep-challenges",
+       "https://help.topstep.com/en/articles/14289835-topstep-pricing-and-payment-questions",
+       "https://help.topstep.com/en/articles/10370307-purchase-limits"
+      ],
+      "payout": [
+       "https://help.topstep.com/en/articles/18466040-topstep-challenges",
+       "https://www.topstep.com/challenges-terms-and-conditions"
+      ]
+     },
+     "flags": [
+      "Automation: no page names Challenges explicitly. Own bots are allowed through the platform's API on simulated accounts and no page excludes Challenges.",
+      "Purchase limit: help centre and sales page say 20 of each size a month (5 in some regions); the official rules page dated Nov 20 still says 5."
+     ],
+     "ready": true
+    },
+    {
+     "id": "topstep-challenge-1500",
+     "plan": "$1.5K Challenge",
+     "size": null,
+     "kind": "challenge",
+     "on_sale": true,
+     "options": {},
+     "steps": [
+      {
+       "target": 1500,
+       "min_days": 1,
+       "consistency": null,
+       "consistency_basis": null,
+       "max_calendar_days": 90,
+       "name": "Challenge Round"
+      },
+      {
+       "target": 1500,
+       "min_days": 1,
+       "consistency": null,
+       "consistency_basis": null,
+       "max_calendar_days": 90,
+       "name": "Payout Round"
+      }
+     ],
+     "loss": {
+      "amount": 500,
+      "type": "static",
+      "locks_at": null,
+      "counts_open_losses": true
+     },
+     "daily_loss": null,
+     "max_contracts": {
+      "nq": 2,
+      "mnq": 20
+     },
+     "news_limit": {
+      "nq": 0,
+      "mnq": 1
+     },
+     "fees": {
+      "price": 99,
+      "billing": "once",
+      "activation": 0,
+      "reset": null,
+      "max_resets": 0,
+      "resets_only_step": null
+     },
+     "eligibility": "Everyone, new or existing",
+     "limits": {
+      "buy_per_month": 20,
+      "max_in_round_1": null,
+      "max_in_payout_round": 5
+     },
+     "funded": {
+      "fixed_payout": 1500
+     },
+     "sources": {
+      "rules": [
+       "https://help.topstep.com/en/articles/18466040-topstep-challenges",
+       "https://www.topstep.com/challenges-terms-and-conditions",
+       "https://help.topstep.com/en/articles/8284204-what-is-the-maximum-loss-limit",
+       "https://help.topstep.com/en/articles/13613539-risk-adjustments-high-risk-high-volatility"
+      ],
+      "fees": [
+       "https://www.topstep.com/challenges",
+       "https://help.topstep.com/en/articles/18466040-topstep-challenges",
+       "https://help.topstep.com/en/articles/14289835-topstep-pricing-and-payment-questions",
+       "https://help.topstep.com/en/articles/10370307-purchase-limits"
+      ],
+      "payout": [
+       "https://help.topstep.com/en/articles/18466040-topstep-challenges",
+       "https://www.topstep.com/challenges-terms-and-conditions"
+      ]
+     },
+     "flags": [
+      "Automation: no page names Challenges explicitly. Own bots are allowed through the platform's API on simulated accounts and no page excludes Challenges.",
+      "Purchase limit: help centre and sales page say 20 of each size a month (5 in some regions); the official rules page dated Nov 20 still says 5."
+     ],
+     "ready": true
+    },
+    {
+     "id": "topstep-challenge-3000",
+     "plan": "$3K Challenge",
+     "size": null,
+     "kind": "challenge",
+     "on_sale": true,
+     "options": {},
+     "steps": [
+      {
+       "target": 3000,
+       "min_days": 1,
+       "consistency": null,
+       "consistency_basis": null,
+       "max_calendar_days": 90,
+       "name": "Challenge Round"
+      },
+      {
+       "target": 3000,
+       "min_days": 1,
+       "consistency": null,
+       "consistency_basis": null,
+       "max_calendar_days": 90,
+       "name": "Payout Round"
+      }
+     ],
+     "loss": {
+      "amount": 1000,
+      "type": "static",
+      "locks_at": null,
+      "counts_open_losses": true
+     },
+     "daily_loss": null,
+     "max_contracts": {
+      "nq": 5,
+      "mnq": 50
+     },
+     "news_limit": {
+      "nq": 0,
+      "mnq": 3
+     },
+     "fees": {
+      "price": 199,
+      "billing": "once",
+      "activation": 0,
+      "reset": null,
+      "max_resets": 0,
+      "resets_only_step": null
+     },
+     "eligibility": "Everyone, new or existing",
+     "limits": {
+      "buy_per_month": 20,
+      "max_in_round_1": null,
+      "max_in_payout_round": 5
+     },
+     "funded": {
+      "fixed_payout": 3000
+     },
+     "sources": {
+      "rules": [
+       "https://help.topstep.com/en/articles/18466040-topstep-challenges",
+       "https://www.topstep.com/challenges-terms-and-conditions",
+       "https://help.topstep.com/en/articles/8284204-what-is-the-maximum-loss-limit",
+       "https://help.topstep.com/en/articles/13613539-risk-adjustments-high-risk-high-volatility"
+      ],
+      "fees": [
+       "https://www.topstep.com/challenges",
+       "https://help.topstep.com/en/articles/18466040-topstep-challenges",
+       "https://help.topstep.com/en/articles/14289835-topstep-pricing-and-payment-questions",
+       "https://help.topstep.com/en/articles/10370307-purchase-limits"
+      ],
+      "payout": [
+       "https://help.topstep.com/en/articles/18466040-topstep-challenges",
+       "https://www.topstep.com/challenges-terms-and-conditions"
+      ]
+     },
+     "flags": [
+      "Automation: no page names Challenges explicitly. Own bots are allowed through the platform's API on simulated accounts and no page excludes Challenges.",
+      "Purchase limit: help centre and sales page say 20 of each size a month (5 in some regions); the official rules page dated Nov 20 still says 5."
+     ],
+     "ready": true
+    },
+    {
+     "id": "topstep-challenge-6000",
+     "plan": "$6K Challenge",
+     "size": null,
+     "kind": "challenge",
+     "on_sale": true,
+     "options": {},
+     "steps": [
+      {
+       "target": 6000,
+       "min_days": 1,
+       "consistency": null,
+       "consistency_basis": null,
+       "max_calendar_days": 90,
+       "name": "Challenge Round"
+      },
+      {
+       "target": 6000,
+       "min_days": 1,
+       "consistency": null,
+       "consistency_basis": null,
+       "max_calendar_days": 90,
+       "name": "Payout Round"
+      }
+     ],
+     "loss": {
+      "amount": 2000,
+      "type": "static",
+      "locks_at": null,
+      "counts_open_losses": true
+     },
+     "daily_loss": null,
+     "max_contracts": {
+      "nq": 10,
+      "mnq": 100
+     },
+     "news_limit": {
+      "nq": 0,
+      "mnq": 6
+     },
+     "fees": {
+      "price": 399,
+      "billing": "once",
+      "activation": 0,
+      "reset": null,
+      "max_resets": 0,
+      "resets_only_step": null
+     },
+     "eligibility": "Everyone, new or existing",
+     "limits": {
+      "buy_per_month": 20,
+      "max_in_round_1": null,
+      "max_in_payout_round": 5
+     },
+     "funded": {
+      "fixed_payout": 6000
+     },
+     "sources": {
+      "rules": [
+       "https://help.topstep.com/en/articles/18466040-topstep-challenges",
+       "https://www.topstep.com/challenges-terms-and-conditions",
+       "https://help.topstep.com/en/articles/8284204-what-is-the-maximum-loss-limit",
+       "https://help.topstep.com/en/articles/13613539-risk-adjustments-high-risk-high-volatility"
+      ],
+      "fees": [
+       "https://www.topstep.com/challenges",
+       "https://help.topstep.com/en/articles/18466040-topstep-challenges",
+       "https://help.topstep.com/en/articles/14289835-topstep-pricing-and-payment-questions",
+       "https://help.topstep.com/en/articles/10370307-purchase-limits"
+      ],
+      "payout": [
+       "https://help.topstep.com/en/articles/18466040-topstep-challenges",
+       "https://www.topstep.com/challenges-terms-and-conditions"
+      ]
+     },
+     "flags": [
+      "Automation: no page names Challenges explicitly. Own bots are allowed through the platform's API on simulated accounts and no page excludes Challenges.",
+      "Purchase limit: help centre and sales page say 20 of each size a month (5 in some regions); the official rules page dated Nov 20 still says 5."
+     ],
+     "ready": true
+    },
+    {
+     "id": "topstep-challenge-9000",
+     "plan": "$9K Challenge",
+     "size": null,
+     "kind": "challenge",
+     "on_sale": true,
+     "options": {},
+     "steps": [
+      {
+       "target": 9000,
+       "min_days": 1,
+       "consistency": null,
+       "consistency_basis": null,
+       "max_calendar_days": 90,
+       "name": "Challenge Round"
+      },
+      {
+       "target": 9000,
+       "min_days": 1,
+       "consistency": null,
+       "consistency_basis": null,
+       "max_calendar_days": 90,
+       "name": "Payout Round"
+      }
+     ],
+     "loss": {
+      "amount": 3000,
+      "type": "static",
+      "locks_at": null,
+      "counts_open_losses": true
+     },
+     "daily_loss": null,
+     "max_contracts": {
+      "nq": 15,
+      "mnq": 150
+     },
+     "news_limit": {
+      "nq": 0,
+      "mnq": 9
+     },
+     "fees": {
+      "price": 599,
+      "billing": "once",
+      "activation": 0,
+      "reset": null,
+      "max_resets": 0,
+      "resets_only_step": null
+     },
+     "eligibility": "Everyone, new or existing",
+     "limits": {
+      "buy_per_month": 20,
+      "max_in_round_1": null,
+      "max_in_payout_round": 5
+     },
+     "funded": {
+      "fixed_payout": 9000
+     },
+     "sources": {
+      "rules": [
+       "https://help.topstep.com/en/articles/18466040-topstep-challenges",
+       "https://www.topstep.com/challenges-terms-and-conditions",
+       "https://help.topstep.com/en/articles/8284204-what-is-the-maximum-loss-limit",
+       "https://help.topstep.com/en/articles/13613539-risk-adjustments-high-risk-high-volatility"
+      ],
+      "fees": [
+       "https://www.topstep.com/challenges",
+       "https://help.topstep.com/en/articles/18466040-topstep-challenges",
+       "https://help.topstep.com/en/articles/14289835-topstep-pricing-and-payment-questions",
+       "https://help.topstep.com/en/articles/10370307-purchase-limits"
+      ],
+      "payout": [
+       "https://help.topstep.com/en/articles/18466040-topstep-challenges",
+       "https://www.topstep.com/challenges-terms-and-conditions"
+      ]
+     },
+     "flags": [
+      "Automation: no page names Challenges explicitly. Own bots are allowed through the platform's API on simulated accounts and no page excludes Challenges.",
+      "Purchase limit: help centre and sales page say 20 of each size a month (5 in some regions); the official rules page dated Nov 20 still says 5."
+     ],
+     "ready": true
+    }
+   ]
+  }
+ ]
+}

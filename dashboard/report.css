@@ -1,0 +1,11 @@
+
+/* jquantstats' report in the dashboard's greys, dark and light (the page sets data-theme) */
+:root{--p:#121212;--s:#1b1b1b;--l:#2a2a2a;--t:#eee;--m:#b4b4b4;color-scheme:dark}:root[data-theme=light]{--p:#f3f3f3;--s:#fff;--l:#e2e2e2;--t:#1a1a1a;--m:#4f4f4f;color-scheme:light}
+body{background:transparent;color:var(--t);font:13px/1.5 'Geist Variable','Segoe UI',system-ui,sans-serif;font-variant-numeric:tabular-nums}
+header{background:none;border-color:var(--l);padding:16px 20px 12px}main{padding:16px 20px;max-width:1640px;margin:auto}section{background:var(--s);border:1px solid var(--l);border-radius:6px;padding:16px 20px 20px;margin-bottom:16px}
+h1,h2,h3{color:var(--t);font-weight:600}h1{font-size:18px}h2{font-size:15px;border:0;margin:0 0 12px;padding:0}h3{font-size:13px}.period-info,footer{color:var(--m);font-size:13px}footer{border-color:var(--l)}
+.groups{columns:21rem;column-gap:40px}.groups table{break-inside:avoid;margin-bottom:22px}.stats-table{font-size:13px}.stats-table th,.stats-table td{border-color:var(--l);padding:5px 0 5px 12px}.stats-table th:first-child,.stats-table td:first-child{padding-left:0}
+.stats-table th,.metric-header,.asset-header{background:none;color:var(--m);font-weight:400}.stats-table th:first-child{color:var(--t);font-weight:600}.groups th:not(:first-child),.groups td:not(:first-child){width:5.5rem}.metric-name{color:var(--m)}.metric-value{color:var(--t);font-family:inherit}
+
+/* The period buttons lay over the legend. */
+.infolayer .rangeselector { translate: 0 -26px; }

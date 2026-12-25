@@ -1,0 +1,5591 @@
+{
+ "checked": "2026-12-24",
+ "excluded": [
+  {
+   "firm": "Top One Futures",
+   "why": "Bots and EAs are banned on every account.",
+   "source": "https://help.toponefutures.com/en/articles/10907920-can-i-use-ea-s-bots"
+  },
+  {
+   "firm": "E8 Futures",
+   "why": "Semi- and fully automated trading is banned.",
+   "source": "https://helpfutures.e8markets.com/en/articles/10209270-trading-policies-and-prohibited-trading-strategies"
+  },
+  {
+   "firm": "Blue Guardian Futures",
+   "why": "Fully automated systems are banned on futures accounts; only watched semi-automation is allowed.",
+   "source": "https://blueguardian.com/faq/articles/18426719-prohibited-trading-strategies"
+  },
+  {
+   "firm": "FundingPips Futures (FundingTicks)",
+   "why": "Closed; wind-down announced in January 2026 (news report, own site blocked).",
+   "source": "https://propfirmmatch.com/industry-news/fundingticks-announces-full-wind-down-of-operations"
+  },
+  {
+   "firm": "Earn2Trade",
+   "why": "Permission for own bots could not be confirmed: the site blocks automated reading; search extracts show none and terms forbid bots using the service.",
+   "source": "https://www.earn2trade.com/terms-and-conditions"
+  },
+  {
+   "firm": "Elite Trader Funding",
+   "why": "Repeated 2026 reviews of refused payouts and closed accounts, 3.9 rating (search extract, page itself blocked).",
+   "source": "https://nl.trustpilot.com/review/elitetraderfunding.com"
+  },
+  {
+   "firm": "Funded Futures Family",
+   "why": "Help centre article in search results says bots are not permitted; the article now returns 404.",
+   "source": "https://intercom.help/funded-futures-family/en/articles/10114863-bots-algorithmic-trading-policy"
+  },
+  {
+   "firm": "Phidias",
+   "why": "Small (about 300 reviews); third-party pages say bots are banned, official page not reached.",
+   "source": null
+  },
+  {
+   "firm": "The5ers Futures",
+   "why": "Too small (about 96 reviews).",
+   "source": null
+  },
+  {
+   "firm": "Apex Trader Funding",
+   "why": "Re-check only: AI, bots and full automation still banned on funded and live accounts (search extract of the firm's page; page itself blocked).",
+   "source": "https://apextraderfunding.com/help-center/getting-started/prohibited-activities/"
+  }
+ ],
+ "firms": [
+  {
+   "firm": "FundedNext Futures",
+   "site": "https://fundednext.com/futures",
+   "automation": {
+    "eval": true,
+    "funded": true,
+    "conditions": "No high-frequency, latency or order-flooding systems, no grid, no copying of other people, no reverse hedging. If 40% or more of the profit comes from trades under 10 seconds, passing is blocked or that profit is taken off. No trading within 2% of a price limit.",
+    "source": "https://helpfutures.fundednext.com/en/articles/14298560"
+   },
+   "flat_by": "16:10",
+   "overnight": false,
+   "weekend": false,
+   "news": "allowed",
+   "commission": "NQ $2.88 per side all-in (worked example on the firm's page); MNQ rate not published there",
+   "commission_per_side": {
+    "nq": 2.88,
+    "mnq": null
+   },
+   "commission_source": "https://helpfutures.fundednext.com/en/articles/17230203",
+   "notes": "One-time fees, no activation. price = full list price; first purchase about half, later purchases also cheaper on a standing basis, so both are kept in extra keys. Payout must be asked for on a day without a trade. At most 5 active funded accounts. Breached after 30 calendar days without a trade (Direct 7); that rule is paused Dec 22, 2026 to Jan 4, 2027. Older Legacy type and a limited 50K instant account are left out: not in today's list of types and prices.",
+   "popularity": "Whole company 79k+ Trustpilot reviews and $306.9M paid (own site, includes CFD business); 3rd in a futures ranking of Oct 26, 2026.",
+   "plans": [
+    {
+     "id": "fundednext-rapid-daily-25k",
+     "plan": "Rapid Daily",
+     "size": 25000,
+     "kind": "evaluation",
+     "steps": [
+      {
+       "target": 1500,
+       "min_days": null,
+       "consistency": null,
+       "consistency_basis": null,
+       "max_calendar_days": null
+      }
+     ],
+     "loss": {
+      "amount": 1000,
+      "type": "eod",
+      "locks_at": 100,
+      "counts_open_losses": true
+     },
+     "daily_loss": {
+      "amount": 500,
+      "type": "soft"
+     },
+     "max_contracts": {
+      "nq": 2,
+      "mnq": 20
+     },
+     "fees": {
+      "price": 125.99,
+      "billing": "once",
+      "activation": 0,
+      "reset": 72.99,
+      "max_resets": null,
+      "price_first_purchase": 64.99,
+      "price_later_purchase": 74.99
+     },
+     "funded": {
+      "start": "new balance, floor = start minus the loss amount",
+      "loss": {
+       "amount": 1000,
+       "type": "eod",
+       "locks_at": 100,
+       "counts_open_losses": true
+      },
+      "daily_loss": {
+       "amount": 500,
+       "type": "soft"
+      },
+      "scaling": null,
+      "payout": {
+       "split": 0.9,
+       "first_tier": null,
+       "min_days": null,
+       "day_min_profit": null,
+       "consistency": null,
+       "consistency_basis": "",
+       "min": 250,
+       "cap": null,
+       "cap_list": [
+        600,
+        600,
+        600,
+        850,
+        850
+       ],
+       "share_of_profit": null,
+       "buffer": 1100,
+       "max_payouts": 5,
+       "wait_days": 1,
+       "floor_after": "not stated separately; the buffer means the floor has already stopped at start + $100 before any payout",
+       "cycle_profit_min": 500
+      },
+      "ends": "account is concluded after the 5th payout; a live account is only reviewed after 15 rewards across the whole profile"
+     },
+     "sources": {
+      "rules": [
+       "https://helpfutures.fundednext.com/en/articles/18568768",
+       "https://helpfutures.fundednext.com/en/articles/17230292",
+       "https://helpfutures.fundednext.com/en/articles/17230194"
+      ],
+      "fees": [
+       "https://helpfutures.fundednext.com/en/articles/17228899"
+      ],
+      "payout": [
+       "https://helpfutures.fundednext.com/en/articles/18568768"
+      ]
+     },
+     "flags": [],
+     "ready": true,
+     "notes": "Payout possible daily once the balance is at or above start + loss limit + $100 (that buffer must stay) and the cycle made at least $500."
+    },
+    {
+     "id": "fundednext-rapid-pro-25k",
+     "plan": "Rapid Pro",
+     "size": 25000,
+     "kind": "evaluation",
+     "steps": [
+      {
+       "target": 1500,
+       "min_days": null,
+       "consistency": null,
+       "consistency_basis": null,
+       "max_calendar_days": null
+      }
+     ],
+     "loss": {
+      "amount": 1000,
+      "type": "eod",
+      "locks_at": 100,
+      "counts_open_losses": true
+     },
+     "daily_loss": null,
+     "max_contracts": {
+      "nq": 2,
+      "mnq": 20
+     },
+     "fees": {
+      "price": 125.99,
+      "billing": "once",
+      "activation": 0,
+      "reset": 72.99,
+      "max_resets": null,
+      "price_first_purchase": 64.99,
+      "price_later_purchase": 74.99
+     },
+     "funded": {
+      "start": "new balance, floor = start minus the loss amount",
+      "loss": {
+       "amount": 1000,
+       "type": "eod",
+       "locks_at": 100,
+       "counts_open_losses": true
+      },
+      "daily_loss": null,
+      "scaling": null,
+      "payout": {
+       "split": 0.9,
+       "first_tier": null,
+       "min_days": null,
+       "day_min_profit": null,
+       "consistency": 0.4,
+       "consistency_basis": "best day / total profit",
+       "min": 250,
+       "cap": null,
+       "cap_list": [
+        600,
+        600,
+        600,
+        850,
+        850
+       ],
+       "share_of_profit": null,
+       "buffer": 0,
+       "max_payouts": 5,
+       "wait_days": 3,
+       "floor_after": null,
+       "cycle_profit_min": 500
+      },
+      "ends": "account is concluded after the 5th payout; a live account is only reviewed after 15 rewards across the whole profile"
+     },
+     "sources": {
+      "rules": [
+       "https://helpfutures.fundednext.com/en/articles/18568699",
+       "https://helpfutures.fundednext.com/en/articles/17230292",
+       "https://helpfutures.fundednext.com/en/articles/17230194"
+      ],
+      "fees": [
+       "https://helpfutures.fundednext.com/en/articles/17228899"
+      ],
+      "payout": [
+       "https://helpfutures.fundednext.com/en/articles/18568699"
+      ]
+     },
+     "flags": [
+      "The page does not say what a payout does to the loss floor (Rapid Pro has no buffer, so a payout can happen before the floor has stopped)."
+     ],
+     "ready": false
+    },
+    {
+     "id": "fundednext-rapid-pro-dll-25k",
+     "plan": "Rapid Pro with daily-loss add-on",
+     "size": 25000,
+     "kind": "evaluation",
+     "steps": [
+      {
+       "target": 1500,
+       "min_days": null,
+       "consistency": null,
+       "consistency_basis": null,
+       "max_calendar_days": null
+      }
+     ],
+     "loss": {
+      "amount": 1000,
+      "type": "eod",
+      "locks_at": 100,
+      "counts_open_losses": true
+     },
+     "daily_loss": {
+      "amount": 500,
+      "type": "soft"
+     },
+     "max_contracts": {
+      "nq": 2,
+      "mnq": 20
+     },
+     "fees": {
+      "price": null,
+      "billing": "once",
+      "activation": 0,
+      "reset": 52.99,
+      "max_resets": null,
+      "price_first_purchase": 44.99,
+      "price_later_purchase": 54.99
+     },
+     "funded": {
+      "start": "new balance, floor = start minus the loss amount",
+      "loss": {
+       "amount": 1000,
+       "type": "eod",
+       "locks_at": 100,
+       "counts_open_losses": true
+      },
+      "daily_loss": {
+       "amount": 500,
+       "type": "soft"
+      },
+      "scaling": null,
+      "payout": {
+       "split": 0.9,
+       "first_tier": null,
+       "min_days": null,
+       "day_min_profit": null,
+       "consistency": 0.4,
+       "consistency_basis": "best day / total profit",
+       "min": 250,
+       "cap": null,
+       "cap_list": [
+        600,
+        600,
+        600,
+        850,
+        850
+       ],
+       "share_of_profit": null,
+       "buffer": 0,
+       "max_payouts": 5,
+       "wait_days": 3,
+       "floor_after": null,
+       "cycle_profit_min": 500
+      },
+      "ends": "account is concluded after the 5th payout; a live account is only reviewed after 15 rewards across the whole profile"
+     },
+     "sources": {
+      "rules": [
+       "https://helpfutures.fundednext.com/en/articles/18568699",
+       "https://helpfutures.fundednext.com/en/articles/17230292",
+       "https://helpfutures.fundednext.com/en/articles/17230194"
+      ],
+      "fees": [
+       "https://helpfutures.fundednext.com/en/articles/17228899"
+      ],
+      "payout": [
+       "https://helpfutures.fundednext.com/en/articles/18568699"
+      ]
+     },
+     "flags": [
+      "The page does not say what a payout does to the loss floor (Rapid Pro has no buffer, so a payout can happen before the floor has stopped).",
+      "Only discounted prices are published for the version with the daily-loss add-on; the full list price is missing."
+     ],
+     "ready": false
+    },
+    {
+     "id": "fundednext-rapid-daily-50k",
+     "plan": "Rapid Daily",
+     "size": 50000,
+     "kind": "evaluation",
+     "steps": [
+      {
+       "target": 3000,
+       "min_days": null,
+       "consistency": null,
+       "consistency_basis": null,
+       "max_calendar_days": null
+      }
+     ],
+     "loss": {
+      "amount": 2000,
+      "type": "eod",
+      "locks_at": 100,
+      "counts_open_losses": true
+     },
+     "daily_loss": {
+      "amount": 1000,
+      "type": "soft"
+     },
+     "max_contracts": {
+      "nq": 4,
+      "mnq": 40
+     },
+     "fees": {
+      "price": 299.99,
+      "billing": "once",
+      "activation": 0,
+      "reset": 177.99,
+      "max_resets": null,
+      "price_first_purchase": 149.99,
+      "price_later_purchase": 179.99
+     },
+     "funded": {
+      "start": "new balance, floor = start minus the loss amount",
+      "loss": {
+       "amount": 2000,
+       "type": "eod",
+       "locks_at": 100,
+       "counts_open_losses": true
+      },
+      "daily_loss": {
+       "amount": 1000,
+       "type": "soft"
+      },
+      "scaling": null,
+      "payout": {
+       "split": 0.9,
+       "first_tier": null,
+       "min_days": null,
+       "day_min_profit": null,
+       "consistency": null,
+       "consistency_basis": "",
+       "min": 250,
+       "cap": null,
+       "cap_list": [
+        1000,
+        1000,
+        1000,
+        1250,
+        1250
+       ],
+       "share_of_profit": null,
+       "buffer": 2100,
+       "max_payouts": 5,
+       "wait_days": 1,
+       "floor_after": "not stated separately; the buffer means the floor has already stopped at start + $100 before any payout",
+       "cycle_profit_min": 500
+      },
+      "ends": "account is concluded after the 5th payout; a live account is only reviewed after 15 rewards across the whole profile"
+     },
+     "sources": {
+      "rules": [
+       "https://helpfutures.fundednext.com/en/articles/18568768",
+       "https://helpfutures.fundednext.com/en/articles/17230292",
+       "https://helpfutures.fundednext.com/en/articles/17230194"
+      ],
+      "fees": [
+       "https://helpfutures.fundednext.com/en/articles/17228899"
+      ],
+      "payout": [
+       "https://helpfutures.fundednext.com/en/articles/18568768"
+      ]
+     },
+     "flags": [],
+     "ready": true,
+     "notes": "Payout possible daily once the balance is at or above start + loss limit + $100 (that buffer must stay) and the cycle made at least $500."
+    },
+    {
+     "id": "fundednext-rapid-pro-50k",
+     "plan": "Rapid Pro",
+     "size": 50000,
+     "kind": "evaluation",
+     "steps": [
+      {
+       "target": 3000,
+       "min_days": null,
+       "consistency": null,
+       "consistency_basis": null,
+       "max_calendar_days": null
+      }
+     ],
+     "loss": {
+      "amount": 2000,
+      "type": "eod",
+      "locks_at": 100,
+      "counts_open_losses": true
+     },
+     "daily_loss": null,
+     "max_contracts": {
+      "nq": 4,
+      "mnq": 40
+     },
+     "fees": {
+      "price": 299.99,
+      "billing": "once",
+      "activation": 0,
+      "reset": 172.99,
+      "max_resets": null,
+      "price_first_purchase": 149.99,
+      "price_later_purchase": 174.99
+     },
+     "funded": {
+      "start": "new balance, floor = start minus the loss amount",
+      "loss": {
+       "amount": 2000,
+       "type": "eod",
+       "locks_at": 100,
+       "counts_open_losses": true
+      },
+      "daily_loss": null,
+      "scaling": null,
+      "payout": {
+       "split": 0.9,
+       "first_tier": null,
+       "min_days": null,
+       "day_min_profit": null,
+       "consistency": 0.4,
+       "consistency_basis": "best day / total profit",
+       "min": 250,
+       "cap": null,
+       "cap_list": [
+        1000,
+        1000,
+        1000,
+        1250,
+        1250
+       ],
+       "share_of_profit": null,
+       "buffer": 0,
+       "max_payouts": 5,
+       "wait_days": 3,
+       "floor_after": null,
+       "cycle_profit_min": 500
+      },
+      "ends": "account is concluded after the 5th payout; a live account is only reviewed after 15 rewards across the whole profile"
+     },
+     "sources": {
+      "rules": [
+       "https://helpfutures.fundednext.com/en/articles/18568699",
+       "https://helpfutures.fundednext.com/en/articles/17230292",
+       "https://helpfutures.fundednext.com/en/articles/17230194"
+      ],
+      "fees": [
+       "https://helpfutures.fundednext.com/en/articles/17228899"
+      ],
+      "payout": [
+       "https://helpfutures.fundednext.com/en/articles/18568699"
+      ]
+     },
+     "flags": [
+      "The page does not say what a payout does to the loss floor (Rapid Pro has no buffer, so a payout can happen before the floor has stopped)."
+     ],
+     "ready": false
+    },
+    {
+     "id": "fundednext-rapid-pro-dll-50k",
+     "plan": "Rapid Pro with daily-loss add-on",
+     "size": 50000,
+     "kind": "evaluation",
+     "steps": [
+      {
+       "target": 3000,
+       "min_days": null,
+       "consistency": null,
+       "consistency_basis": null,
+       "max_calendar_days": null
+      }
+     ],
+     "loss": {
+      "amount": 2000,
+      "type": "eod",
+      "locks_at": 100,
+      "counts_open_losses": true
+     },
+     "daily_loss": {
+      "amount": 1000,
+      "type": "soft"
+     },
+     "max_contracts": {
+      "nq": 4,
+      "mnq": 40
+     },
+     "fees": {
+      "price": null,
+      "billing": "once",
+      "activation": 0,
+      "reset": 132.99,
+      "max_resets": null,
+      "price_first_purchase": 109.99,
+      "price_later_purchase": 134.99
+     },
+     "funded": {
+      "start": "new balance, floor = start minus the loss amount",
+      "loss": {
+       "amount": 2000,
+       "type": "eod",
+       "locks_at": 100,
+       "counts_open_losses": true
+      },
+      "daily_loss": {
+       "amount": 1000,
+       "type": "soft"
+      },
+      "scaling": null,
+      "payout": {
+       "split": 0.9,
+       "first_tier": null,
+       "min_days": null,
+       "day_min_profit": null,
+       "consistency": 0.4,
+       "consistency_basis": "best day / total profit",
+       "min": 250,
+       "cap": null,
+       "cap_list": [
+        1000,
+        1000,
+        1000,
+        1250,
+        1250
+       ],
+       "share_of_profit": null,
+       "buffer": 0,
+       "max_payouts": 5,
+       "wait_days": 3,
+       "floor_after": null,
+       "cycle_profit_min": 500
+      },
+      "ends": "account is concluded after the 5th payout; a live account is only reviewed after 15 rewards across the whole profile"
+     },
+     "sources": {
+      "rules": [
+       "https://helpfutures.fundednext.com/en/articles/18568699",
+       "https://helpfutures.fundednext.com/en/articles/17230292",
+       "https://helpfutures.fundednext.com/en/articles/17230194"
+      ],
+      "fees": [
+       "https://helpfutures.fundednext.com/en/articles/17228899"
+      ],
+      "payout": [
+       "https://helpfutures.fundednext.com/en/articles/18568699"
+      ]
+     },
+     "flags": [
+      "The page does not say what a payout does to the loss floor (Rapid Pro has no buffer, so a payout can happen before the floor has stopped).",
+      "Only discounted prices are published for the version with the daily-loss add-on; the full list price is missing."
+     ],
+     "ready": false
+    },
+    {
+     "id": "fundednext-rapid-daily-100k",
+     "plan": "Rapid Daily",
+     "size": 100000,
+     "kind": "evaluation",
+     "steps": [
+      {
+       "target": 5000,
+       "min_days": null,
+       "consistency": null,
+       "consistency_basis": null,
+       "max_calendar_days": null
+      }
+     ],
+     "loss": {
+      "amount": 2500,
+      "type": "eod",
+      "locks_at": 100,
+      "counts_open_losses": true
+     },
+     "daily_loss": {
+      "amount": 1250,
+      "type": "soft"
+     },
+     "max_contracts": {
+      "nq": 6,
+      "mnq": 60
+     },
+     "fees": {
+      "price": 483.99,
+      "billing": "once",
+      "activation": 0,
+      "reset": 287.99,
+      "max_resets": null,
+      "price_first_purchase": 249.99,
+      "price_later_purchase": 289.99
+     },
+     "funded": {
+      "start": "new balance, floor = start minus the loss amount",
+      "loss": {
+       "amount": 2500,
+       "type": "eod",
+       "locks_at": 100,
+       "counts_open_losses": true
+      },
+      "daily_loss": {
+       "amount": 1250,
+       "type": "soft"
+      },
+      "scaling": null,
+      "payout": {
+       "split": 0.9,
+       "first_tier": null,
+       "min_days": null,
+       "day_min_profit": null,
+       "consistency": null,
+       "consistency_basis": "",
+       "min": 250,
+       "cap": null,
+       "cap_list": [
+        2000,
+        2000,
+        2000,
+        2500,
+        2500
+       ],
+       "share_of_profit": null,
+       "buffer": 2600,
+       "max_payouts": 5,
+       "wait_days": 1,
+       "floor_after": "not stated separately; the buffer means the floor has already stopped at start + $100 before any payout",
+       "cycle_profit_min": 500
+      },
+      "ends": "account is concluded after the 5th payout; a live account is only reviewed after 15 rewards across the whole profile"
+     },
+     "sources": {
+      "rules": [
+       "https://helpfutures.fundednext.com/en/articles/18568768",
+       "https://helpfutures.fundednext.com/en/articles/17230292",
+       "https://helpfutures.fundednext.com/en/articles/17230194"
+      ],
+      "fees": [
+       "https://helpfutures.fundednext.com/en/articles/17228899"
+      ],
+      "payout": [
+       "https://helpfutures.fundednext.com/en/articles/18568768"
+      ]
+     },
+     "flags": [],
+     "ready": true,
+     "notes": "Payout possible daily once the balance is at or above start + loss limit + $100 (that buffer must stay) and the cycle made at least $500."
+    },
+    {
+     "id": "fundednext-rapid-pro-100k",
+     "plan": "Rapid Pro",
+     "size": 100000,
+     "kind": "evaluation",
+     "steps": [
+      {
+       "target": 5000,
+       "min_days": null,
+       "consistency": null,
+       "consistency_basis": null,
+       "max_calendar_days": null
+      }
+     ],
+     "loss": {
+      "amount": 2500,
+      "type": "eod",
+      "locks_at": 100,
+      "counts_open_losses": true
+     },
+     "daily_loss": null,
+     "max_contracts": {
+      "nq": 6,
+      "mnq": 60
+     },
+     "fees": {
+      "price": 483.99,
+      "billing": "once",
+      "activation": 0,
+      "reset": 287.99,
+      "max_resets": null,
+      "price_first_purchase": 249.99,
+      "price_later_purchase": 289.99
+     },
+     "funded": {
+      "start": "new balance, floor = start minus the loss amount",
+      "loss": {
+       "amount": 2500,
+       "type": "eod",
+       "locks_at": 100,
+       "counts_open_losses": true
+      },
+      "daily_loss": null,
+      "scaling": null,
+      "payout": {
+       "split": 0.9,
+       "first_tier": null,
+       "min_days": null,
+       "day_min_profit": null,
+       "consistency": 0.4,
+       "consistency_basis": "best day / total profit",
+       "min": 250,
+       "cap": null,
+       "cap_list": [
+        2000,
+        2000,
+        2000,
+        2500,
+        2500
+       ],
+       "share_of_profit": null,
+       "buffer": 0,
+       "max_payouts": 5,
+       "wait_days": 3,
+       "floor_after": null,
+       "cycle_profit_min": 500
+      },
+      "ends": "account is concluded after the 5th payout; a live account is only reviewed after 15 rewards across the whole profile"
+     },
+     "sources": {
+      "rules": [
+       "https://helpfutures.fundednext.com/en/articles/18568699",
+       "https://helpfutures.fundednext.com/en/articles/17230292",
+       "https://helpfutures.fundednext.com/en/articles/17230194"
+      ],
+      "fees": [
+       "https://helpfutures.fundednext.com/en/articles/17228899"
+      ],
+      "payout": [
+       "https://helpfutures.fundednext.com/en/articles/18568699"
+      ]
+     },
+     "flags": [
+      "The page does not say what a payout does to the loss floor (Rapid Pro has no buffer, so a payout can happen before the floor has stopped)."
+     ],
+     "ready": false
+    },
+    {
+     "id": "fundednext-rapid-pro-dll-100k",
+     "plan": "Rapid Pro with daily-loss add-on",
+     "size": 100000,
+     "kind": "evaluation",
+     "steps": [
+      {
+       "target": 5000,
+       "min_days": null,
+       "consistency": null,
+       "consistency_basis": null,
+       "max_calendar_days": null
+      }
+     ],
+     "loss": {
+      "amount": 2500,
+      "type": "eod",
+      "locks_at": 100,
+      "counts_open_losses": true
+     },
+     "daily_loss": {
+      "amount": 1250,
+      "type": "soft"
+     },
+     "max_contracts": {
+      "nq": 6,
+      "mnq": 60
+     },
+     "fees": {
+      "price": null,
+      "billing": "once",
+      "activation": 0,
+      "reset": 237.99,
+      "max_resets": null,
+      "price_first_purchase": 199.99,
+      "price_later_purchase": 239.99
+     },
+     "funded": {
+      "start": "new balance, floor = start minus the loss amount",
+      "loss": {
+       "amount": 2500,
+       "type": "eod",
+       "locks_at": 100,
+       "counts_open_losses": true
+      },
+      "daily_loss": {
+       "amount": 1250,
+       "type": "soft"
+      },
+      "scaling": null,
+      "payout": {
+       "split": 0.9,
+       "first_tier": null,
+       "min_days": null,
+       "day_min_profit": null,
+       "consistency": 0.4,
+       "consistency_basis": "best day / total profit",
+       "min": 250,
+       "cap": null,
+       "cap_list": [
+        2000,
+        2000,
+        2000,
+        2500,
+        2500
+       ],
+       "share_of_profit": null,
+       "buffer": 0,
+       "max_payouts": 5,
+       "wait_days": 3,
+       "floor_after": null,
+       "cycle_profit_min": 500
+      },
+      "ends": "account is concluded after the 5th payout; a live account is only reviewed after 15 rewards across the whole profile"
+     },
+     "sources": {
+      "rules": [
+       "https://helpfutures.fundednext.com/en/articles/18568699",
+       "https://helpfutures.fundednext.com/en/articles/17230292",
+       "https://helpfutures.fundednext.com/en/articles/17230194"
+      ],
+      "fees": [
+       "https://helpfutures.fundednext.com/en/articles/17228899"
+      ],
+      "payout": [
+       "https://helpfutures.fundednext.com/en/articles/18568699"
+      ]
+     },
+     "flags": [
+      "The page does not say what a payout does to the loss floor (Rapid Pro has no buffer, so a payout can happen before the floor has stopped).",
+      "Only discounted prices are published for the version with the daily-loss add-on; the full list price is missing."
+     ],
+     "ready": false
+    },
+    {
+     "id": "fundednext-flex-50k",
+     "plan": "Flex",
+     "size": 50000,
+     "kind": "evaluation",
+     "steps": [
+      {
+       "target": 2500,
+       "min_days": null,
+       "consistency": 0.4,
+       "consistency_basis": "share of total profit so far",
+       "max_calendar_days": null
+      }
+     ],
+     "loss": {
+      "amount": 1500,
+      "type": "eod",
+      "locks_at": 100,
+      "counts_open_losses": true
+     },
+     "daily_loss": null,
+     "max_contracts": {
+      "nq": 3,
+      "mnq": 30
+     },
+     "fees": {
+      "price": 141.99,
+      "billing": "once",
+      "activation": 0,
+      "reset": 82.99,
+      "max_resets": null,
+      "price_first_purchase": 74.99,
+      "price_later_purchase": 84.99
+     },
+     "funded": {
+      "start": "new balance, floor = start minus the loss amount",
+      "loss": {
+       "amount": 1500,
+       "type": "eod",
+       "locks_at": 100,
+       "counts_open_losses": true
+      },
+      "daily_loss": null,
+      "scaling": null,
+      "payout": {
+       "split": 0.95,
+       "first_tier": null,
+       "min_days": 5,
+       "day_min_profit": 200,
+       "consistency": null,
+       "consistency_basis": "",
+       "min": 250,
+       "cap": 1500,
+       "cap_list": null,
+       "share_of_profit": 0.5,
+       "buffer": 0,
+       "max_payouts": 5,
+       "wait_days": null,
+       "floor_after": "first withdrawal moves the floor to start + $100, where it stays",
+       "cycle_profit_min": 500
+      },
+      "ends": "account is concluded after the 5th payout; a live account is only reviewed after 15 rewards across the whole profile"
+     },
+     "sources": {
+      "rules": [
+       "https://helpfutures.fundednext.com/en/articles/18732222",
+       "https://helpfutures.fundednext.com/en/articles/17230194"
+      ],
+      "fees": [
+       "https://helpfutures.fundednext.com/en/articles/17228899"
+      ],
+      "payout": [
+       "https://helpfutures.fundednext.com/en/articles/18732222"
+      ]
+     },
+     "flags": [],
+     "ready": true,
+     "notes": "First-purchase price applies to the first two purchases. The 5 benchmark days count per payout cycle."
+    },
+    {
+     "id": "fundednext-flex-100k",
+     "plan": "Flex",
+     "size": 100000,
+     "kind": "evaluation",
+     "steps": [
+      {
+       "target": 5000,
+       "min_days": null,
+       "consistency": 0.4,
+       "consistency_basis": "share of total profit so far",
+       "max_calendar_days": null
+      }
+     ],
+     "loss": {
+      "amount": 2500,
+      "type": "eod",
+      "locks_at": 100,
+      "counts_open_losses": true
+     },
+     "daily_loss": null,
+     "max_contracts": {
+      "nq": 5,
+      "mnq": 50
+     },
+     "fees": {
+      "price": 273.99,
+      "billing": "once",
+      "activation": 0,
+      "reset": 157.99,
+      "max_resets": null,
+      "price_first_purchase": 144.99,
+      "price_later_purchase": 159.99
+     },
+     "funded": {
+      "start": "new balance, floor = start minus the loss amount",
+      "loss": {
+       "amount": 2500,
+       "type": "eod",
+       "locks_at": 100,
+       "counts_open_losses": true
+      },
+      "daily_loss": null,
+      "scaling": null,
+      "payout": {
+       "split": 0.95,
+       "first_tier": null,
+       "min_days": 5,
+       "day_min_profit": 200,
+       "consistency": null,
+       "consistency_basis": "",
+       "min": 250,
+       "cap": 2500,
+       "cap_list": null,
+       "share_of_profit": 0.5,
+       "buffer": 0,
+       "max_payouts": 5,
+       "wait_days": null,
+       "floor_after": "first withdrawal moves the floor to start + $100, where it stays",
+       "cycle_profit_min": 500
+      },
+      "ends": "account is concluded after the 5th payout; a live account is only reviewed after 15 rewards across the whole profile"
+     },
+     "sources": {
+      "rules": [
+       "https://helpfutures.fundednext.com/en/articles/18732222",
+       "https://helpfutures.fundednext.com/en/articles/17230194"
+      ],
+      "fees": [
+       "https://helpfutures.fundednext.com/en/articles/17228899"
+      ],
+      "payout": [
+       "https://helpfutures.fundednext.com/en/articles/18732222"
+      ]
+     },
+     "flags": [],
+     "ready": true,
+     "notes": "First-purchase price applies to the first two purchases. The 5 benchmark days count per payout cycle."
+    },
+    {
+     "id": "fundednext-flex-150k",
+     "plan": "Flex",
+     "size": 150000,
+     "kind": "evaluation",
+     "steps": [
+      {
+       "target": 8000,
+       "min_days": null,
+       "consistency": 0.4,
+       "consistency_basis": "share of total profit so far",
+       "max_calendar_days": null
+      }
+     ],
+     "loss": {
+      "amount": 4000,
+      "type": "eod",
+      "locks_at": 100,
+      "counts_open_losses": true
+     },
+     "daily_loss": null,
+     "max_contracts": {
+      "nq": 8,
+      "mnq": 80
+     },
+     "fees": {
+      "price": 490.99,
+      "billing": "once",
+      "activation": 0,
+      "reset": 284.99,
+      "max_resets": null,
+      "price_first_purchase": 259.99,
+      "price_later_purchase": 289.99
+     },
+     "funded": {
+      "start": "new balance, floor = start minus the loss amount",
+      "loss": {
+       "amount": 4000,
+       "type": "eod",
+       "locks_at": 100,
+       "counts_open_losses": true
+      },
+      "daily_loss": null,
+      "scaling": null,
+      "payout": {
+       "split": 0.95,
+       "first_tier": null,
+       "min_days": 5,
+       "day_min_profit": 250,
+       "consistency": null,
+       "consistency_basis": "",
+       "min": 250,
+       "cap": 4000,
+       "cap_list": null,
+       "share_of_profit": 0.5,
+       "buffer": 0,
+       "max_payouts": 5,
+       "wait_days": null,
+       "floor_after": "first withdrawal moves the floor to start + $100, where it stays",
+       "cycle_profit_min": 500
+      },
+      "ends": "account is concluded after the 5th payout; a live account is only reviewed after 15 rewards across the whole profile"
+     },
+     "sources": {
+      "rules": [
+       "https://helpfutures.fundednext.com/en/articles/18732222",
+       "https://helpfutures.fundednext.com/en/articles/17230194"
+      ],
+      "fees": [
+       "https://helpfutures.fundednext.com/en/articles/17228899"
+      ],
+      "payout": [
+       "https://helpfutures.fundednext.com/en/articles/18732222"
+      ]
+     },
+     "flags": [],
+     "ready": true,
+     "notes": "First-purchase price applies to the first two purchases. The 5 benchmark days count per payout cycle."
+    },
+    {
+     "id": "fundednext-direct-50k",
+     "plan": "Direct",
+     "size": 50000,
+     "kind": "instant",
+     "steps": [],
+     "loss": {
+      "amount": 2000,
+      "type": "eod",
+      "locks_at": 100,
+      "counts_open_losses": true
+     },
+     "daily_loss": {
+      "amount": 1000,
+      "type": "soft"
+     },
+     "max_contracts": {
+      "nq": 3,
+      "mnq": 30
+     },
+     "fees": {
+      "price": 249.99,
+      "billing": "once",
+      "activation": 0,
+      "reset": null,
+      "max_resets": null,
+      "price_first_purchase": 129.99,
+      "price_later_purchase": 149.99
+     },
+     "funded": {
+      "start": "funded from purchase; floor = start minus the loss amount",
+      "loss": {
+       "amount": 2000,
+       "type": "eod",
+       "locks_at": 100,
+       "counts_open_losses": true
+      },
+      "daily_loss": {
+       "amount": 1000,
+       "type": "soft"
+      },
+      "scaling": null,
+      "payout": {
+       "split": 0.9,
+       "first_tier": null,
+       "min_days": null,
+       "day_min_profit": null,
+       "consistency": 0.2,
+       "consistency_basis": "best day of the account's whole life / profit of the current cycle",
+       "min": 800,
+       "cap": 1200,
+       "cap_list": null,
+       "share_of_profit": null,
+       "buffer": 2100,
+       "max_payouts": 5,
+       "wait_days": null,
+       "floor_after": "first withdrawal locks the floor at start + $100"
+      },
+      "ends": "account is concluded after the 5th payout; a live account is only reviewed after 15 rewards across the whole profile"
+     },
+     "sources": {
+      "rules": [
+       "https://helpfutures.fundednext.com/en/articles/17430065",
+       "https://helpfutures.fundednext.com/en/articles/17230292"
+      ],
+      "fees": [
+       "https://helpfutures.fundednext.com/en/articles/17228899"
+      ],
+      "payout": [
+       "https://helpfutures.fundednext.com/en/articles/17430065"
+      ]
+     },
+     "flags": [
+      "The page asks for the buffer to be cleared 'in the current cycle'; read literally, profit equal to the buffer has to be made again for every payout."
+     ],
+     "ready": true,
+     "notes": "No resets. Breached after 7 calendar days without a trade (other types: 30)."
+    },
+    {
+     "id": "fundednext-direct-100k",
+     "plan": "Direct",
+     "size": 100000,
+     "kind": "instant",
+     "steps": [],
+     "loss": {
+      "amount": 3500,
+      "type": "eod",
+      "locks_at": 100,
+      "counts_open_losses": true
+     },
+     "daily_loss": {
+      "amount": 2000,
+      "type": "soft"
+     },
+     "max_contracts": {
+      "nq": 6,
+      "mnq": 60
+     },
+     "fees": {
+      "price": 516.99,
+      "billing": "once",
+      "activation": 0,
+      "reset": null,
+      "max_resets": null,
+      "price_first_purchase": 269.99,
+      "price_later_purchase": 309.99
+     },
+     "funded": {
+      "start": "funded from purchase; floor = start minus the loss amount",
+      "loss": {
+       "amount": 3500,
+       "type": "eod",
+       "locks_at": 100,
+       "counts_open_losses": true
+      },
+      "daily_loss": {
+       "amount": 2000,
+       "type": "soft"
+      },
+      "scaling": null,
+      "payout": {
+       "split": 0.9,
+       "first_tier": null,
+       "min_days": null,
+       "day_min_profit": null,
+       "consistency": 0.2,
+       "consistency_basis": "best day of the account's whole life / profit of the current cycle",
+       "min": 1500,
+       "cap": 2000,
+       "cap_list": null,
+       "share_of_profit": null,
+       "buffer": 3600,
+       "max_payouts": 5,
+       "wait_days": null,
+       "floor_after": "first withdrawal locks the floor at start + $100"
+      },
+      "ends": "account is concluded after the 5th payout; a live account is only reviewed after 15 rewards across the whole profile"
+     },
+     "sources": {
+      "rules": [
+       "https://helpfutures.fundednext.com/en/articles/17430065",
+       "https://helpfutures.fundednext.com/en/articles/17230292"
+      ],
+      "fees": [
+       "https://helpfutures.fundednext.com/en/articles/17228899"
+      ],
+      "payout": [
+       "https://helpfutures.fundednext.com/en/articles/17430065"
+      ]
+     },
+     "flags": [
+      "The page asks for the buffer to be cleared 'in the current cycle'; read literally, profit equal to the buffer has to be made again for every payout."
+     ],
+     "ready": true,
+     "notes": "No resets. Breached after 7 calendar days without a trade (other types: 30)."
+    },
+    {
+     "id": "fundednext-direct-150k",
+     "plan": "Direct",
+     "size": 150000,
+     "kind": "instant",
+     "steps": [],
+     "loss": {
+      "amount": 5000,
+      "type": "eod",
+      "locks_at": 100,
+      "counts_open_losses": true
+     },
+     "daily_loss": {
+      "amount": 3000,
+      "type": "soft"
+     },
+     "max_contracts": {
+      "nq": 8,
+      "mnq": 80
+     },
+     "fees": {
+      "price": 666.99,
+      "billing": "once",
+      "activation": 0,
+      "reset": null,
+      "max_resets": null,
+      "price_first_purchase": 349.99,
+      "price_later_purchase": 399.99
+     },
+     "funded": {
+      "start": "funded from purchase; floor = start minus the loss amount",
+      "loss": {
+       "amount": 5000,
+       "type": "eod",
+       "locks_at": 100,
+       "counts_open_losses": true
+      },
+      "daily_loss": {
+       "amount": 3000,
+       "type": "soft"
+      },
+      "scaling": null,
+      "payout": {
+       "split": 0.9,
+       "first_tier": null,
+       "min_days": null,
+       "day_min_profit": null,
+       "consistency": 0.2,
+       "consistency_basis": "best day of the account's whole life / profit of the current cycle",
+       "min": 2000,
+       "cap": 2500,
+       "cap_list": null,
+       "share_of_profit": null,
+       "buffer": 5100,
+       "max_payouts": 5,
+       "wait_days": null,
+       "floor_after": "first withdrawal locks the floor at start + $100"
+      },
+      "ends": "account is concluded after the 5th payout; a live account is only reviewed after 15 rewards across the whole profile"
+     },
+     "sources": {
+      "rules": [
+       "https://helpfutures.fundednext.com/en/articles/17430065",
+       "https://helpfutures.fundednext.com/en/articles/17230292"
+      ],
+      "fees": [
+       "https://helpfutures.fundednext.com/en/articles/17228899"
+      ],
+      "payout": [
+       "https://helpfutures.fundednext.com/en/articles/17430065"
+      ]
+     },
+     "flags": [
+      "The page asks for the buffer to be cleared 'in the current cycle'; read literally, profit equal to the buffer has to be made again for every payout."
+     ],
+     "ready": true,
+     "notes": "No resets. Breached after 7 calendar days without a trade (other types: 30)."
+    }
+   ]
+  },
+  {
+   "firm": "FTMO Futures",
+   "site": "https://ftmo.com/en/futures/",
+   "automation": {
+    "eval": true,
+    "funded": true,
+    "conditions": "No high-frequency trading, latency arbitrage or copying of third parties, no hedging across accounts, no trades within 2% of a price limit; steady position size expected and no concentration on news.",
+    "source": "https://ftmo.com/en/futures/forbidden-trading-practices/"
+   },
+   "flat_by": "16:10",
+   "overnight": false,
+   "weekend": false,
+   "news": "allowed",
+   "commission": "Firm's own part $0.50 per side for NQ and $0.20 for MNQ; exchange and NFA fees come on top and are not given",
+   "commission_per_side": {
+    "nq": null,
+    "mnq": null
+   },
+   "commission_own_part": {
+    "nq": 0.5,
+    "mnq": 0.2
+   },
+   "commission_source": "https://ftmo.com/en/futures/faq/which-instruments-can-i-trade-with-ftmo-futures/",
+   "notes": "Futures plans on sale since September 2026, so the payout record in futures is short. Subscription ends when the evaluation is passed. At most 3 funded accounts. Going live closes other accounts.",
+   "popularity": "4.8/5 on Trustpilot, 20,000+ reviewers, $650M+ paid (own site, mostly CFD business).",
+   "plans": [
+    {
+     "id": "ftmo-futures-growth-50k",
+     "plan": "Growth",
+     "size": 50000,
+     "kind": "evaluation",
+     "steps": [
+      {
+       "target": 3000,
+       "min_days": null,
+       "consistency": 0.4,
+       "consistency_basis": "share of total profit so far",
+       "max_calendar_days": null
+      }
+     ],
+     "loss": {
+      "amount": 2000,
+      "type": "eod",
+      "locks_at": 0,
+      "counts_open_losses": true
+     },
+     "daily_loss": null,
+     "max_contracts": {
+      "nq": 5,
+      "mnq": 50
+     },
+     "fees": {
+      "price": 119,
+      "billing": "monthly",
+      "activation": 0,
+      "reset": 109,
+      "max_resets": null
+     },
+     "funded": {
+      "start": "new balance, floor = start minus the loss amount",
+      "loss": {
+       "amount": 2000,
+       "type": "eod",
+       "locks_at": 0,
+       "counts_open_losses": true
+      },
+      "daily_loss": {
+       "amount": 1000,
+       "type": "soft"
+      },
+      "scaling": [
+       {
+        "below_profit": 1000,
+        "nq": 2,
+        "mnq": 20
+       },
+       {
+        "below_profit": 2000,
+        "nq": 3,
+        "mnq": 30
+       },
+       {
+        "below_profit": null,
+        "nq": 5,
+        "mnq": 50
+       }
+      ],
+      "payout": {
+       "split": 0.9,
+       "first_tier": null,
+       "min_days": 0,
+       "day_min_profit": null,
+       "consistency": 0.4,
+       "consistency_basis": "best day / total profit since the last payout",
+       "min": 20,
+       "cap": 2500,
+       "cap_list": null,
+       "share_of_profit": 0.5,
+       "buffer": 0,
+       "max_payouts": null,
+       "wait_days": null,
+       "floor_after": "unchanged: a payout lowers the balance only, the floor never goes down and stays at the starting balance once locked",
+       "new_profit_share_min": 0.5
+      },
+      "ends": "no end or payout count stated; move to live is by invitation at the firm's discretion"
+     },
+     "sources": {
+      "rules": [
+       "https://ftmo.com/en/futures/trading-objectives-and-rules/",
+       "https://ftmo.com/en/futures/comparison-table/"
+      ],
+      "fees": [
+       "https://ftmo.com/en/futures/trading-objectives-and-rules/",
+       "https://ftmo.com/en/futures/faq/which-instruments-can-i-trade-with-ftmo-futures/"
+      ],
+      "payout": [
+       "https://ftmo.com/en/futures/trading-objectives-and-rules/",
+       "https://ftmo.com/en/futures/faq/how-do-i-withdraw-my-payout-from-a-sim-funded-account/"
+      ]
+     },
+     "flags": [],
+     "ready": true,
+     "notes": "At least half of each requested amount must be profit made in the current cycle. Contract scaling follows the end-of-day profit and applies from the next day, down as well as up. A failed evaluation gets a new account at the next monthly billing without a reset; a reset does not move the billing date."
+    },
+    {
+     "id": "ftmo-futures-growth-100k",
+     "plan": "Growth",
+     "size": 100000,
+     "kind": "evaluation",
+     "steps": [
+      {
+       "target": 6000,
+       "min_days": null,
+       "consistency": 0.4,
+       "consistency_basis": "share of total profit so far",
+       "max_calendar_days": null
+      }
+     ],
+     "loss": {
+      "amount": 3000,
+      "type": "eod",
+      "locks_at": 0,
+      "counts_open_losses": true
+     },
+     "daily_loss": null,
+     "max_contracts": {
+      "nq": 10,
+      "mnq": 100
+     },
+     "fees": {
+      "price": 169,
+      "billing": "monthly",
+      "activation": 0,
+      "reset": 159,
+      "max_resets": null
+     },
+     "funded": {
+      "start": "new balance, floor = start minus the loss amount",
+      "loss": {
+       "amount": 3000,
+       "type": "eod",
+       "locks_at": 0,
+       "counts_open_losses": true
+      },
+      "daily_loss": {
+       "amount": 2000,
+       "type": "soft"
+      },
+      "scaling": [
+       {
+        "below_profit": 1000,
+        "nq": 4,
+        "mnq": 40
+       },
+       {
+        "below_profit": 2000,
+        "nq": 5,
+        "mnq": 50
+       },
+       {
+        "below_profit": 3000,
+        "nq": 8,
+        "mnq": 80
+       },
+       {
+        "below_profit": null,
+        "nq": 10,
+        "mnq": 100
+       }
+      ],
+      "payout": {
+       "split": 0.9,
+       "first_tier": null,
+       "min_days": 0,
+       "day_min_profit": null,
+       "consistency": 0.4,
+       "consistency_basis": "best day / total profit since the last payout",
+       "min": 20,
+       "cap": 3000,
+       "cap_list": null,
+       "share_of_profit": 0.5,
+       "buffer": 0,
+       "max_payouts": null,
+       "wait_days": null,
+       "floor_after": "unchanged: a payout lowers the balance only, the floor never goes down and stays at the starting balance once locked",
+       "new_profit_share_min": 0.5
+      },
+      "ends": "no end or payout count stated; move to live is by invitation at the firm's discretion"
+     },
+     "sources": {
+      "rules": [
+       "https://ftmo.com/en/futures/trading-objectives-and-rules/",
+       "https://ftmo.com/en/futures/comparison-table/"
+      ],
+      "fees": [
+       "https://ftmo.com/en/futures/trading-objectives-and-rules/",
+       "https://ftmo.com/en/futures/faq/which-instruments-can-i-trade-with-ftmo-futures/"
+      ],
+      "payout": [
+       "https://ftmo.com/en/futures/trading-objectives-and-rules/",
+       "https://ftmo.com/en/futures/faq/how-do-i-withdraw-my-payout-from-a-sim-funded-account/"
+      ]
+     },
+     "flags": [],
+     "ready": true,
+     "notes": "At least half of each requested amount must be profit made in the current cycle. Contract scaling follows the end-of-day profit and applies from the next day, down as well as up. A failed evaluation gets a new account at the next monthly billing without a reset; a reset does not move the billing date."
+    },
+    {
+     "id": "ftmo-futures-growth-150k",
+     "plan": "Growth",
+     "size": 150000,
+     "kind": "evaluation",
+     "steps": [
+      {
+       "target": 9000,
+       "min_days": null,
+       "consistency": 0.4,
+       "consistency_basis": "share of total profit so far",
+       "max_calendar_days": null
+      }
+     ],
+     "loss": {
+      "amount": 4500,
+      "type": "eod",
+      "locks_at": 0,
+      "counts_open_losses": true
+     },
+     "daily_loss": null,
+     "max_contracts": {
+      "nq": 15,
+      "mnq": 150
+     },
+     "fees": {
+      "price": 229,
+      "billing": "monthly",
+      "activation": 0,
+      "reset": 219,
+      "max_resets": null
+     },
+     "funded": {
+      "start": "new balance, floor = start minus the loss amount",
+      "loss": {
+       "amount": 4500,
+       "type": "eod",
+       "locks_at": 0,
+       "counts_open_losses": true
+      },
+      "daily_loss": {
+       "amount": 3000,
+       "type": "soft"
+      },
+      "scaling": [
+       {
+        "below_profit": 1000,
+        "nq": 6,
+        "mnq": 60
+       },
+       {
+        "below_profit": 2000,
+        "nq": 8,
+        "mnq": 80
+       },
+       {
+        "below_profit": 3000,
+        "nq": 10,
+        "mnq": 100
+       },
+       {
+        "below_profit": 4500,
+        "nq": 12,
+        "mnq": 120
+       },
+       {
+        "below_profit": null,
+        "nq": 15,
+        "mnq": 150
+       }
+      ],
+      "payout": {
+       "split": 0.9,
+       "first_tier": null,
+       "min_days": 0,
+       "day_min_profit": null,
+       "consistency": 0.4,
+       "consistency_basis": "best day / total profit since the last payout",
+       "min": 20,
+       "cap": 4000,
+       "cap_list": null,
+       "share_of_profit": 0.5,
+       "buffer": 0,
+       "max_payouts": null,
+       "wait_days": null,
+       "floor_after": "unchanged: a payout lowers the balance only, the floor never goes down and stays at the starting balance once locked",
+       "new_profit_share_min": 0.5
+      },
+      "ends": "no end or payout count stated; move to live is by invitation at the firm's discretion"
+     },
+     "sources": {
+      "rules": [
+       "https://ftmo.com/en/futures/trading-objectives-and-rules/",
+       "https://ftmo.com/en/futures/comparison-table/"
+      ],
+      "fees": [
+       "https://ftmo.com/en/futures/trading-objectives-and-rules/",
+       "https://ftmo.com/en/futures/faq/which-instruments-can-i-trade-with-ftmo-futures/"
+      ],
+      "payout": [
+       "https://ftmo.com/en/futures/trading-objectives-and-rules/",
+       "https://ftmo.com/en/futures/faq/how-do-i-withdraw-my-payout-from-a-sim-funded-account/"
+      ]
+     },
+     "flags": [],
+     "ready": true,
+     "notes": "At least half of each requested amount must be profit made in the current cycle. Contract scaling follows the end-of-day profit and applies from the next day, down as well as up. A failed evaluation gets a new account at the next monthly billing without a reset; a reset does not move the billing date."
+    },
+    {
+     "id": "ftmo-futures-pro-50k",
+     "plan": "Pro",
+     "size": 50000,
+     "kind": "evaluation",
+     "steps": [
+      {
+       "target": 3000,
+       "min_days": null,
+       "consistency": 0.5,
+       "consistency_basis": "share of total profit so far",
+       "max_calendar_days": null
+      }
+     ],
+     "loss": {
+      "amount": 3000,
+      "type": "eod",
+      "locks_at": 0,
+      "counts_open_losses": true
+     },
+     "daily_loss": {
+      "amount": 1000,
+      "type": "hard"
+     },
+     "max_contracts": {
+      "nq": 5,
+      "mnq": 50
+     },
+     "fees": {
+      "price": 139,
+      "billing": "monthly",
+      "activation": 0,
+      "reset": 129,
+      "max_resets": null
+     },
+     "funded": {
+      "start": "new balance, floor = start minus the loss amount",
+      "loss": {
+       "amount": 3000,
+       "type": "eod",
+       "locks_at": 0,
+       "counts_open_losses": true
+      },
+      "daily_loss": {
+       "amount": 1000,
+       "type": "hard"
+      },
+      "scaling": [
+       {
+        "below_profit": 1000,
+        "nq": 2,
+        "mnq": 20
+       },
+       {
+        "below_profit": 2000,
+        "nq": 3,
+        "mnq": 30
+       },
+       {
+        "below_profit": null,
+        "nq": 5,
+        "mnq": 50
+       }
+      ],
+      "payout": {
+       "split": 0.9,
+       "first_tier": null,
+       "min_days": 0,
+       "day_min_profit": null,
+       "consistency": 0.5,
+       "consistency_basis": "best day / total profit since the last payout",
+       "min": 20,
+       "cap": 5000,
+       "cap_list": null,
+       "share_of_profit": 1.0,
+       "buffer": 0,
+       "max_payouts": null,
+       "wait_days": null,
+       "floor_after": "unchanged: a payout lowers the balance only, the floor never goes down and stays at the starting balance once locked; the firm warns that taking out all profit breaks the loss limit",
+       "new_profit_share_min": 0.5
+      },
+      "ends": "no end or payout count stated; move to live is by invitation at the firm's discretion"
+     },
+     "sources": {
+      "rules": [
+       "https://ftmo.com/en/futures/trading-objectives-and-rules/",
+       "https://ftmo.com/en/futures/comparison-table/"
+      ],
+      "fees": [
+       "https://ftmo.com/en/futures/trading-objectives-and-rules/",
+       "https://ftmo.com/en/futures/faq/which-instruments-can-i-trade-with-ftmo-futures/"
+      ],
+      "payout": [
+       "https://ftmo.com/en/futures/trading-objectives-and-rules/",
+       "https://ftmo.com/en/futures/faq/how-do-i-withdraw-my-payout-from-a-sim-funded-account/"
+      ]
+     },
+     "flags": [],
+     "ready": true,
+     "notes": "At least half of each requested amount must be profit made in the current cycle. Contract scaling follows the end-of-day profit and applies from the next day, down as well as up. A failed evaluation gets a new account at the next monthly billing without a reset; a reset does not move the billing date."
+    },
+    {
+     "id": "ftmo-futures-pro-100k",
+     "plan": "Pro",
+     "size": 100000,
+     "kind": "evaluation",
+     "steps": [
+      {
+       "target": 6000,
+       "min_days": null,
+       "consistency": 0.5,
+       "consistency_basis": "share of total profit so far",
+       "max_calendar_days": null
+      }
+     ],
+     "loss": {
+      "amount": 4500,
+      "type": "eod",
+      "locks_at": 0,
+      "counts_open_losses": true
+     },
+     "daily_loss": {
+      "amount": 1500,
+      "type": "hard"
+     },
+     "max_contracts": {
+      "nq": 10,
+      "mnq": 100
+     },
+     "fees": {
+      "price": 199,
+      "billing": "monthly",
+      "activation": 0,
+      "reset": 189,
+      "max_resets": null
+     },
+     "funded": {
+      "start": "new balance, floor = start minus the loss amount",
+      "loss": {
+       "amount": 4500,
+       "type": "eod",
+       "locks_at": 0,
+       "counts_open_losses": true
+      },
+      "daily_loss": {
+       "amount": 1500,
+       "type": "hard"
+      },
+      "scaling": [
+       {
+        "below_profit": 1000,
+        "nq": 4,
+        "mnq": 40
+       },
+       {
+        "below_profit": 2000,
+        "nq": 5,
+        "mnq": 50
+       },
+       {
+        "below_profit": 3000,
+        "nq": 8,
+        "mnq": 80
+       },
+       {
+        "below_profit": null,
+        "nq": 10,
+        "mnq": 100
+       }
+      ],
+      "payout": {
+       "split": 0.9,
+       "first_tier": null,
+       "min_days": 0,
+       "day_min_profit": null,
+       "consistency": 0.5,
+       "consistency_basis": "best day / total profit since the last payout",
+       "min": 20,
+       "cap": 6000,
+       "cap_list": null,
+       "share_of_profit": 1.0,
+       "buffer": 0,
+       "max_payouts": null,
+       "wait_days": null,
+       "floor_after": "unchanged: a payout lowers the balance only, the floor never goes down and stays at the starting balance once locked; the firm warns that taking out all profit breaks the loss limit",
+       "new_profit_share_min": 0.5
+      },
+      "ends": "no end or payout count stated; move to live is by invitation at the firm's discretion"
+     },
+     "sources": {
+      "rules": [
+       "https://ftmo.com/en/futures/trading-objectives-and-rules/",
+       "https://ftmo.com/en/futures/comparison-table/"
+      ],
+      "fees": [
+       "https://ftmo.com/en/futures/trading-objectives-and-rules/",
+       "https://ftmo.com/en/futures/faq/which-instruments-can-i-trade-with-ftmo-futures/"
+      ],
+      "payout": [
+       "https://ftmo.com/en/futures/trading-objectives-and-rules/",
+       "https://ftmo.com/en/futures/faq/how-do-i-withdraw-my-payout-from-a-sim-funded-account/"
+      ]
+     },
+     "flags": [],
+     "ready": true,
+     "notes": "At least half of each requested amount must be profit made in the current cycle. Contract scaling follows the end-of-day profit and applies from the next day, down as well as up. A failed evaluation gets a new account at the next monthly billing without a reset; a reset does not move the billing date."
+    },
+    {
+     "id": "ftmo-futures-pro-150k",
+     "plan": "Pro",
+     "size": 150000,
+     "kind": "evaluation",
+     "steps": [
+      {
+       "target": 9000,
+       "min_days": null,
+       "consistency": 0.5,
+       "consistency_basis": "share of total profit so far",
+       "max_calendar_days": null
+      }
+     ],
+     "loss": {
+      "amount": 6000,
+      "type": "eod",
+      "locks_at": 0,
+      "counts_open_losses": true
+     },
+     "daily_loss": {
+      "amount": 2000,
+      "type": "hard"
+     },
+     "max_contracts": {
+      "nq": 15,
+      "mnq": 150
+     },
+     "fees": {
+      "price": 269,
+      "billing": "monthly",
+      "activation": 0,
+      "reset": 259,
+      "max_resets": null
+     },
+     "funded": {
+      "start": "new balance, floor = start minus the loss amount",
+      "loss": {
+       "amount": 6000,
+       "type": "eod",
+       "locks_at": 0,
+       "counts_open_losses": true
+      },
+      "daily_loss": {
+       "amount": 2000,
+       "type": "hard"
+      },
+      "scaling": [
+       {
+        "below_profit": 1000,
+        "nq": 6,
+        "mnq": 60
+       },
+       {
+        "below_profit": 2000,
+        "nq": 8,
+        "mnq": 80
+       },
+       {
+        "below_profit": 3000,
+        "nq": 10,
+        "mnq": 100
+       },
+       {
+        "below_profit": 4500,
+        "nq": 12,
+        "mnq": 120
+       },
+       {
+        "below_profit": null,
+        "nq": 15,
+        "mnq": 150
+       }
+      ],
+      "payout": {
+       "split": 0.9,
+       "first_tier": null,
+       "min_days": 0,
+       "day_min_profit": null,
+       "consistency": 0.5,
+       "consistency_basis": "best day / total profit since the last payout",
+       "min": 20,
+       "cap": 8000,
+       "cap_list": null,
+       "share_of_profit": 1.0,
+       "buffer": 0,
+       "max_payouts": null,
+       "wait_days": null,
+       "floor_after": "unchanged: a payout lowers the balance only, the floor never goes down and stays at the starting balance once locked; the firm warns that taking out all profit breaks the loss limit",
+       "new_profit_share_min": 0.5
+      },
+      "ends": "no end or payout count stated; move to live is by invitation at the firm's discretion"
+     },
+     "sources": {
+      "rules": [
+       "https://ftmo.com/en/futures/trading-objectives-and-rules/",
+       "https://ftmo.com/en/futures/comparison-table/"
+      ],
+      "fees": [
+       "https://ftmo.com/en/futures/trading-objectives-and-rules/",
+       "https://ftmo.com/en/futures/faq/which-instruments-can-i-trade-with-ftmo-futures/"
+      ],
+      "payout": [
+       "https://ftmo.com/en/futures/trading-objectives-and-rules/",
+       "https://ftmo.com/en/futures/faq/how-do-i-withdraw-my-payout-from-a-sim-funded-account/"
+      ]
+     },
+     "flags": [],
+     "ready": true,
+     "notes": "At least half of each requested amount must be profit made in the current cycle. Contract scaling follows the end-of-day profit and applies from the next day, down as well as up. A failed evaluation gets a new account at the next monthly billing without a reset; a reset does not move the billing date."
+    }
+   ]
+  },
+  {
+   "firm": "Bulenox",
+   "site": "https://bulenox.com",
+   "automation": {
+    "eval": true,
+    "funded": true,
+    "conditions": "Only a tool built by the user for own use; rented, shared or commercial tools need approval or are banned; no very rapid trading. API link to Rithmic costs $100 a month extra. The live stage needs written approval first. The Master agreement also lists API use and automated trading among possible abuse, against the FAQ which allows it.",
+    "source": "https://bulenox.com/faq"
+   },
+   "flat_by": "16:59",
+   "overnight": false,
+   "weekend": false,
+   "news": "allowed",
+   "commission": "Tradovate all-in per side: NQ $2.87, MNQ $0.94; Rithmic rates are in a PDF that was not read",
+   "commission_per_side": {
+    "nq": 2.87,
+    "mnq": 0.94
+   },
+   "commission_source": "https://bulenox.com/help-center/qualification",
+   "notes": "All fees are paid once; evaluation access lasts 30 calendar days. A standing coupon code exists on the site, size of the discount not stated. At least one trade a week. At most 5 funded accounts.",
+   "popularity": "4.7 with 1,800+ Trustpilot reviews (own site); some 2026 complaints about payouts refused under the flip-day rule.",
+   "plans": [
+    {
+     "id": "bulenox-qualification-opt1-25k",
+     "plan": "Qualification (Option 1, trailing)",
+     "size": 25000,
+     "kind": "evaluation",
+     "steps": [
+      {
+       "target": 1500,
+       "min_days": null,
+       "consistency": null,
+       "consistency_basis": null,
+       "max_calendar_days": 30
+      }
+     ],
+     "loss": {
+      "amount": 1500,
+      "type": "intraday",
+      "locks_at": null,
+      "counts_open_losses": true
+     },
+     "daily_loss": null,
+     "max_contracts": {
+      "nq": 3,
+      "mnq": 30
+     },
+     "scaling": null,
+     "fees": {
+      "price": 145,
+      "billing": "once",
+      "activation": 143,
+      "reset": 78,
+      "max_resets": null
+     },
+     "funded": {
+      "start": "new balance, floor = start minus the loss amount",
+      "loss": {
+       "amount": 1500,
+       "type": "intraday",
+       "locks_at": 100,
+       "counts_open_losses": true
+      },
+      "daily_loss": null,
+      "scaling": null,
+      "payout": {
+       "split": 0.9,
+       "first_tier": null,
+       "min_days": 10,
+       "day_min_profit": null,
+       "consistency": 0.4,
+       "consistency_basis": "best day / total profit, restarts each cycle",
+       "min": 1000,
+       "cap": null,
+       "cap_list": [
+        1000,
+        1000,
+        1000,
+        null
+       ],
+       "share_of_profit": null,
+       "buffer": 1600,
+       "max_payouts": null,
+       "wait_days": 7,
+       "floor_after": "the reserve must stay, so the floor has already stopped at start + $100",
+       "share_from_4th": 0.5
+      },
+      "ends": "after at least 3 payouts the firm may review the account for a live one (its decision)"
+     },
+     "sources": {
+      "rules": [
+       "https://bulenox.com/help-center/qualification",
+       "https://bulenox.com/help-center/master",
+       "https://form.jotform.com/230508683548160"
+      ],
+      "fees": [
+       "https://bulenox.com/accounts-pricing"
+      ],
+      "payout": [
+       "https://bulenox.com/help-center/master",
+       "https://form.jotform.com/230508683548160"
+      ]
+     },
+     "flags": [
+      "No page says at what level the floor stops during the evaluation (the lock at start + $100 is described for the Master account only).",
+      "Split: help centre and FAQ say 90/10, the Master agreement says 100% of the first $10,000 and 90% after.",
+      "The Master agreement limits placeholder ('flip') trades to 20% of trading days and average size to that of the evaluation; both are judged by the firm."
+     ],
+     "ready": false,
+     "notes": "Payouts are handled once a week on Wednesday. From the 4th payout: less than half of total profit, no fixed cap (last entry of cap_list null)."
+    },
+    {
+     "id": "bulenox-fast-track-opt1-25k",
+     "plan": "Fast Track (Option 1, trailing)",
+     "size": 25000,
+     "kind": "instant",
+     "steps": [],
+     "loss": {
+      "amount": 1000,
+      "type": "intraday",
+      "locks_at": 100,
+      "counts_open_losses": true
+     },
+     "daily_loss": null,
+     "max_contracts": {
+      "nq": 3,
+      "mnq": 30
+     },
+     "fees": {
+      "price": 338,
+      "billing": "once",
+      "activation": 0,
+      "reset": null,
+      "max_resets": null
+     },
+     "funded": {
+      "start": "funded from purchase; floor = start minus the loss amount",
+      "loss": {
+       "amount": 1000,
+       "type": "intraday",
+       "locks_at": 100,
+       "counts_open_losses": true
+      },
+      "daily_loss": null,
+      "scaling": null,
+      "payout": {
+       "split": 0.9,
+       "first_tier": null,
+       "min_days": 0,
+       "day_min_profit": null,
+       "consistency": 0.3,
+       "consistency_basis": "best day / net profit of the cycle; 20% first payout, 25% second, 30% from the third",
+       "min": 1000,
+       "cap": null,
+       "cap_list": [
+        1000,
+        1000,
+        1000,
+        1250
+       ],
+       "share_of_profit": null,
+       "buffer": 0,
+       "max_payouts": null,
+       "wait_days": null,
+       "floor_after": "floor stays where it is; the balance after the payout must be above it",
+       "consistency_list": [
+        0.2,
+        0.25,
+        0.3
+       ],
+       "cycle_profit_first": 1500,
+       "cycle_profit_later": 1000
+      },
+      "ends": "after at least 3 payouts the firm may review the account for a live one (its decision)"
+     },
+     "sources": {
+      "rules": [
+       "https://bulenox.com/help-center/fast-track",
+       "https://form.jotform.com/230508683548160"
+      ],
+      "fees": [
+       "https://bulenox.com/accounts-pricing"
+      ],
+      "payout": [
+       "https://bulenox.com/help-center/fast-track"
+      ]
+     },
+     "flags": [
+      "Firm says accounts past 3 payouts may be reviewed for live, with no fixed point."
+     ],
+     "ready": true,
+     "notes": "No evaluation. Each payout needs a set profit in the cycle (cycle_profit_first, then cycle_profit_later). Last entry of cap_list applies to the 4th payout onward. No refund, no reset."
+    },
+    {
+     "id": "bulenox-momentum-opt1-25k",
+     "plan": "Momentum (Option 1, trailing)",
+     "size": 25000,
+     "kind": "evaluation",
+     "steps": [
+      {
+       "target": 1500,
+       "min_days": null,
+       "consistency": null,
+       "consistency_basis": null,
+       "max_calendar_days": 30
+      }
+     ],
+     "loss": {
+      "amount": 1000,
+      "type": "intraday",
+      "locks_at": null,
+      "counts_open_losses": true
+     },
+     "daily_loss": null,
+     "max_contracts": {
+      "nq": 3,
+      "mnq": 30
+     },
+     "fees": {
+      "price": 94,
+      "billing": "once",
+      "activation": 0,
+      "reset": null,
+      "max_resets": null
+     },
+     "funded": {
+      "start": "new balance, floor = start minus the loss amount",
+      "loss": {
+       "amount": 1000,
+       "type": "intraday",
+       "locks_at": null,
+       "counts_open_losses": true
+      },
+      "daily_loss": null,
+      "scaling": null,
+      "payout": {
+       "split": 0.9,
+       "first_tier": null,
+       "min_days": 5,
+       "day_min_profit": 100,
+       "consistency": 0.35,
+       "consistency_basis": "best day / net profit of the cycle",
+       "min": 500,
+       "cap": null,
+       "cap_list": [
+        1000,
+        1000,
+        1000,
+        1000
+       ],
+       "share_of_profit": null,
+       "buffer": 1000,
+       "max_payouts": null,
+       "wait_days": null,
+       "floor_after": null,
+       "min_balance": 26500,
+       "cycle_profit_later": 1000
+      },
+      "ends": "after at least 3 payouts the firm may review the account for a live one (its decision)"
+     },
+     "sources": {
+      "rules": [
+       "https://bulenox.com/help-center/momentum",
+       "https://form.jotform.com/230508683548160"
+      ],
+      "fees": [
+       "https://bulenox.com/accounts-pricing"
+      ],
+      "payout": [
+       "https://bulenox.com/help-center/momentum",
+       "https://bulenox.com/faq"
+      ]
+     },
+     "flags": [
+      "No level is given at which the floor stops, in the evaluation or on the funded account.",
+      "Reset price not found."
+     ],
+     "ready": false,
+     "notes": "Balance must reach min_balance before a payout and keep the buffer after it; a payout cannot exceed the profit of its own cycle. Last entry of cap_list applies to the 4th payout onward."
+    },
+    {
+     "id": "bulenox-qualification-opt1-50k",
+     "plan": "Qualification (Option 1, trailing)",
+     "size": 50000,
+     "kind": "evaluation",
+     "steps": [
+      {
+       "target": 3000,
+       "min_days": null,
+       "consistency": null,
+       "consistency_basis": null,
+       "max_calendar_days": 30
+      }
+     ],
+     "loss": {
+      "amount": 2500,
+      "type": "intraday",
+      "locks_at": null,
+      "counts_open_losses": true
+     },
+     "daily_loss": null,
+     "max_contracts": {
+      "nq": 7,
+      "mnq": 70
+     },
+     "scaling": null,
+     "fees": {
+      "price": 175,
+      "billing": "once",
+      "activation": 148,
+      "reset": 78,
+      "max_resets": null
+     },
+     "funded": {
+      "start": "new balance, floor = start minus the loss amount",
+      "loss": {
+       "amount": 2500,
+       "type": "intraday",
+       "locks_at": 100,
+       "counts_open_losses": true
+      },
+      "daily_loss": null,
+      "scaling": null,
+      "payout": {
+       "split": 0.9,
+       "first_tier": null,
+       "min_days": 10,
+       "day_min_profit": null,
+       "consistency": 0.4,
+       "consistency_basis": "best day / total profit, restarts each cycle",
+       "min": 1000,
+       "cap": null,
+       "cap_list": [
+        1500,
+        1500,
+        1500,
+        null
+       ],
+       "share_of_profit": null,
+       "buffer": 2600,
+       "max_payouts": null,
+       "wait_days": 7,
+       "floor_after": "the reserve must stay, so the floor has already stopped at start + $100",
+       "share_from_4th": 0.5
+      },
+      "ends": "after at least 3 payouts the firm may review the account for a live one (its decision)"
+     },
+     "sources": {
+      "rules": [
+       "https://bulenox.com/help-center/qualification",
+       "https://bulenox.com/help-center/master",
+       "https://form.jotform.com/230508683548160"
+      ],
+      "fees": [
+       "https://bulenox.com/accounts-pricing"
+      ],
+      "payout": [
+       "https://bulenox.com/help-center/master",
+       "https://form.jotform.com/230508683548160"
+      ]
+     },
+     "flags": [
+      "No page says at what level the floor stops during the evaluation (the lock at start + $100 is described for the Master account only).",
+      "Split: help centre and FAQ say 90/10, the Master agreement says 100% of the first $10,000 and 90% after.",
+      "The Master agreement limits placeholder ('flip') trades to 20% of trading days and average size to that of the evaluation; both are judged by the firm."
+     ],
+     "ready": false,
+     "notes": "Payouts are handled once a week on Wednesday. From the 4th payout: less than half of total profit, no fixed cap (last entry of cap_list null)."
+    },
+    {
+     "id": "bulenox-fast-track-opt1-50k",
+     "plan": "Fast Track (Option 1, trailing)",
+     "size": 50000,
+     "kind": "instant",
+     "steps": [],
+     "loss": {
+      "amount": 2000,
+      "type": "intraday",
+      "locks_at": 100,
+      "counts_open_losses": true
+     },
+     "daily_loss": null,
+     "max_contracts": {
+      "nq": 7,
+      "mnq": 70
+     },
+     "fees": {
+      "price": 488,
+      "billing": "once",
+      "activation": 0,
+      "reset": null,
+      "max_resets": null
+     },
+     "funded": {
+      "start": "funded from purchase; floor = start minus the loss amount",
+      "loss": {
+       "amount": 2000,
+       "type": "intraday",
+       "locks_at": 100,
+       "counts_open_losses": true
+      },
+      "daily_loss": null,
+      "scaling": null,
+      "payout": {
+       "split": 0.9,
+       "first_tier": null,
+       "min_days": 0,
+       "day_min_profit": null,
+       "consistency": 0.3,
+       "consistency_basis": "best day / net profit of the cycle; 20% first payout, 25% second, 30% from the third",
+       "min": 1000,
+       "cap": null,
+       "cap_list": [
+        2000,
+        2000,
+        2000,
+        2500
+       ],
+       "share_of_profit": null,
+       "buffer": 0,
+       "max_payouts": null,
+       "wait_days": null,
+       "floor_after": "floor stays where it is; the balance after the payout must be above it",
+       "consistency_list": [
+        0.2,
+        0.25,
+        0.3
+       ],
+       "cycle_profit_first": 3000,
+       "cycle_profit_later": 2000
+      },
+      "ends": "after at least 3 payouts the firm may review the account for a live one (its decision)"
+     },
+     "sources": {
+      "rules": [
+       "https://bulenox.com/help-center/fast-track",
+       "https://form.jotform.com/230508683548160"
+      ],
+      "fees": [
+       "https://bulenox.com/accounts-pricing"
+      ],
+      "payout": [
+       "https://bulenox.com/help-center/fast-track"
+      ]
+     },
+     "flags": [
+      "Firm says accounts past 3 payouts may be reviewed for live, with no fixed point."
+     ],
+     "ready": true,
+     "notes": "No evaluation. Each payout needs a set profit in the cycle (cycle_profit_first, then cycle_profit_later). Last entry of cap_list applies to the 4th payout onward. No refund, no reset."
+    },
+    {
+     "id": "bulenox-momentum-opt1-50k",
+     "plan": "Momentum (Option 1, trailing)",
+     "size": 50000,
+     "kind": "evaluation",
+     "steps": [
+      {
+       "target": 3000,
+       "min_days": null,
+       "consistency": null,
+       "consistency_basis": null,
+       "max_calendar_days": 30
+      }
+     ],
+     "loss": {
+      "amount": 2000,
+      "type": "intraday",
+      "locks_at": null,
+      "counts_open_losses": true
+     },
+     "daily_loss": null,
+     "max_contracts": {
+      "nq": 7,
+      "mnq": 70
+     },
+     "fees": {
+      "price": 143,
+      "billing": "once",
+      "activation": 0,
+      "reset": null,
+      "max_resets": null
+     },
+     "funded": {
+      "start": "new balance, floor = start minus the loss amount",
+      "loss": {
+       "amount": 2000,
+       "type": "intraday",
+       "locks_at": null,
+       "counts_open_losses": true
+      },
+      "daily_loss": null,
+      "scaling": null,
+      "payout": {
+       "split": 0.9,
+       "first_tier": null,
+       "min_days": 5,
+       "day_min_profit": 150,
+       "consistency": 0.35,
+       "consistency_basis": "best day / net profit of the cycle",
+       "min": 1000,
+       "cap": null,
+       "cap_list": [
+        1500,
+        2000,
+        2500,
+        3000
+       ],
+       "share_of_profit": null,
+       "buffer": 2000,
+       "max_payouts": null,
+       "wait_days": null,
+       "floor_after": null,
+       "min_balance": 53000,
+       "cycle_profit_later": 2000
+      },
+      "ends": "after at least 3 payouts the firm may review the account for a live one (its decision)"
+     },
+     "sources": {
+      "rules": [
+       "https://bulenox.com/help-center/momentum",
+       "https://form.jotform.com/230508683548160"
+      ],
+      "fees": [
+       "https://bulenox.com/accounts-pricing"
+      ],
+      "payout": [
+       "https://bulenox.com/help-center/momentum",
+       "https://bulenox.com/faq"
+      ]
+     },
+     "flags": [
+      "No level is given at which the floor stops, in the evaluation or on the funded account.",
+      "Reset price not found."
+     ],
+     "ready": false,
+     "notes": "Balance must reach min_balance before a payout and keep the buffer after it; a payout cannot exceed the profit of its own cycle. Last entry of cap_list applies to the 4th payout onward."
+    },
+    {
+     "id": "bulenox-qualification-opt1-100k",
+     "plan": "Qualification (Option 1, trailing)",
+     "size": 100000,
+     "kind": "evaluation",
+     "steps": [
+      {
+       "target": 6000,
+       "min_days": null,
+       "consistency": null,
+       "consistency_basis": null,
+       "max_calendar_days": 30
+      }
+     ],
+     "loss": {
+      "amount": 3000,
+      "type": "intraday",
+      "locks_at": null,
+      "counts_open_losses": true
+     },
+     "daily_loss": null,
+     "max_contracts": {
+      "nq": 12,
+      "mnq": 120
+     },
+     "scaling": null,
+     "fees": {
+      "price": 215,
+      "billing": "once",
+      "activation": 248,
+      "reset": 78,
+      "max_resets": null
+     },
+     "funded": {
+      "start": "new balance, floor = start minus the loss amount",
+      "loss": {
+       "amount": 3000,
+       "type": "intraday",
+       "locks_at": 100,
+       "counts_open_losses": true
+      },
+      "daily_loss": null,
+      "scaling": null,
+      "payout": {
+       "split": 0.9,
+       "first_tier": null,
+       "min_days": 10,
+       "day_min_profit": null,
+       "consistency": 0.4,
+       "consistency_basis": "best day / total profit, restarts each cycle",
+       "min": 1000,
+       "cap": null,
+       "cap_list": [
+        1750,
+        1750,
+        1750,
+        null
+       ],
+       "share_of_profit": null,
+       "buffer": 3100,
+       "max_payouts": null,
+       "wait_days": 7,
+       "floor_after": "the reserve must stay, so the floor has already stopped at start + $100",
+       "share_from_4th": 0.5
+      },
+      "ends": "after at least 3 payouts the firm may review the account for a live one (its decision)"
+     },
+     "sources": {
+      "rules": [
+       "https://bulenox.com/help-center/qualification",
+       "https://bulenox.com/help-center/master",
+       "https://form.jotform.com/230508683548160"
+      ],
+      "fees": [
+       "https://bulenox.com/accounts-pricing"
+      ],
+      "payout": [
+       "https://bulenox.com/help-center/master",
+       "https://form.jotform.com/230508683548160"
+      ]
+     },
+     "flags": [
+      "No page says at what level the floor stops during the evaluation (the lock at start + $100 is described for the Master account only).",
+      "Split: help centre and FAQ say 90/10, the Master agreement says 100% of the first $10,000 and 90% after.",
+      "The Master agreement limits placeholder ('flip') trades to 20% of trading days and average size to that of the evaluation; both are judged by the firm."
+     ],
+     "ready": false,
+     "notes": "Payouts are handled once a week on Wednesday. From the 4th payout: less than half of total profit, no fixed cap (last entry of cap_list null)."
+    },
+    {
+     "id": "bulenox-fast-track-opt1-100k",
+     "plan": "Fast Track (Option 1, trailing)",
+     "size": 100000,
+     "kind": "instant",
+     "steps": [],
+     "loss": {
+      "amount": 4000,
+      "type": "intraday",
+      "locks_at": 100,
+      "counts_open_losses": true
+     },
+     "daily_loss": null,
+     "max_contracts": {
+      "nq": 12,
+      "mnq": 120
+     },
+     "fees": {
+      "price": 648,
+      "billing": "once",
+      "activation": 0,
+      "reset": null,
+      "max_resets": null
+     },
+     "funded": {
+      "start": "funded from purchase; floor = start minus the loss amount",
+      "loss": {
+       "amount": 4000,
+       "type": "intraday",
+       "locks_at": 100,
+       "counts_open_losses": true
+      },
+      "daily_loss": null,
+      "scaling": null,
+      "payout": {
+       "split": 0.9,
+       "first_tier": null,
+       "min_days": 0,
+       "day_min_profit": null,
+       "consistency": 0.3,
+       "consistency_basis": "best day / net profit of the cycle; 20% first payout, 25% second, 30% from the third",
+       "min": 1000,
+       "cap": null,
+       "cap_list": [
+        2500,
+        2500,
+        2500,
+        3000
+       ],
+       "share_of_profit": null,
+       "buffer": 0,
+       "max_payouts": null,
+       "wait_days": null,
+       "floor_after": "floor stays where it is; the balance after the payout must be above it",
+       "consistency_list": [
+        0.2,
+        0.25,
+        0.3
+       ],
+       "cycle_profit_first": 6000,
+       "cycle_profit_later": 3000
+      },
+      "ends": "after at least 3 payouts the firm may review the account for a live one (its decision)"
+     },
+     "sources": {
+      "rules": [
+       "https://bulenox.com/help-center/fast-track",
+       "https://form.jotform.com/230508683548160"
+      ],
+      "fees": [
+       "https://bulenox.com/accounts-pricing"
+      ],
+      "payout": [
+       "https://bulenox.com/help-center/fast-track"
+      ]
+     },
+     "flags": [
+      "Firm says accounts past 3 payouts may be reviewed for live, with no fixed point."
+     ],
+     "ready": true,
+     "notes": "No evaluation. Each payout needs a set profit in the cycle (cycle_profit_first, then cycle_profit_later). Last entry of cap_list applies to the 4th payout onward. No refund, no reset."
+    },
+    {
+     "id": "bulenox-momentum-opt1-100k",
+     "plan": "Momentum (Option 1, trailing)",
+     "size": 100000,
+     "kind": "evaluation",
+     "steps": [
+      {
+       "target": 6000,
+       "min_days": null,
+       "consistency": null,
+       "consistency_basis": null,
+       "max_calendar_days": 30
+      }
+     ],
+     "loss": {
+      "amount": 3000,
+      "type": "intraday",
+      "locks_at": null,
+      "counts_open_losses": true
+     },
+     "daily_loss": null,
+     "max_contracts": {
+      "nq": 12,
+      "mnq": 120
+     },
+     "fees": {
+      "price": 248,
+      "billing": "once",
+      "activation": 0,
+      "reset": null,
+      "max_resets": null
+     },
+     "funded": {
+      "start": "new balance, floor = start minus the loss amount",
+      "loss": {
+       "amount": 3000,
+       "type": "intraday",
+       "locks_at": null,
+       "counts_open_losses": true
+      },
+      "daily_loss": null,
+      "scaling": null,
+      "payout": {
+       "split": 0.9,
+       "first_tier": null,
+       "min_days": 5,
+       "day_min_profit": 200,
+       "consistency": 0.35,
+       "consistency_basis": "best day / net profit of the cycle",
+       "min": 1000,
+       "cap": null,
+       "cap_list": [
+        2000,
+        2500,
+        3000,
+        4000
+       ],
+       "share_of_profit": null,
+       "buffer": 3000,
+       "max_payouts": null,
+       "wait_days": null,
+       "floor_after": null,
+       "min_balance": 104500,
+       "cycle_profit_later": 3500
+      },
+      "ends": "after at least 3 payouts the firm may review the account for a live one (its decision)"
+     },
+     "sources": {
+      "rules": [
+       "https://bulenox.com/help-center/momentum",
+       "https://form.jotform.com/230508683548160"
+      ],
+      "fees": [
+       "https://bulenox.com/accounts-pricing"
+      ],
+      "payout": [
+       "https://bulenox.com/help-center/momentum",
+       "https://bulenox.com/faq"
+      ]
+     },
+     "flags": [
+      "No level is given at which the floor stops, in the evaluation or on the funded account.",
+      "Reset price not found."
+     ],
+     "ready": false,
+     "notes": "Balance must reach min_balance before a payout and keep the buffer after it; a payout cannot exceed the profit of its own cycle. Last entry of cap_list applies to the 4th payout onward."
+    },
+    {
+     "id": "bulenox-qualification-opt1-150k",
+     "plan": "Qualification (Option 1, trailing)",
+     "size": 150000,
+     "kind": "evaluation",
+     "steps": [
+      {
+       "target": 9000,
+       "min_days": null,
+       "consistency": null,
+       "consistency_basis": null,
+       "max_calendar_days": 30
+      }
+     ],
+     "loss": {
+      "amount": 4500,
+      "type": "intraday",
+      "locks_at": null,
+      "counts_open_losses": true
+     },
+     "daily_loss": null,
+     "max_contracts": {
+      "nq": 15,
+      "mnq": 150
+     },
+     "scaling": null,
+     "fees": {
+      "price": 325,
+      "billing": "once",
+      "activation": 498,
+      "reset": 78,
+      "max_resets": null
+     },
+     "funded": {
+      "start": "new balance, floor = start minus the loss amount",
+      "loss": {
+       "amount": 4500,
+       "type": "intraday",
+       "locks_at": 100,
+       "counts_open_losses": true
+      },
+      "daily_loss": null,
+      "scaling": null,
+      "payout": {
+       "split": 0.9,
+       "first_tier": null,
+       "min_days": 10,
+       "day_min_profit": null,
+       "consistency": 0.4,
+       "consistency_basis": "best day / total profit, restarts each cycle",
+       "min": 1000,
+       "cap": null,
+       "cap_list": [
+        2000,
+        2000,
+        2000,
+        null
+       ],
+       "share_of_profit": null,
+       "buffer": 4600,
+       "max_payouts": null,
+       "wait_days": 7,
+       "floor_after": "the reserve must stay, so the floor has already stopped at start + $100",
+       "share_from_4th": 0.5
+      },
+      "ends": "after at least 3 payouts the firm may review the account for a live one (its decision)"
+     },
+     "sources": {
+      "rules": [
+       "https://bulenox.com/help-center/qualification",
+       "https://bulenox.com/help-center/master",
+       "https://form.jotform.com/230508683548160"
+      ],
+      "fees": [
+       "https://bulenox.com/accounts-pricing"
+      ],
+      "payout": [
+       "https://bulenox.com/help-center/master",
+       "https://form.jotform.com/230508683548160"
+      ]
+     },
+     "flags": [
+      "No page says at what level the floor stops during the evaluation (the lock at start + $100 is described for the Master account only).",
+      "Split: help centre and FAQ say 90/10, the Master agreement says 100% of the first $10,000 and 90% after.",
+      "The Master agreement limits placeholder ('flip') trades to 20% of trading days and average size to that of the evaluation; both are judged by the firm."
+     ],
+     "ready": false,
+     "notes": "Payouts are handled once a week on Wednesday. From the 4th payout: less than half of total profit, no fixed cap (last entry of cap_list null)."
+    },
+    {
+     "id": "bulenox-fast-track-opt1-150k",
+     "plan": "Fast Track (Option 1, trailing)",
+     "size": 150000,
+     "kind": "instant",
+     "steps": [],
+     "loss": {
+      "amount": 5500,
+      "type": "intraday",
+      "locks_at": 100,
+      "counts_open_losses": true
+     },
+     "daily_loss": null,
+     "max_contracts": {
+      "nq": 15,
+      "mnq": 150
+     },
+     "fees": {
+      "price": 788,
+      "billing": "once",
+      "activation": 0,
+      "reset": null,
+      "max_resets": null
+     },
+     "funded": {
+      "start": "funded from purchase; floor = start minus the loss amount",
+      "loss": {
+       "amount": 5500,
+       "type": "intraday",
+       "locks_at": 100,
+       "counts_open_losses": true
+      },
+      "daily_loss": null,
+      "scaling": null,
+      "payout": {
+       "split": 0.9,
+       "first_tier": null,
+       "min_days": 0,
+       "day_min_profit": null,
+       "consistency": 0.3,
+       "consistency_basis": "best day / net profit of the cycle; 20% first payout, 25% second, 30% from the third",
+       "min": 1000,
+       "cap": null,
+       "cap_list": [
+        3000,
+        3000,
+        3000,
+        3500
+       ],
+       "share_of_profit": null,
+       "buffer": 0,
+       "max_payouts": null,
+       "wait_days": null,
+       "floor_after": "floor stays where it is; the balance after the payout must be above it",
+       "consistency_list": [
+        0.2,
+        0.25,
+        0.3
+       ],
+       "cycle_profit_first": 9000,
+       "cycle_profit_later": 4500
+      },
+      "ends": "after at least 3 payouts the firm may review the account for a live one (its decision)"
+     },
+     "sources": {
+      "rules": [
+       "https://bulenox.com/help-center/fast-track",
+       "https://form.jotform.com/230508683548160"
+      ],
+      "fees": [
+       "https://bulenox.com/accounts-pricing"
+      ],
+      "payout": [
+       "https://bulenox.com/help-center/fast-track"
+      ]
+     },
+     "flags": [
+      "Firm says accounts past 3 payouts may be reviewed for live, with no fixed point."
+     ],
+     "ready": true,
+     "notes": "No evaluation. Each payout needs a set profit in the cycle (cycle_profit_first, then cycle_profit_later). Last entry of cap_list applies to the 4th payout onward. No refund, no reset."
+    },
+    {
+     "id": "bulenox-momentum-opt1-150k",
+     "plan": "Momentum (Option 1, trailing)",
+     "size": 150000,
+     "kind": "evaluation",
+     "steps": [
+      {
+       "target": 9000,
+       "min_days": null,
+       "consistency": null,
+       "consistency_basis": null,
+       "max_calendar_days": 30
+      }
+     ],
+     "loss": {
+      "amount": 4500,
+      "type": "intraday",
+      "locks_at": null,
+      "counts_open_losses": true
+     },
+     "daily_loss": null,
+     "max_contracts": {
+      "nq": 15,
+      "mnq": 150
+     },
+     "fees": {
+      "price": 358,
+      "billing": "once",
+      "activation": 0,
+      "reset": null,
+      "max_resets": null
+     },
+     "funded": {
+      "start": "new balance, floor = start minus the loss amount",
+      "loss": {
+       "amount": 4500,
+       "type": "intraday",
+       "locks_at": null,
+       "counts_open_losses": true
+      },
+      "daily_loss": null,
+      "scaling": null,
+      "payout": {
+       "split": 0.9,
+       "first_tier": null,
+       "min_days": 5,
+       "day_min_profit": 250,
+       "consistency": 0.35,
+       "consistency_basis": "best day / net profit of the cycle",
+       "min": 1000,
+       "cap": null,
+       "cap_list": [
+        2500,
+        3000,
+        4000,
+        5000
+       ],
+       "share_of_profit": null,
+       "buffer": 4500,
+       "max_payouts": null,
+       "wait_days": null,
+       "floor_after": null,
+       "min_balance": 156500,
+       "cycle_profit_later": 5000
+      },
+      "ends": "after at least 3 payouts the firm may review the account for a live one (its decision)"
+     },
+     "sources": {
+      "rules": [
+       "https://bulenox.com/help-center/momentum",
+       "https://form.jotform.com/230508683548160"
+      ],
+      "fees": [
+       "https://bulenox.com/accounts-pricing"
+      ],
+      "payout": [
+       "https://bulenox.com/help-center/momentum",
+       "https://bulenox.com/faq"
+      ]
+     },
+     "flags": [
+      "No level is given at which the floor stops, in the evaluation or on the funded account.",
+      "Reset price not found."
+     ],
+     "ready": false,
+     "notes": "Balance must reach min_balance before a payout and keep the buffer after it; a payout cannot exceed the profit of its own cycle. Last entry of cap_list applies to the 4th payout onward."
+    },
+    {
+     "id": "bulenox-qualification-opt2-25k",
+     "plan": "Qualification (Option 2, end of day)",
+     "size": 25000,
+     "kind": "evaluation",
+     "steps": [
+      {
+       "target": 1500,
+       "min_days": null,
+       "consistency": null,
+       "consistency_basis": null,
+       "max_calendar_days": 30
+      }
+     ],
+     "loss": {
+      "amount": 1500,
+      "type": "eod",
+      "locks_at": null,
+      "counts_open_losses": true
+     },
+     "daily_loss": {
+      "amount": 500,
+      "type": "soft"
+     },
+     "max_contracts": {
+      "nq": 3,
+      "mnq": 30
+     },
+     "scaling": [
+      {
+       "below_profit": 1501,
+       "nq": 2,
+       "mnq": 20
+      },
+      {
+       "below_profit": null,
+       "nq": 3,
+       "mnq": 30
+      }
+     ],
+     "fees": {
+      "price": 145,
+      "billing": "once",
+      "activation": 143,
+      "reset": 78,
+      "max_resets": null
+     },
+     "funded": {
+      "start": "new balance, floor = start minus the loss amount",
+      "loss": {
+       "amount": 1500,
+       "type": "eod",
+       "locks_at": 100,
+       "counts_open_losses": true
+      },
+      "daily_loss": {
+       "amount": 500,
+       "type": "soft"
+      },
+      "scaling": [
+       {
+        "below_profit": 1501,
+        "nq": 2,
+        "mnq": 20
+       },
+       {
+        "below_profit": null,
+        "nq": 3,
+        "mnq": 30
+       }
+      ],
+      "payout": {
+       "split": 0.9,
+       "first_tier": null,
+       "min_days": 10,
+       "day_min_profit": null,
+       "consistency": 0.4,
+       "consistency_basis": "best day / total profit, restarts each cycle",
+       "min": 1000,
+       "cap": null,
+       "cap_list": [
+        1000,
+        1000,
+        1000,
+        null
+       ],
+       "share_of_profit": null,
+       "buffer": 1600,
+       "max_payouts": null,
+       "wait_days": 7,
+       "floor_after": "the reserve must stay, so the floor has already stopped at start + $100",
+       "share_from_4th": 0.5
+      },
+      "ends": "after at least 3 payouts the firm may review the account for a live one (its decision)"
+     },
+     "sources": {
+      "rules": [
+       "https://bulenox.com/help-center/qualification",
+       "https://bulenox.com/help-center/master",
+       "https://form.jotform.com/230508683548160"
+      ],
+      "fees": [
+       "https://bulenox.com/accounts-pricing"
+      ],
+      "payout": [
+       "https://bulenox.com/help-center/master",
+       "https://form.jotform.com/230508683548160"
+      ]
+     },
+     "flags": [
+      "No page says at what level the floor stops during the evaluation (the lock at start + $100 is described for the Master account only).",
+      "Split: help centre and FAQ say 90/10, the Master agreement says 100% of the first $10,000 and 90% after.",
+      "The Master agreement limits placeholder ('flip') trades to 20% of trading days and average size to that of the evaluation; both are judged by the firm.",
+      "Master floor lock: help centre says start + $100, the agreement says starting balance for Option 2."
+     ],
+     "ready": false,
+     "notes": "Payouts are handled once a week on Wednesday. From the 4th payout: less than half of total profit, no fixed cap (last entry of cap_list null). Daily loss limit disappears on the Master account once the floor has locked."
+    },
+    {
+     "id": "bulenox-fast-track-opt2-25k",
+     "plan": "Fast Track (Option 2, end of day)",
+     "size": 25000,
+     "kind": "instant",
+     "steps": [],
+     "loss": {
+      "amount": 1000,
+      "type": "eod",
+      "locks_at": 100,
+      "counts_open_losses": true
+     },
+     "daily_loss": null,
+     "max_contracts": {
+      "nq": 2,
+      "mnq": 20
+     },
+     "fees": {
+      "price": 338,
+      "billing": "once",
+      "activation": 0,
+      "reset": null,
+      "max_resets": null
+     },
+     "funded": {
+      "start": "funded from purchase; floor = start minus the loss amount",
+      "loss": {
+       "amount": 1000,
+       "type": "eod",
+       "locks_at": 100,
+       "counts_open_losses": true
+      },
+      "daily_loss": null,
+      "scaling": null,
+      "payout": {
+       "split": 0.9,
+       "first_tier": null,
+       "min_days": 0,
+       "day_min_profit": null,
+       "consistency": 0.3,
+       "consistency_basis": "best day / net profit of the cycle; 20% first payout, 25% second, 30% from the third",
+       "min": 1000,
+       "cap": null,
+       "cap_list": [
+        1000,
+        1000,
+        1000,
+        1250
+       ],
+       "share_of_profit": null,
+       "buffer": 0,
+       "max_payouts": null,
+       "wait_days": null,
+       "floor_after": "floor stays where it is; the balance after the payout must be above it",
+       "consistency_list": [
+        0.2,
+        0.25,
+        0.3
+       ],
+       "cycle_profit_first": 1500,
+       "cycle_profit_later": 1000
+      },
+      "ends": "after at least 3 payouts the firm may review the account for a live one (its decision)"
+     },
+     "sources": {
+      "rules": [
+       "https://bulenox.com/help-center/fast-track",
+       "https://form.jotform.com/230508683548160"
+      ],
+      "fees": [
+       "https://bulenox.com/accounts-pricing"
+      ],
+      "payout": [
+       "https://bulenox.com/help-center/fast-track"
+      ]
+     },
+     "flags": [
+      "Firm says accounts past 3 payouts may be reviewed for live, with no fixed point."
+     ],
+     "ready": true,
+     "notes": "No evaluation. Each payout needs a set profit in the cycle (cycle_profit_first, then cycle_profit_later). Last entry of cap_list applies to the 4th payout onward. No refund, no reset."
+    },
+    {
+     "id": "bulenox-momentum-opt2-25k",
+     "plan": "Momentum (Option 2, end of day)",
+     "size": 25000,
+     "kind": "evaluation",
+     "steps": [
+      {
+       "target": 1500,
+       "min_days": null,
+       "consistency": null,
+       "consistency_basis": null,
+       "max_calendar_days": 30
+      }
+     ],
+     "loss": {
+      "amount": 1000,
+      "type": "eod",
+      "locks_at": null,
+      "counts_open_losses": true
+     },
+     "daily_loss": {
+      "amount": 600,
+      "type": "soft"
+     },
+     "max_contracts": {
+      "nq": 2,
+      "mnq": 20
+     },
+     "fees": {
+      "price": 94,
+      "billing": "once",
+      "activation": 0,
+      "reset": null,
+      "max_resets": null
+     },
+     "funded": {
+      "start": "new balance, floor = start minus the loss amount",
+      "loss": {
+       "amount": 1000,
+       "type": "eod",
+       "locks_at": null,
+       "counts_open_losses": true
+      },
+      "daily_loss": {
+       "amount": 600,
+       "type": "soft"
+      },
+      "scaling": null,
+      "payout": {
+       "split": 0.9,
+       "first_tier": null,
+       "min_days": 5,
+       "day_min_profit": 100,
+       "consistency": 0.35,
+       "consistency_basis": "best day / net profit of the cycle",
+       "min": 500,
+       "cap": null,
+       "cap_list": [
+        1000,
+        1000,
+        1000,
+        1000
+       ],
+       "share_of_profit": null,
+       "buffer": 1000,
+       "max_payouts": null,
+       "wait_days": null,
+       "floor_after": null,
+       "min_balance": 26500,
+       "cycle_profit_later": 1000
+      },
+      "ends": "after at least 3 payouts the firm may review the account for a live one (its decision)"
+     },
+     "sources": {
+      "rules": [
+       "https://bulenox.com/help-center/momentum",
+       "https://form.jotform.com/230508683548160"
+      ],
+      "fees": [
+       "https://bulenox.com/accounts-pricing"
+      ],
+      "payout": [
+       "https://bulenox.com/help-center/momentum",
+       "https://bulenox.com/faq"
+      ]
+     },
+     "flags": [
+      "No level is given at which the floor stops, in the evaluation or on the funded account.",
+      "Reset price not found.",
+      "The daily limit is taken as soft from the Master agreement (locked out for the day, no violation); this plan's own section does not repeat it."
+     ],
+     "ready": false,
+     "notes": "Balance must reach min_balance before a payout and keep the buffer after it; a payout cannot exceed the profit of its own cycle. Last entry of cap_list applies to the 4th payout onward."
+    },
+    {
+     "id": "bulenox-qualification-opt2-50k",
+     "plan": "Qualification (Option 2, end of day)",
+     "size": 50000,
+     "kind": "evaluation",
+     "steps": [
+      {
+       "target": 3000,
+       "min_days": null,
+       "consistency": null,
+       "consistency_basis": null,
+       "max_calendar_days": 30
+      }
+     ],
+     "loss": {
+      "amount": 2500,
+      "type": "eod",
+      "locks_at": null,
+      "counts_open_losses": true
+     },
+     "daily_loss": {
+      "amount": 1100,
+      "type": "soft"
+     },
+     "max_contracts": {
+      "nq": 7,
+      "mnq": 70
+     },
+     "scaling": [
+      {
+       "below_profit": 1501,
+       "nq": 2,
+       "mnq": 20
+      },
+      {
+       "below_profit": 4001,
+       "nq": 4,
+       "mnq": 40
+      },
+      {
+       "below_profit": null,
+       "nq": 7,
+       "mnq": 70
+      }
+     ],
+     "fees": {
+      "price": 175,
+      "billing": "once",
+      "activation": 148,
+      "reset": 78,
+      "max_resets": null
+     },
+     "funded": {
+      "start": "new balance, floor = start minus the loss amount",
+      "loss": {
+       "amount": 2500,
+       "type": "eod",
+       "locks_at": 100,
+       "counts_open_losses": true
+      },
+      "daily_loss": {
+       "amount": 1100,
+       "type": "soft"
+      },
+      "scaling": [
+       {
+        "below_profit": 1501,
+        "nq": 2,
+        "mnq": 20
+       },
+       {
+        "below_profit": 4001,
+        "nq": 4,
+        "mnq": 40
+       },
+       {
+        "below_profit": null,
+        "nq": 7,
+        "mnq": 70
+       }
+      ],
+      "payout": {
+       "split": 0.9,
+       "first_tier": null,
+       "min_days": 10,
+       "day_min_profit": null,
+       "consistency": 0.4,
+       "consistency_basis": "best day / total profit, restarts each cycle",
+       "min": 1000,
+       "cap": null,
+       "cap_list": [
+        1500,
+        1500,
+        1500,
+        null
+       ],
+       "share_of_profit": null,
+       "buffer": 2600,
+       "max_payouts": null,
+       "wait_days": 7,
+       "floor_after": "the reserve must stay, so the floor has already stopped at start + $100",
+       "share_from_4th": 0.5
+      },
+      "ends": "after at least 3 payouts the firm may review the account for a live one (its decision)"
+     },
+     "sources": {
+      "rules": [
+       "https://bulenox.com/help-center/qualification",
+       "https://bulenox.com/help-center/master",
+       "https://form.jotform.com/230508683548160"
+      ],
+      "fees": [
+       "https://bulenox.com/accounts-pricing"
+      ],
+      "payout": [
+       "https://bulenox.com/help-center/master",
+       "https://form.jotform.com/230508683548160"
+      ]
+     },
+     "flags": [
+      "No page says at what level the floor stops during the evaluation (the lock at start + $100 is described for the Master account only).",
+      "Split: help centre and FAQ say 90/10, the Master agreement says 100% of the first $10,000 and 90% after.",
+      "The Master agreement limits placeholder ('flip') trades to 20% of trading days and average size to that of the evaluation; both are judged by the firm.",
+      "Master floor lock: help centre says start + $100, the agreement says starting balance for Option 2."
+     ],
+     "ready": false,
+     "notes": "Payouts are handled once a week on Wednesday. From the 4th payout: less than half of total profit, no fixed cap (last entry of cap_list null). Daily loss limit disappears on the Master account once the floor has locked."
+    },
+    {
+     "id": "bulenox-fast-track-opt2-50k",
+     "plan": "Fast Track (Option 2, end of day)",
+     "size": 50000,
+     "kind": "instant",
+     "steps": [],
+     "loss": {
+      "amount": 2000,
+      "type": "eod",
+      "locks_at": 100,
+      "counts_open_losses": true
+     },
+     "daily_loss": {
+      "amount": 1200,
+      "type": "soft"
+     },
+     "max_contracts": {
+      "nq": 4,
+      "mnq": 40
+     },
+     "fees": {
+      "price": 488,
+      "billing": "once",
+      "activation": 0,
+      "reset": null,
+      "max_resets": null
+     },
+     "funded": {
+      "start": "funded from purchase; floor = start minus the loss amount",
+      "loss": {
+       "amount": 2000,
+       "type": "eod",
+       "locks_at": 100,
+       "counts_open_losses": true
+      },
+      "daily_loss": {
+       "amount": 1200,
+       "type": "soft"
+      },
+      "scaling": null,
+      "payout": {
+       "split": 0.9,
+       "first_tier": null,
+       "min_days": 0,
+       "day_min_profit": null,
+       "consistency": 0.3,
+       "consistency_basis": "best day / net profit of the cycle; 20% first payout, 25% second, 30% from the third",
+       "min": 1000,
+       "cap": null,
+       "cap_list": [
+        2000,
+        2000,
+        2000,
+        2500
+       ],
+       "share_of_profit": null,
+       "buffer": 0,
+       "max_payouts": null,
+       "wait_days": null,
+       "floor_after": "floor stays where it is; the balance after the payout must be above it",
+       "consistency_list": [
+        0.2,
+        0.25,
+        0.3
+       ],
+       "cycle_profit_first": 3000,
+       "cycle_profit_later": 2000
+      },
+      "ends": "after at least 3 payouts the firm may review the account for a live one (its decision)"
+     },
+     "sources": {
+      "rules": [
+       "https://bulenox.com/help-center/fast-track",
+       "https://form.jotform.com/230508683548160"
+      ],
+      "fees": [
+       "https://bulenox.com/accounts-pricing"
+      ],
+      "payout": [
+       "https://bulenox.com/help-center/fast-track"
+      ]
+     },
+     "flags": [
+      "Firm says accounts past 3 payouts may be reviewed for live, with no fixed point.",
+      "The daily limit is taken as soft (locked out for the day) from the Master agreement (locked out for the day, no violation); this plan's own section does not repeat it."
+     ],
+     "ready": true,
+     "notes": "No evaluation. Each payout needs a set profit in the cycle (cycle_profit_first, then cycle_profit_later). Last entry of cap_list applies to the 4th payout onward. No refund, no reset."
+    },
+    {
+     "id": "bulenox-momentum-opt2-50k",
+     "plan": "Momentum (Option 2, end of day)",
+     "size": 50000,
+     "kind": "evaluation",
+     "steps": [
+      {
+       "target": 3000,
+       "min_days": null,
+       "consistency": null,
+       "consistency_basis": null,
+       "max_calendar_days": 30
+      }
+     ],
+     "loss": {
+      "amount": 2000,
+      "type": "eod",
+      "locks_at": null,
+      "counts_open_losses": true
+     },
+     "daily_loss": {
+      "amount": 1200,
+      "type": "soft"
+     },
+     "max_contracts": {
+      "nq": 4,
+      "mnq": 40
+     },
+     "fees": {
+      "price": 143,
+      "billing": "once",
+      "activation": 0,
+      "reset": null,
+      "max_resets": null
+     },
+     "funded": {
+      "start": "new balance, floor = start minus the loss amount",
+      "loss": {
+       "amount": 2000,
+       "type": "eod",
+       "locks_at": null,
+       "counts_open_losses": true
+      },
+      "daily_loss": {
+       "amount": 1200,
+       "type": "soft"
+      },
+      "scaling": null,
+      "payout": {
+       "split": 0.9,
+       "first_tier": null,
+       "min_days": 5,
+       "day_min_profit": 150,
+       "consistency": 0.35,
+       "consistency_basis": "best day / net profit of the cycle",
+       "min": 1000,
+       "cap": null,
+       "cap_list": [
+        1500,
+        2000,
+        2500,
+        3000
+       ],
+       "share_of_profit": null,
+       "buffer": 2000,
+       "max_payouts": null,
+       "wait_days": null,
+       "floor_after": null,
+       "min_balance": 53000,
+       "cycle_profit_later": 2000
+      },
+      "ends": "after at least 3 payouts the firm may review the account for a live one (its decision)"
+     },
+     "sources": {
+      "rules": [
+       "https://bulenox.com/help-center/momentum",
+       "https://form.jotform.com/230508683548160"
+      ],
+      "fees": [
+       "https://bulenox.com/accounts-pricing"
+      ],
+      "payout": [
+       "https://bulenox.com/help-center/momentum",
+       "https://bulenox.com/faq"
+      ]
+     },
+     "flags": [
+      "No level is given at which the floor stops, in the evaluation or on the funded account.",
+      "Reset price not found.",
+      "The daily limit is taken as soft from the Master agreement (locked out for the day, no violation); this plan's own section does not repeat it."
+     ],
+     "ready": false,
+     "notes": "Balance must reach min_balance before a payout and keep the buffer after it; a payout cannot exceed the profit of its own cycle. Last entry of cap_list applies to the 4th payout onward."
+    },
+    {
+     "id": "bulenox-qualification-opt2-100k",
+     "plan": "Qualification (Option 2, end of day)",
+     "size": 100000,
+     "kind": "evaluation",
+     "steps": [
+      {
+       "target": 6000,
+       "min_days": null,
+       "consistency": null,
+       "consistency_basis": null,
+       "max_calendar_days": 30
+      }
+     ],
+     "loss": {
+      "amount": 3000,
+      "type": "eod",
+      "locks_at": null,
+      "counts_open_losses": true
+     },
+     "daily_loss": {
+      "amount": 2200,
+      "type": "soft"
+     },
+     "max_contracts": {
+      "nq": 12,
+      "mnq": 120
+     },
+     "scaling": [
+      {
+       "below_profit": 2001,
+       "nq": 3,
+       "mnq": 30
+      },
+      {
+       "below_profit": 3001,
+       "nq": 5,
+       "mnq": 50
+      },
+      {
+       "below_profit": 5001,
+       "nq": 8,
+       "mnq": 80
+      },
+      {
+       "below_profit": null,
+       "nq": 12,
+       "mnq": 120
+      }
+     ],
+     "fees": {
+      "price": 215,
+      "billing": "once",
+      "activation": 248,
+      "reset": 78,
+      "max_resets": null
+     },
+     "funded": {
+      "start": "new balance, floor = start minus the loss amount",
+      "loss": {
+       "amount": 3000,
+       "type": "eod",
+       "locks_at": 100,
+       "counts_open_losses": true
+      },
+      "daily_loss": {
+       "amount": 2200,
+       "type": "soft"
+      },
+      "scaling": [
+       {
+        "below_profit": 2001,
+        "nq": 3,
+        "mnq": 30
+       },
+       {
+        "below_profit": 3001,
+        "nq": 5,
+        "mnq": 50
+       },
+       {
+        "below_profit": 5001,
+        "nq": 8,
+        "mnq": 80
+       },
+       {
+        "below_profit": null,
+        "nq": 12,
+        "mnq": 120
+       }
+      ],
+      "payout": {
+       "split": 0.9,
+       "first_tier": null,
+       "min_days": 10,
+       "day_min_profit": null,
+       "consistency": 0.4,
+       "consistency_basis": "best day / total profit, restarts each cycle",
+       "min": 1000,
+       "cap": null,
+       "cap_list": [
+        1750,
+        1750,
+        1750,
+        null
+       ],
+       "share_of_profit": null,
+       "buffer": 3100,
+       "max_payouts": null,
+       "wait_days": 7,
+       "floor_after": "the reserve must stay, so the floor has already stopped at start + $100",
+       "share_from_4th": 0.5
+      },
+      "ends": "after at least 3 payouts the firm may review the account for a live one (its decision)"
+     },
+     "sources": {
+      "rules": [
+       "https://bulenox.com/help-center/qualification",
+       "https://bulenox.com/help-center/master",
+       "https://form.jotform.com/230508683548160"
+      ],
+      "fees": [
+       "https://bulenox.com/accounts-pricing"
+      ],
+      "payout": [
+       "https://bulenox.com/help-center/master",
+       "https://form.jotform.com/230508683548160"
+      ]
+     },
+     "flags": [
+      "No page says at what level the floor stops during the evaluation (the lock at start + $100 is described for the Master account only).",
+      "Split: help centre and FAQ say 90/10, the Master agreement says 100% of the first $10,000 and 90% after.",
+      "The Master agreement limits placeholder ('flip') trades to 20% of trading days and average size to that of the evaluation; both are judged by the firm.",
+      "Master floor lock: help centre says start + $100, the agreement says starting balance for Option 2."
+     ],
+     "ready": false,
+     "notes": "Payouts are handled once a week on Wednesday. From the 4th payout: less than half of total profit, no fixed cap (last entry of cap_list null). Daily loss limit disappears on the Master account once the floor has locked."
+    },
+    {
+     "id": "bulenox-fast-track-opt2-100k",
+     "plan": "Fast Track (Option 2, end of day)",
+     "size": 100000,
+     "kind": "instant",
+     "steps": [],
+     "loss": {
+      "amount": 4000,
+      "type": "eod",
+      "locks_at": 100,
+      "counts_open_losses": true
+     },
+     "daily_loss": {
+      "amount": 2500,
+      "type": "soft"
+     },
+     "max_contracts": {
+      "nq": 8,
+      "mnq": 80
+     },
+     "fees": {
+      "price": 648,
+      "billing": "once",
+      "activation": 0,
+      "reset": null,
+      "max_resets": null
+     },
+     "funded": {
+      "start": "funded from purchase; floor = start minus the loss amount",
+      "loss": {
+       "amount": 4000,
+       "type": "eod",
+       "locks_at": 100,
+       "counts_open_losses": true
+      },
+      "daily_loss": {
+       "amount": 2500,
+       "type": "soft"
+      },
+      "scaling": null,
+      "payout": {
+       "split": 0.9,
+       "first_tier": null,
+       "min_days": 0,
+       "day_min_profit": null,
+       "consistency": 0.3,
+       "consistency_basis": "best day / net profit of the cycle; 20% first payout, 25% second, 30% from the third",
+       "min": 1000,
+       "cap": null,
+       "cap_list": [
+        2500,
+        2500,
+        2500,
+        3000
+       ],
+       "share_of_profit": null,
+       "buffer": 0,
+       "max_payouts": null,
+       "wait_days": null,
+       "floor_after": "floor stays where it is; the balance after the payout must be above it",
+       "consistency_list": [
+        0.2,
+        0.25,
+        0.3
+       ],
+       "cycle_profit_first": 6000,
+       "cycle_profit_later": 3000
+      },
+      "ends": "after at least 3 payouts the firm may review the account for a live one (its decision)"
+     },
+     "sources": {
+      "rules": [
+       "https://bulenox.com/help-center/fast-track",
+       "https://form.jotform.com/230508683548160"
+      ],
+      "fees": [
+       "https://bulenox.com/accounts-pricing"
+      ],
+      "payout": [
+       "https://bulenox.com/help-center/fast-track"
+      ]
+     },
+     "flags": [
+      "Firm says accounts past 3 payouts may be reviewed for live, with no fixed point.",
+      "The daily limit is taken as soft (locked out for the day) from the Master agreement (locked out for the day, no violation); this plan's own section does not repeat it."
+     ],
+     "ready": true,
+     "notes": "No evaluation. Each payout needs a set profit in the cycle (cycle_profit_first, then cycle_profit_later). Last entry of cap_list applies to the 4th payout onward. No refund, no reset."
+    },
+    {
+     "id": "bulenox-momentum-opt2-100k",
+     "plan": "Momentum (Option 2, end of day)",
+     "size": 100000,
+     "kind": "evaluation",
+     "steps": [
+      {
+       "target": 6000,
+       "min_days": null,
+       "consistency": null,
+       "consistency_basis": null,
+       "max_calendar_days": 30
+      }
+     ],
+     "loss": {
+      "amount": 3000,
+      "type": "eod",
+      "locks_at": null,
+      "counts_open_losses": true
+     },
+     "daily_loss": {
+      "amount": 2500,
+      "type": "soft"
+     },
+     "max_contracts": {
+      "nq": 8,
+      "mnq": 80
+     },
+     "fees": {
+      "price": 248,
+      "billing": "once",
+      "activation": 0,
+      "reset": null,
+      "max_resets": null
+     },
+     "funded": {
+      "start": "new balance, floor = start minus the loss amount",
+      "loss": {
+       "amount": 3000,
+       "type": "eod",
+       "locks_at": null,
+       "counts_open_losses": true
+      },
+      "daily_loss": {
+       "amount": 2500,
+       "type": "soft"
+      },
+      "scaling": null,
+      "payout": {
+       "split": 0.9,
+       "first_tier": null,
+       "min_days": 5,
+       "day_min_profit": 200,
+       "consistency": 0.35,
+       "consistency_basis": "best day / net profit of the cycle",
+       "min": 1000,
+       "cap": null,
+       "cap_list": [
+        2000,
+        2500,
+        3000,
+        4000
+       ],
+       "share_of_profit": null,
+       "buffer": 3000,
+       "max_payouts": null,
+       "wait_days": null,
+       "floor_after": null,
+       "min_balance": 104500,
+       "cycle_profit_later": 3500
+      },
+      "ends": "after at least 3 payouts the firm may review the account for a live one (its decision)"
+     },
+     "sources": {
+      "rules": [
+       "https://bulenox.com/help-center/momentum",
+       "https://form.jotform.com/230508683548160"
+      ],
+      "fees": [
+       "https://bulenox.com/accounts-pricing"
+      ],
+      "payout": [
+       "https://bulenox.com/help-center/momentum",
+       "https://bulenox.com/faq"
+      ]
+     },
+     "flags": [
+      "No level is given at which the floor stops, in the evaluation or on the funded account.",
+      "Reset price not found.",
+      "The daily limit is taken as soft from the Master agreement (locked out for the day, no violation); this plan's own section does not repeat it."
+     ],
+     "ready": false,
+     "notes": "Balance must reach min_balance before a payout and keep the buffer after it; a payout cannot exceed the profit of its own cycle. Last entry of cap_list applies to the 4th payout onward."
+    },
+    {
+     "id": "bulenox-qualification-opt2-150k",
+     "plan": "Qualification (Option 2, end of day)",
+     "size": 150000,
+     "kind": "evaluation",
+     "steps": [
+      {
+       "target": 9000,
+       "min_days": null,
+       "consistency": null,
+       "consistency_basis": null,
+       "max_calendar_days": 30
+      }
+     ],
+     "loss": {
+      "amount": 4500,
+      "type": "eod",
+      "locks_at": null,
+      "counts_open_losses": true
+     },
+     "daily_loss": {
+      "amount": 3300,
+      "type": "soft"
+     },
+     "max_contracts": {
+      "nq": 15,
+      "mnq": 150
+     },
+     "scaling": [
+      {
+       "below_profit": 4001,
+       "nq": 5,
+       "mnq": 50
+      },
+      {
+       "below_profit": 8001,
+       "nq": 8,
+       "mnq": 80
+      },
+      {
+       "below_profit": 12001,
+       "nq": 10,
+       "mnq": 100
+      },
+      {
+       "below_profit": null,
+       "nq": 15,
+       "mnq": 150
+      }
+     ],
+     "fees": {
+      "price": 325,
+      "billing": "once",
+      "activation": 498,
+      "reset": 78,
+      "max_resets": null
+     },
+     "funded": {
+      "start": "new balance, floor = start minus the loss amount",
+      "loss": {
+       "amount": 4500,
+       "type": "eod",
+       "locks_at": 100,
+       "counts_open_losses": true
+      },
+      "daily_loss": {
+       "amount": 3300,
+       "type": "soft"
+      },
+      "scaling": [
+       {
+        "below_profit": 4001,
+        "nq": 5,
+        "mnq": 50
+       },
+       {
+        "below_profit": 8001,
+        "nq": 8,
+        "mnq": 80
+       },
+       {
+        "below_profit": 12001,
+        "nq": 10,
+        "mnq": 100
+       },
+       {
+        "below_profit": null,
+        "nq": 15,
+        "mnq": 150
+       }
+      ],
+      "payout": {
+       "split": 0.9,
+       "first_tier": null,
+       "min_days": 10,
+       "day_min_profit": null,
+       "consistency": 0.4,
+       "consistency_basis": "best day / total profit, restarts each cycle",
+       "min": 1000,
+       "cap": null,
+       "cap_list": [
+        2000,
+        2000,
+        2000,
+        null
+       ],
+       "share_of_profit": null,
+       "buffer": 4600,
+       "max_payouts": null,
+       "wait_days": 7,
+       "floor_after": "the reserve must stay, so the floor has already stopped at start + $100",
+       "share_from_4th": 0.5
+      },
+      "ends": "after at least 3 payouts the firm may review the account for a live one (its decision)"
+     },
+     "sources": {
+      "rules": [
+       "https://bulenox.com/help-center/qualification",
+       "https://bulenox.com/help-center/master",
+       "https://form.jotform.com/230508683548160"
+      ],
+      "fees": [
+       "https://bulenox.com/accounts-pricing"
+      ],
+      "payout": [
+       "https://bulenox.com/help-center/master",
+       "https://form.jotform.com/230508683548160"
+      ]
+     },
+     "flags": [
+      "No page says at what level the floor stops during the evaluation (the lock at start + $100 is described for the Master account only).",
+      "Split: help centre and FAQ say 90/10, the Master agreement says 100% of the first $10,000 and 90% after.",
+      "The Master agreement limits placeholder ('flip') trades to 20% of trading days and average size to that of the evaluation; both are judged by the firm.",
+      "Master floor lock: help centre says start + $100, the agreement says starting balance for Option 2."
+     ],
+     "ready": false,
+     "notes": "Payouts are handled once a week on Wednesday. From the 4th payout: less than half of total profit, no fixed cap (last entry of cap_list null). Daily loss limit disappears on the Master account once the floor has locked."
+    },
+    {
+     "id": "bulenox-fast-track-opt2-150k",
+     "plan": "Fast Track (Option 2, end of day)",
+     "size": 150000,
+     "kind": "instant",
+     "steps": [],
+     "loss": {
+      "amount": 5500,
+      "type": "eod",
+      "locks_at": 100,
+      "counts_open_losses": true
+     },
+     "daily_loss": {
+      "amount": 3300,
+      "type": "soft"
+     },
+     "max_contracts": {
+      "nq": 12,
+      "mnq": 120
+     },
+     "fees": {
+      "price": 788,
+      "billing": "once",
+      "activation": 0,
+      "reset": null,
+      "max_resets": null
+     },
+     "funded": {
+      "start": "funded from purchase; floor = start minus the loss amount",
+      "loss": {
+       "amount": 5500,
+       "type": "eod",
+       "locks_at": 100,
+       "counts_open_losses": true
+      },
+      "daily_loss": {
+       "amount": 3300,
+       "type": "soft"
+      },
+      "scaling": null,
+      "payout": {
+       "split": 0.9,
+       "first_tier": null,
+       "min_days": 0,
+       "day_min_profit": null,
+       "consistency": 0.3,
+       "consistency_basis": "best day / net profit of the cycle; 20% first payout, 25% second, 30% from the third",
+       "min": 1000,
+       "cap": null,
+       "cap_list": [
+        3000,
+        3000,
+        3000,
+        3500
+       ],
+       "share_of_profit": null,
+       "buffer": 0,
+       "max_payouts": null,
+       "wait_days": null,
+       "floor_after": "floor stays where it is; the balance after the payout must be above it",
+       "consistency_list": [
+        0.2,
+        0.25,
+        0.3
+       ],
+       "cycle_profit_first": 9000,
+       "cycle_profit_later": 4500
+      },
+      "ends": "after at least 3 payouts the firm may review the account for a live one (its decision)"
+     },
+     "sources": {
+      "rules": [
+       "https://bulenox.com/help-center/fast-track",
+       "https://form.jotform.com/230508683548160"
+      ],
+      "fees": [
+       "https://bulenox.com/accounts-pricing"
+      ],
+      "payout": [
+       "https://bulenox.com/help-center/fast-track"
+      ]
+     },
+     "flags": [
+      "Firm says accounts past 3 payouts may be reviewed for live, with no fixed point.",
+      "The daily limit is taken as soft (locked out for the day) from the Master agreement (locked out for the day, no violation); this plan's own section does not repeat it."
+     ],
+     "ready": true,
+     "notes": "No evaluation. Each payout needs a set profit in the cycle (cycle_profit_first, then cycle_profit_later). Last entry of cap_list applies to the 4th payout onward. No refund, no reset."
+    },
+    {
+     "id": "bulenox-momentum-opt2-150k",
+     "plan": "Momentum (Option 2, end of day)",
+     "size": 150000,
+     "kind": "evaluation",
+     "steps": [
+      {
+       "target": 9000,
+       "min_days": null,
+       "consistency": null,
+       "consistency_basis": null,
+       "max_calendar_days": 30
+      }
+     ],
+     "loss": {
+      "amount": 4500,
+      "type": "eod",
+      "locks_at": null,
+      "counts_open_losses": true
+     },
+     "daily_loss": {
+      "amount": 3300,
+      "type": "soft"
+     },
+     "max_contracts": {
+      "nq": 12,
+      "mnq": 120
+     },
+     "fees": {
+      "price": 358,
+      "billing": "once",
+      "activation": 0,
+      "reset": null,
+      "max_resets": null
+     },
+     "funded": {
+      "start": "new balance, floor = start minus the loss amount",
+      "loss": {
+       "amount": 4500,
+       "type": "eod",
+       "locks_at": null,
+       "counts_open_losses": true
+      },
+      "daily_loss": {
+       "amount": 3300,
+       "type": "soft"
+      },
+      "scaling": null,
+      "payout": {
+       "split": 0.9,
+       "first_tier": null,
+       "min_days": 5,
+       "day_min_profit": 250,
+       "consistency": 0.35,
+       "consistency_basis": "best day / net profit of the cycle",
+       "min": 1000,
+       "cap": null,
+       "cap_list": [
+        2500,
+        3000,
+        4000,
+        5000
+       ],
+       "share_of_profit": null,
+       "buffer": 4500,
+       "max_payouts": null,
+       "wait_days": null,
+       "floor_after": null,
+       "min_balance": 156500,
+       "cycle_profit_later": 5000
+      },
+      "ends": "after at least 3 payouts the firm may review the account for a live one (its decision)"
+     },
+     "sources": {
+      "rules": [
+       "https://bulenox.com/help-center/momentum",
+       "https://form.jotform.com/230508683548160"
+      ],
+      "fees": [
+       "https://bulenox.com/accounts-pricing"
+      ],
+      "payout": [
+       "https://bulenox.com/help-center/momentum",
+       "https://bulenox.com/faq"
+      ]
+     },
+     "flags": [
+      "No level is given at which the floor stops, in the evaluation or on the funded account.",
+      "Reset price not found.",
+      "The daily limit is taken as soft from the Master agreement (locked out for the day, no violation); this plan's own section does not repeat it."
+     ],
+     "ready": false,
+     "notes": "Balance must reach min_balance before a payout and keep the buffer after it; a payout cannot exceed the profit of its own cycle. Last entry of cap_list applies to the 4th payout onward."
+    }
+   ]
+  },
+  {
+   "firm": "TradeDay",
+   "site": "https://www.tradeday.com",
+   "automation": {
+    "eval": true,
+    "funded": true,
+    "conditions": "Own automation through NinjaTrader, Tradovate, TradingView, Jigsaw or Quantower, no direct API. Bought third-party bots and several users with the same trades are banned; no more than 200 trades a day, no scalping of a few seconds; no VPS or VPN that hides the location.",
+    "source": "https://tradeday.freshdesk.com/support/solutions/articles/103000085101"
+   },
+   "flat_by": "16:50",
+   "overnight": false,
+   "weekend": false,
+   "news": "positions closed 2 minutes before and trading reopened 2 minutes after top releases (FOMC decision and minutes 14:00, CPI and jobs report 08:30 New York)",
+   "commission": "per side: NQ $2.88, MNQ $0.95",
+   "commission_per_side": {
+    "nq": 2.88,
+    "mnq": 0.95
+   },
+   "commission_source": "https://tradeday.freshdesk.com/support/solutions/articles/103000008893",
+   "notes": "price = list price; a 60% sale by code runs to Jan 1, 2027 and has been extended before (price_on_sale). No activation, no resets, no daily limit, no time limit. Up to 5 funded accounts.",
+   "popularity": "About 1,355 Trustpilot reviews, 4.5 to 4.6 (Mar 2026); more than $18M paid (own site, Dec 22, 2026).",
+   "plans": [
+    {
+     "id": "tradeday-quick-pay-intraday-25k",
+     "plan": "Quick Pay Intraday",
+     "size": 25000,
+     "kind": "evaluation",
+     "steps": [
+      {
+       "target": 1500,
+       "min_days": 5,
+       "consistency": 0.3,
+       "consistency_basis": "share of total profit so far",
+       "max_calendar_days": null
+      }
+     ],
+     "loss": {
+      "amount": 1000,
+      "type": "intraday",
+      "locks_at": 0,
+      "counts_open_losses": true
+     },
+     "daily_loss": null,
+     "max_contracts": {
+      "nq": 2,
+      "mnq": 20
+     },
+     "fees": {
+      "price": 99,
+      "billing": "once",
+      "activation": 0,
+      "reset": null,
+      "max_resets": null,
+      "price_on_sale": 39
+     },
+     "funded": {
+      "start": "new balance, floor = start minus the loss amount; always intraday trailing, also after an end-of-day evaluation",
+      "loss": {
+       "amount": 1000,
+       "type": "intraday",
+       "locks_at": 0,
+       "counts_open_losses": true
+      },
+      "daily_loss": null,
+      "scaling": null,
+      "payout": {
+       "split": 0.5,
+       "first_tier": null,
+       "min_days": 1,
+       "day_min_profit": null,
+       "consistency": null,
+       "consistency_basis": "",
+       "min": 250,
+       "cap": null,
+       "cap_list": null,
+       "share_of_profit": null,
+       "buffer": 0,
+       "max_payouts": null,
+       "wait_days": null,
+       "floor_after": "a payout does not reset it: the floor is worked out on gross profit (current profit plus past payouts) and keeps trailing until the starting balance",
+       "split_tiers": [
+        {
+         "profit_below": 4000,
+         "split": 0.5
+        },
+        {
+         "profit_below": null,
+         "split": 0.8
+        }
+       ]
+      },
+      "ends": "at $10,000 gross profit the account stops at 16:30 CT and normally moves to live (90/10)",
+      "ends_at_gross_profit": 10000
+     },
+     "sources": {
+      "rules": [
+       "https://www.tradeday.com/rules-and-fees",
+       "https://tradeday.freshdesk.com/support/solutions/articles/103000008847",
+       "https://tradeday.freshdesk.com/support/solutions/articles/103000008849",
+       "https://tradeday.freshdesk.com/support/solutions/articles/103000008855"
+      ],
+      "fees": [
+       "https://www.tradeday.com",
+       "https://tradeday.freshdesk.com/support/solutions/articles/103000304248"
+      ],
+      "payout": [
+       "https://www.tradeday.com/rules-and-fees",
+       "https://tradeday.freshdesk.com/support/solutions/articles/103000335937",
+       "https://tradeday.freshdesk.com/support/solutions/articles/103000405228",
+       "https://tradeday.freshdesk.com/support/solutions/articles/103000353468"
+      ]
+     },
+     "flags": [
+      "Price: homepage today shows $99 as the list price, a help article of Sept 1, 2026 shows $100; the homepage figure is used."
+     ],
+     "ready": true,
+     "notes": "No resets: a new account is bought instead. Split goes by where the profit sits: the part of a payout above $4,000 of current profit pays 80%, the part below pays 50%. No cap, no buffer, no consistency on the funded account."
+    },
+    {
+     "id": "tradeday-quick-pay-intraday-50k",
+     "plan": "Quick Pay Intraday",
+     "size": 50000,
+     "kind": "evaluation",
+     "steps": [
+      {
+       "target": 3000,
+       "min_days": 5,
+       "consistency": 0.3,
+       "consistency_basis": "share of total profit so far",
+       "max_calendar_days": null
+      }
+     ],
+     "loss": {
+      "amount": 2000,
+      "type": "intraday",
+      "locks_at": 0,
+      "counts_open_losses": true
+     },
+     "daily_loss": null,
+     "max_contracts": {
+      "nq": 5,
+      "mnq": 50
+     },
+     "fees": {
+      "price": 124,
+      "billing": "once",
+      "activation": 0,
+      "reset": null,
+      "max_resets": null,
+      "price_on_sale": 49
+     },
+     "funded": {
+      "start": "new balance, floor = start minus the loss amount; always intraday trailing, also after an end-of-day evaluation",
+      "loss": {
+       "amount": 2000,
+       "type": "intraday",
+       "locks_at": 0,
+       "counts_open_losses": true
+      },
+      "daily_loss": null,
+      "scaling": null,
+      "payout": {
+       "split": 0.5,
+       "first_tier": null,
+       "min_days": 1,
+       "day_min_profit": null,
+       "consistency": null,
+       "consistency_basis": "",
+       "min": 250,
+       "cap": null,
+       "cap_list": null,
+       "share_of_profit": null,
+       "buffer": 0,
+       "max_payouts": null,
+       "wait_days": null,
+       "floor_after": "a payout does not reset it: the floor is worked out on gross profit (current profit plus past payouts) and keeps trailing until the starting balance",
+       "split_tiers": [
+        {
+         "profit_below": 4000,
+         "split": 0.5
+        },
+        {
+         "profit_below": null,
+         "split": 0.8
+        }
+       ]
+      },
+      "ends": "at $10,000 gross profit the account stops at 16:30 CT and normally moves to live (90/10)",
+      "ends_at_gross_profit": 10000
+     },
+     "sources": {
+      "rules": [
+       "https://www.tradeday.com/rules-and-fees",
+       "https://tradeday.freshdesk.com/support/solutions/articles/103000008847",
+       "https://tradeday.freshdesk.com/support/solutions/articles/103000008849",
+       "https://tradeday.freshdesk.com/support/solutions/articles/103000008855"
+      ],
+      "fees": [
+       "https://www.tradeday.com",
+       "https://tradeday.freshdesk.com/support/solutions/articles/103000304248"
+      ],
+      "payout": [
+       "https://www.tradeday.com/rules-and-fees",
+       "https://tradeday.freshdesk.com/support/solutions/articles/103000335937",
+       "https://tradeday.freshdesk.com/support/solutions/articles/103000405228",
+       "https://tradeday.freshdesk.com/support/solutions/articles/103000353468"
+      ]
+     },
+     "flags": [
+      "Price: homepage today shows $124 as the list price, a help article of Sept 1, 2026 shows $125; the homepage figure is used."
+     ],
+     "ready": true,
+     "notes": "No resets: a new account is bought instead. Split goes by where the profit sits: the part of a payout above $4,000 of current profit pays 80%, the part below pays 50%. No cap, no buffer, no consistency on the funded account."
+    },
+    {
+     "id": "tradeday-quick-pay-intraday-100k",
+     "plan": "Quick Pay Intraday",
+     "size": 100000,
+     "kind": "evaluation",
+     "steps": [
+      {
+       "target": 6000,
+       "min_days": 5,
+       "consistency": 0.3,
+       "consistency_basis": "share of total profit so far",
+       "max_calendar_days": null
+      }
+     ],
+     "loss": {
+      "amount": 3000,
+      "type": "intraday",
+      "locks_at": 0,
+      "counts_open_losses": true
+     },
+     "daily_loss": null,
+     "max_contracts": {
+      "nq": 10,
+      "mnq": 50
+     },
+     "fees": {
+      "price": 248,
+      "billing": "once",
+      "activation": 0,
+      "reset": null,
+      "max_resets": null,
+      "price_on_sale": 99
+     },
+     "funded": {
+      "start": "new balance, floor = start minus the loss amount; always intraday trailing, also after an end-of-day evaluation",
+      "loss": {
+       "amount": 3000,
+       "type": "intraday",
+       "locks_at": 0,
+       "counts_open_losses": true
+      },
+      "daily_loss": null,
+      "scaling": null,
+      "payout": {
+       "split": 0.5,
+       "first_tier": null,
+       "min_days": 1,
+       "day_min_profit": null,
+       "consistency": null,
+       "consistency_basis": "",
+       "min": 250,
+       "cap": null,
+       "cap_list": null,
+       "share_of_profit": null,
+       "buffer": 0,
+       "max_payouts": null,
+       "wait_days": null,
+       "floor_after": "a payout does not reset it: the floor is worked out on gross profit (current profit plus past payouts) and keeps trailing until the starting balance",
+       "split_tiers": [
+        {
+         "profit_below": 4000,
+         "split": 0.5
+        },
+        {
+         "profit_below": null,
+         "split": 0.8
+        }
+       ]
+      },
+      "ends": "at $10,000 gross profit the account stops at 16:30 CT and normally moves to live (90/10)",
+      "ends_at_gross_profit": 10000
+     },
+     "sources": {
+      "rules": [
+       "https://www.tradeday.com/rules-and-fees",
+       "https://tradeday.freshdesk.com/support/solutions/articles/103000008847",
+       "https://tradeday.freshdesk.com/support/solutions/articles/103000008849",
+       "https://tradeday.freshdesk.com/support/solutions/articles/103000008855"
+      ],
+      "fees": [
+       "https://www.tradeday.com",
+       "https://tradeday.freshdesk.com/support/solutions/articles/103000304248"
+      ],
+      "payout": [
+       "https://www.tradeday.com/rules-and-fees",
+       "https://tradeday.freshdesk.com/support/solutions/articles/103000335937",
+       "https://tradeday.freshdesk.com/support/solutions/articles/103000405228",
+       "https://tradeday.freshdesk.com/support/solutions/articles/103000353468"
+      ]
+     },
+     "flags": [
+      "Price: homepage today shows $248 as the list price, a help article of Sept 1, 2026 shows $230; the homepage figure is used."
+     ],
+     "ready": true,
+     "notes": "No resets: a new account is bought instead. Split goes by where the profit sits: the part of a payout above $4,000 of current profit pays 80%, the part below pays 50%. No cap, no buffer, no consistency on the funded account."
+    },
+    {
+     "id": "tradeday-quick-pay-intraday-150k",
+     "plan": "Quick Pay Intraday",
+     "size": 150000,
+     "kind": "evaluation",
+     "steps": [
+      {
+       "target": 9000,
+       "min_days": 5,
+       "consistency": 0.3,
+       "consistency_basis": "share of total profit so far",
+       "max_calendar_days": null
+      }
+     ],
+     "loss": {
+      "amount": 4500,
+      "type": "intraday",
+      "locks_at": 0,
+      "counts_open_losses": true
+     },
+     "daily_loss": null,
+     "max_contracts": {
+      "nq": 15,
+      "mnq": 50
+     },
+     "fees": {
+      "price": 398,
+      "billing": "once",
+      "activation": 0,
+      "reset": null,
+      "max_resets": null,
+      "price_on_sale": 159
+     },
+     "funded": {
+      "start": "new balance, floor = start minus the loss amount; always intraday trailing, also after an end-of-day evaluation",
+      "loss": {
+       "amount": 4500,
+       "type": "intraday",
+       "locks_at": 0,
+       "counts_open_losses": true
+      },
+      "daily_loss": null,
+      "scaling": null,
+      "payout": {
+       "split": 0.5,
+       "first_tier": null,
+       "min_days": 1,
+       "day_min_profit": null,
+       "consistency": null,
+       "consistency_basis": "",
+       "min": 250,
+       "cap": null,
+       "cap_list": null,
+       "share_of_profit": null,
+       "buffer": 0,
+       "max_payouts": null,
+       "wait_days": null,
+       "floor_after": "a payout does not reset it: the floor is worked out on gross profit (current profit plus past payouts) and keeps trailing until the starting balance",
+       "split_tiers": [
+        {
+         "profit_below": 4000,
+         "split": 0.5
+        },
+        {
+         "profit_below": null,
+         "split": 0.8
+        }
+       ]
+      },
+      "ends": "at $10,000 gross profit the account stops at 16:30 CT and normally moves to live (90/10)",
+      "ends_at_gross_profit": 10000
+     },
+     "sources": {
+      "rules": [
+       "https://www.tradeday.com/rules-and-fees",
+       "https://tradeday.freshdesk.com/support/solutions/articles/103000008847",
+       "https://tradeday.freshdesk.com/support/solutions/articles/103000008849",
+       "https://tradeday.freshdesk.com/support/solutions/articles/103000008855"
+      ],
+      "fees": [
+       "https://www.tradeday.com",
+       "https://tradeday.freshdesk.com/support/solutions/articles/103000304248"
+      ],
+      "payout": [
+       "https://www.tradeday.com/rules-and-fees",
+       "https://tradeday.freshdesk.com/support/solutions/articles/103000335937",
+       "https://tradeday.freshdesk.com/support/solutions/articles/103000405228",
+       "https://tradeday.freshdesk.com/support/solutions/articles/103000353468"
+      ]
+     },
+     "flags": [
+      "Price: homepage today shows $398 as the list price, a help article of Sept 1, 2026 shows $350; the homepage figure is used."
+     ],
+     "ready": true,
+     "notes": "No resets: a new account is bought instead. Split goes by where the profit sits: the part of a payout above $4,000 of current profit pays 80%, the part below pays 50%. No cap, no buffer, no consistency on the funded account."
+    },
+    {
+     "id": "tradeday-quick-pay-eod-25k",
+     "plan": "Quick Pay EOD",
+     "size": 25000,
+     "kind": "evaluation",
+     "steps": [
+      {
+       "target": 1500,
+       "min_days": 5,
+       "consistency": 0.3,
+       "consistency_basis": "share of total profit so far",
+       "max_calendar_days": null
+      }
+     ],
+     "loss": {
+      "amount": 1000,
+      "type": "eod",
+      "locks_at": 0,
+      "counts_open_losses": true
+     },
+     "daily_loss": null,
+     "max_contracts": {
+      "nq": 2,
+      "mnq": 20
+     },
+     "fees": {
+      "price": 124,
+      "billing": "once",
+      "activation": 0,
+      "reset": null,
+      "max_resets": null,
+      "price_on_sale": 49
+     },
+     "funded": {
+      "start": "new balance, floor = start minus the loss amount; always intraday trailing, also after an end-of-day evaluation",
+      "loss": {
+       "amount": 1000,
+       "type": "intraday",
+       "locks_at": 0,
+       "counts_open_losses": true
+      },
+      "daily_loss": null,
+      "scaling": null,
+      "payout": {
+       "split": 0.5,
+       "first_tier": null,
+       "min_days": 1,
+       "day_min_profit": null,
+       "consistency": null,
+       "consistency_basis": "",
+       "min": 250,
+       "cap": null,
+       "cap_list": null,
+       "share_of_profit": null,
+       "buffer": 0,
+       "max_payouts": null,
+       "wait_days": null,
+       "floor_after": "a payout does not reset it: the floor is worked out on gross profit (current profit plus past payouts) and keeps trailing until the starting balance",
+       "split_tiers": [
+        {
+         "profit_below": 4000,
+         "split": 0.5
+        },
+        {
+         "profit_below": null,
+         "split": 0.8
+        }
+       ]
+      },
+      "ends": "at $10,000 gross profit the account stops at 16:30 CT and normally moves to live (90/10)",
+      "ends_at_gross_profit": 10000
+     },
+     "sources": {
+      "rules": [
+       "https://www.tradeday.com/rules-and-fees",
+       "https://tradeday.freshdesk.com/support/solutions/articles/103000008847",
+       "https://tradeday.freshdesk.com/support/solutions/articles/103000008849",
+       "https://tradeday.freshdesk.com/support/solutions/articles/103000008855"
+      ],
+      "fees": [
+       "https://www.tradeday.com",
+       "https://tradeday.freshdesk.com/support/solutions/articles/103000304248"
+      ],
+      "payout": [
+       "https://www.tradeday.com/rules-and-fees",
+       "https://tradeday.freshdesk.com/support/solutions/articles/103000335937",
+       "https://tradeday.freshdesk.com/support/solutions/articles/103000405228",
+       "https://tradeday.freshdesk.com/support/solutions/articles/103000353468"
+      ]
+     },
+     "flags": [
+      "Price: homepage today shows $124 as the list price, a help article of Sept 1, 2026 shows $120; the homepage figure is used."
+     ],
+     "ready": true,
+     "notes": "No resets: a new account is bought instead. Split goes by where the profit sits: the part of a payout above $4,000 of current profit pays 80%, the part below pays 50%. No cap, no buffer, no consistency on the funded account."
+    },
+    {
+     "id": "tradeday-quick-pay-eod-50k",
+     "plan": "Quick Pay EOD",
+     "size": 50000,
+     "kind": "evaluation",
+     "steps": [
+      {
+       "target": 3000,
+       "min_days": 5,
+       "consistency": 0.3,
+       "consistency_basis": "share of total profit so far",
+       "max_calendar_days": null
+      }
+     ],
+     "loss": {
+      "amount": 2000,
+      "type": "eod",
+      "locks_at": 0,
+      "counts_open_losses": true
+     },
+     "daily_loss": null,
+     "max_contracts": {
+      "nq": 5,
+      "mnq": 50
+     },
+     "fees": {
+      "price": 174,
+      "billing": "once",
+      "activation": 0,
+      "reset": null,
+      "max_resets": null,
+      "price_on_sale": 69
+     },
+     "funded": {
+      "start": "new balance, floor = start minus the loss amount; always intraday trailing, also after an end-of-day evaluation",
+      "loss": {
+       "amount": 2000,
+       "type": "intraday",
+       "locks_at": 0,
+       "counts_open_losses": true
+      },
+      "daily_loss": null,
+      "scaling": null,
+      "payout": {
+       "split": 0.5,
+       "first_tier": null,
+       "min_days": 1,
+       "day_min_profit": null,
+       "consistency": null,
+       "consistency_basis": "",
+       "min": 250,
+       "cap": null,
+       "cap_list": null,
+       "share_of_profit": null,
+       "buffer": 0,
+       "max_payouts": null,
+       "wait_days": null,
+       "floor_after": "a payout does not reset it: the floor is worked out on gross profit (current profit plus past payouts) and keeps trailing until the starting balance",
+       "split_tiers": [
+        {
+         "profit_below": 4000,
+         "split": 0.5
+        },
+        {
+         "profit_below": null,
+         "split": 0.8
+        }
+       ]
+      },
+      "ends": "at $10,000 gross profit the account stops at 16:30 CT and normally moves to live (90/10)",
+      "ends_at_gross_profit": 10000
+     },
+     "sources": {
+      "rules": [
+       "https://www.tradeday.com/rules-and-fees",
+       "https://tradeday.freshdesk.com/support/solutions/articles/103000008847",
+       "https://tradeday.freshdesk.com/support/solutions/articles/103000008849",
+       "https://tradeday.freshdesk.com/support/solutions/articles/103000008855"
+      ],
+      "fees": [
+       "https://www.tradeday.com",
+       "https://tradeday.freshdesk.com/support/solutions/articles/103000304248"
+      ],
+      "payout": [
+       "https://www.tradeday.com/rules-and-fees",
+       "https://tradeday.freshdesk.com/support/solutions/articles/103000335937",
+       "https://tradeday.freshdesk.com/support/solutions/articles/103000405228",
+       "https://tradeday.freshdesk.com/support/solutions/articles/103000353468"
+      ]
+     },
+     "flags": [
+      "Price: homepage today shows $174 as the list price, a help article of Sept 1, 2026 shows $175; the homepage figure is used."
+     ],
+     "ready": true,
+     "notes": "No resets: a new account is bought instead. Split goes by where the profit sits: the part of a payout above $4,000 of current profit pays 80%, the part below pays 50%. No cap, no buffer, no consistency on the funded account."
+    },
+    {
+     "id": "tradeday-quick-pay-eod-100k",
+     "plan": "Quick Pay EOD",
+     "size": 100000,
+     "kind": "evaluation",
+     "steps": [
+      {
+       "target": 6000,
+       "min_days": 5,
+       "consistency": 0.3,
+       "consistency_basis": "share of total profit so far",
+       "max_calendar_days": null
+      }
+     ],
+     "loss": {
+      "amount": 3000,
+      "type": "eod",
+      "locks_at": 0,
+      "counts_open_losses": true
+     },
+     "daily_loss": null,
+     "max_contracts": {
+      "nq": 10,
+      "mnq": 50
+     },
+     "fees": {
+      "price": 298,
+      "billing": "once",
+      "activation": 0,
+      "reset": null,
+      "max_resets": null,
+      "price_on_sale": 119
+     },
+     "funded": {
+      "start": "new balance, floor = start minus the loss amount; always intraday trailing, also after an end-of-day evaluation",
+      "loss": {
+       "amount": 3000,
+       "type": "intraday",
+       "locks_at": 0,
+       "counts_open_losses": true
+      },
+      "daily_loss": null,
+      "scaling": null,
+      "payout": {
+       "split": 0.5,
+       "first_tier": null,
+       "min_days": 1,
+       "day_min_profit": null,
+       "consistency": null,
+       "consistency_basis": "",
+       "min": 250,
+       "cap": null,
+       "cap_list": null,
+       "share_of_profit": null,
+       "buffer": 0,
+       "max_payouts": null,
+       "wait_days": null,
+       "floor_after": "a payout does not reset it: the floor is worked out on gross profit (current profit plus past payouts) and keeps trailing until the starting balance",
+       "split_tiers": [
+        {
+         "profit_below": 4000,
+         "split": 0.5
+        },
+        {
+         "profit_below": null,
+         "split": 0.8
+        }
+       ]
+      },
+      "ends": "at $10,000 gross profit the account stops at 16:30 CT and normally moves to live (90/10)",
+      "ends_at_gross_profit": 10000
+     },
+     "sources": {
+      "rules": [
+       "https://www.tradeday.com/rules-and-fees",
+       "https://tradeday.freshdesk.com/support/solutions/articles/103000008847",
+       "https://tradeday.freshdesk.com/support/solutions/articles/103000008849",
+       "https://tradeday.freshdesk.com/support/solutions/articles/103000008855"
+      ],
+      "fees": [
+       "https://www.tradeday.com",
+       "https://tradeday.freshdesk.com/support/solutions/articles/103000304248"
+      ],
+      "payout": [
+       "https://www.tradeday.com/rules-and-fees",
+       "https://tradeday.freshdesk.com/support/solutions/articles/103000335937",
+       "https://tradeday.freshdesk.com/support/solutions/articles/103000405228",
+       "https://tradeday.freshdesk.com/support/solutions/articles/103000353468"
+      ]
+     },
+     "flags": [
+      "Price: homepage today shows $298 as the list price, a help article of Sept 1, 2026 shows $285; the homepage figure is used."
+     ],
+     "ready": true,
+     "notes": "No resets: a new account is bought instead. Split goes by where the profit sits: the part of a payout above $4,000 of current profit pays 80%, the part below pays 50%. No cap, no buffer, no consistency on the funded account."
+    },
+    {
+     "id": "tradeday-quick-pay-eod-150k",
+     "plan": "Quick Pay EOD",
+     "size": 150000,
+     "kind": "evaluation",
+     "steps": [
+      {
+       "target": 9000,
+       "min_days": 5,
+       "consistency": 0.3,
+       "consistency_basis": "share of total profit so far",
+       "max_calendar_days": null
+      }
+     ],
+     "loss": {
+      "amount": 4500,
+      "type": "eod",
+      "locks_at": 0,
+      "counts_open_losses": true
+     },
+     "daily_loss": null,
+     "max_contracts": {
+      "nq": 15,
+      "mnq": 50
+     },
+     "fees": {
+      "price": 440,
+      "billing": "once",
+      "activation": 0,
+      "reset": null,
+      "max_resets": null,
+      "price_on_sale": 176
+     },
+     "funded": {
+      "start": "new balance, floor = start minus the loss amount; always intraday trailing, also after an end-of-day evaluation",
+      "loss": {
+       "amount": 4500,
+       "type": "intraday",
+       "locks_at": 0,
+       "counts_open_losses": true
+      },
+      "daily_loss": null,
+      "scaling": null,
+      "payout": {
+       "split": 0.5,
+       "first_tier": null,
+       "min_days": 1,
+       "day_min_profit": null,
+       "consistency": null,
+       "consistency_basis": "",
+       "min": 250,
+       "cap": null,
+       "cap_list": null,
+       "share_of_profit": null,
+       "buffer": 0,
+       "max_payouts": null,
+       "wait_days": null,
+       "floor_after": "a payout does not reset it: the floor is worked out on gross profit (current profit plus past payouts) and keeps trailing until the starting balance",
+       "split_tiers": [
+        {
+         "profit_below": 4000,
+         "split": 0.5
+        },
+        {
+         "profit_below": null,
+         "split": 0.8
+        }
+       ]
+      },
+      "ends": "at $10,000 gross profit the account stops at 16:30 CT and normally moves to live (90/10)",
+      "ends_at_gross_profit": 10000
+     },
+     "sources": {
+      "rules": [
+       "https://www.tradeday.com/rules-and-fees",
+       "https://tradeday.freshdesk.com/support/solutions/articles/103000008847",
+       "https://tradeday.freshdesk.com/support/solutions/articles/103000008849",
+       "https://tradeday.freshdesk.com/support/solutions/articles/103000008855"
+      ],
+      "fees": [
+       "https://www.tradeday.com",
+       "https://tradeday.freshdesk.com/support/solutions/articles/103000304248"
+      ],
+      "payout": [
+       "https://www.tradeday.com/rules-and-fees",
+       "https://tradeday.freshdesk.com/support/solutions/articles/103000335937",
+       "https://tradeday.freshdesk.com/support/solutions/articles/103000405228",
+       "https://tradeday.freshdesk.com/support/solutions/articles/103000353468"
+      ]
+     },
+     "flags": [
+      "Price: homepage today shows $440 as the list price, a help article of Sept 1, 2026 shows $395; the homepage figure is used."
+     ],
+     "ready": true,
+     "notes": "No resets: a new account is bought instead. Split goes by where the profit sits: the part of a payout above $4,000 of current profit pays 80%, the part below pays 50%. No cap, no buffer, no consistency on the funded account."
+    },
+    {
+     "id": "tradeday-fast-pass-eod-25k",
+     "plan": "Fast Pass EOD",
+     "size": 25000,
+     "kind": "evaluation",
+     "steps": [
+      {
+       "target": 1500,
+       "min_days": 3,
+       "consistency": 0.45,
+       "consistency_basis": "share of total profit so far",
+       "max_calendar_days": null
+      }
+     ],
+     "loss": {
+      "amount": 1000,
+      "type": "eod",
+      "locks_at": 0,
+      "counts_open_losses": true
+     },
+     "daily_loss": null,
+     "max_contracts": {
+      "nq": 2,
+      "mnq": 20
+     },
+     "fees": {
+      "price": 173,
+      "billing": "once",
+      "activation": 0,
+      "reset": null,
+      "max_resets": null,
+      "price_on_sale": 69
+     },
+     "funded": {
+      "start": "new balance, floor = start minus the loss amount",
+      "loss": {
+       "amount": 1000,
+       "type": "eod",
+       "locks_at": 0,
+       "counts_open_losses": true
+      },
+      "daily_loss": null,
+      "scaling": [
+       {
+        "below_profit": 2000,
+        "nq": 1,
+        "mnq": 10
+       },
+       {
+        "below_profit": null,
+        "nq": 2,
+        "mnq": 20
+       }
+      ],
+      "payout": {
+       "split": 0.8,
+       "first_tier": null,
+       "min_days": 5,
+       "day_min_profit": 100,
+       "consistency": 0.45,
+       "consistency_basis": "best day / gross profit",
+       "min": 250,
+       "cap": 750,
+       "cap_list": null,
+       "share_of_profit": 0.5,
+       "buffer": 0,
+       "max_payouts": null,
+       "wait_days": null,
+       "floor_after": "first payout moves the floor to the starting balance, where it stays"
+      },
+      "ends": "moved to live at the latest at the 5th payout request"
+     },
+     "sources": {
+      "rules": [
+       "https://www.tradeday.com/rules-and-fees",
+       "https://tradeday.freshdesk.com/support/solutions/articles/103000008847",
+       "https://tradeday.freshdesk.com/support/solutions/articles/103000008849",
+       "https://tradeday.freshdesk.com/support/solutions/articles/103000008855"
+      ],
+      "fees": [
+       "https://www.tradeday.com",
+       "https://tradeday.freshdesk.com/support/solutions/articles/103000304248"
+      ],
+      "payout": [
+       "https://www.tradeday.com/rules-and-fees",
+       "https://tradeday.freshdesk.com/support/solutions/articles/103000404096",
+       "https://tradeday.freshdesk.com/support/solutions/articles/103000250682"
+      ]
+     },
+     "flags": [
+      "Price: homepage today shows $173 as the list price, a help article of Sept 1, 2026 shows $130; the homepage figure is used."
+     ],
+     "ready": true,
+     "notes": "No resets: a new account is bought instead. Contracts on the funded account grow by one mini per $2,000 of end-of-day profit."
+    },
+    {
+     "id": "tradeday-fast-pass-eod-50k",
+     "plan": "Fast Pass EOD",
+     "size": 50000,
+     "kind": "evaluation",
+     "steps": [
+      {
+       "target": 3000,
+       "min_days": 3,
+       "consistency": 0.45,
+       "consistency_basis": "share of total profit so far",
+       "max_calendar_days": null
+      }
+     ],
+     "loss": {
+      "amount": 2000,
+      "type": "eod",
+      "locks_at": 0,
+      "counts_open_losses": true
+     },
+     "daily_loss": null,
+     "max_contracts": {
+      "nq": 5,
+      "mnq": 50
+     },
+     "fees": {
+      "price": 248,
+      "billing": "once",
+      "activation": 0,
+      "reset": null,
+      "max_resets": null,
+      "price_on_sale": 99
+     },
+     "funded": {
+      "start": "new balance, floor = start minus the loss amount",
+      "loss": {
+       "amount": 2000,
+       "type": "eod",
+       "locks_at": 0,
+       "counts_open_losses": true
+      },
+      "daily_loss": null,
+      "scaling": [
+       {
+        "below_profit": 2000,
+        "nq": 2,
+        "mnq": 20
+       },
+       {
+        "below_profit": 4000,
+        "nq": 3,
+        "mnq": 30
+       },
+       {
+        "below_profit": 6000,
+        "nq": 4,
+        "mnq": 40
+       },
+       {
+        "below_profit": null,
+        "nq": 5,
+        "mnq": 50
+       }
+      ],
+      "payout": {
+       "split": 0.8,
+       "first_tier": null,
+       "min_days": 5,
+       "day_min_profit": 150,
+       "consistency": 0.45,
+       "consistency_basis": "best day / gross profit",
+       "min": 250,
+       "cap": 1500,
+       "cap_list": null,
+       "share_of_profit": 0.5,
+       "buffer": 0,
+       "max_payouts": null,
+       "wait_days": null,
+       "floor_after": "first payout moves the floor to the starting balance, where it stays"
+      },
+      "ends": "moved to live at the latest at the 5th payout request"
+     },
+     "sources": {
+      "rules": [
+       "https://www.tradeday.com/rules-and-fees",
+       "https://tradeday.freshdesk.com/support/solutions/articles/103000008847",
+       "https://tradeday.freshdesk.com/support/solutions/articles/103000008849",
+       "https://tradeday.freshdesk.com/support/solutions/articles/103000008855"
+      ],
+      "fees": [
+       "https://www.tradeday.com",
+       "https://tradeday.freshdesk.com/support/solutions/articles/103000304248"
+      ],
+      "payout": [
+       "https://www.tradeday.com/rules-and-fees",
+       "https://tradeday.freshdesk.com/support/solutions/articles/103000404096",
+       "https://tradeday.freshdesk.com/support/solutions/articles/103000250682"
+      ]
+     },
+     "flags": [
+      "Price: homepage today shows $248 as the list price, a help article of Sept 1, 2026 shows $180; the homepage figure is used."
+     ],
+     "ready": true,
+     "notes": "No resets: a new account is bought instead. Contracts on the funded account grow by one mini per $2,000 of end-of-day profit."
+    },
+    {
+     "id": "tradeday-fast-pass-eod-100k",
+     "plan": "Fast Pass EOD",
+     "size": 100000,
+     "kind": "evaluation",
+     "steps": [
+      {
+       "target": 6000,
+       "min_days": 3,
+       "consistency": 0.45,
+       "consistency_basis": "share of total profit so far",
+       "max_calendar_days": null
+      }
+     ],
+     "loss": {
+      "amount": 3000,
+      "type": "eod",
+      "locks_at": 0,
+      "counts_open_losses": true
+     },
+     "daily_loss": null,
+     "max_contracts": {
+      "nq": 10,
+      "mnq": 50
+     },
+     "fees": {
+      "price": 498,
+      "billing": "once",
+      "activation": 0,
+      "reset": null,
+      "max_resets": null,
+      "price_on_sale": 199
+     },
+     "funded": {
+      "start": "new balance, floor = start minus the loss amount",
+      "loss": {
+       "amount": 3000,
+       "type": "eod",
+       "locks_at": 0,
+       "counts_open_losses": true
+      },
+      "daily_loss": null,
+      "scaling": [
+       {
+        "below_profit": 2000,
+        "nq": 3,
+        "mnq": 30
+       },
+       {
+        "below_profit": 4000,
+        "nq": 4,
+        "mnq": 40
+       },
+       {
+        "below_profit": 6000,
+        "nq": 5,
+        "mnq": 50
+       },
+       {
+        "below_profit": 8000,
+        "nq": 6,
+        "mnq": 50
+       },
+       {
+        "below_profit": 10000,
+        "nq": 7,
+        "mnq": 50
+       },
+       {
+        "below_profit": 12000,
+        "nq": 8,
+        "mnq": 50
+       },
+       {
+        "below_profit": 14000,
+        "nq": 9,
+        "mnq": 50
+       },
+       {
+        "below_profit": null,
+        "nq": 10,
+        "mnq": 50
+       }
+      ],
+      "payout": {
+       "split": 0.8,
+       "first_tier": null,
+       "min_days": 5,
+       "day_min_profit": 200,
+       "consistency": 0.45,
+       "consistency_basis": "best day / gross profit",
+       "min": 250,
+       "cap": 1875,
+       "cap_list": null,
+       "share_of_profit": 0.5,
+       "buffer": 0,
+       "max_payouts": null,
+       "wait_days": null,
+       "floor_after": "first payout moves the floor to the starting balance, where it stays"
+      },
+      "ends": "moved to live at the latest at the 5th payout request"
+     },
+     "sources": {
+      "rules": [
+       "https://www.tradeday.com/rules-and-fees",
+       "https://tradeday.freshdesk.com/support/solutions/articles/103000008847",
+       "https://tradeday.freshdesk.com/support/solutions/articles/103000008849",
+       "https://tradeday.freshdesk.com/support/solutions/articles/103000008855"
+      ],
+      "fees": [
+       "https://www.tradeday.com",
+       "https://tradeday.freshdesk.com/support/solutions/articles/103000304248"
+      ],
+      "payout": [
+       "https://www.tradeday.com/rules-and-fees",
+       "https://tradeday.freshdesk.com/support/solutions/articles/103000404096",
+       "https://tradeday.freshdesk.com/support/solutions/articles/103000250682"
+      ]
+     },
+     "flags": [
+      "Price: homepage today shows $498 as the list price, a help article of Sept 1, 2026 shows $320; the homepage figure is used."
+     ],
+     "ready": true,
+     "notes": "No resets: a new account is bought instead. Contracts on the funded account grow by one mini per $2,000 of end-of-day profit."
+    },
+    {
+     "id": "tradeday-fast-pass-eod-150k",
+     "plan": "Fast Pass EOD",
+     "size": 150000,
+     "kind": "evaluation",
+     "steps": [
+      {
+       "target": 9000,
+       "min_days": 3,
+       "consistency": 0.45,
+       "consistency_basis": "share of total profit so far",
+       "max_calendar_days": null
+      }
+     ],
+     "loss": {
+      "amount": 4500,
+      "type": "eod",
+      "locks_at": 0,
+      "counts_open_losses": true
+     },
+     "daily_loss": null,
+     "max_contracts": {
+      "nq": 15,
+      "mnq": 50
+     },
+     "fees": {
+      "price": 725,
+      "billing": "once",
+      "activation": 0,
+      "reset": null,
+      "max_resets": null,
+      "price_on_sale": 290
+     },
+     "funded": {
+      "start": "new balance, floor = start minus the loss amount",
+      "loss": {
+       "amount": 4500,
+       "type": "eod",
+       "locks_at": 0,
+       "counts_open_losses": true
+      },
+      "daily_loss": null,
+      "scaling": [
+       {
+        "below_profit": 2000,
+        "nq": 4,
+        "mnq": 40
+       },
+       {
+        "below_profit": 4000,
+        "nq": 5,
+        "mnq": 50
+       },
+       {
+        "below_profit": 6000,
+        "nq": 6,
+        "mnq": 50
+       },
+       {
+        "below_profit": 8000,
+        "nq": 7,
+        "mnq": 50
+       },
+       {
+        "below_profit": 10000,
+        "nq": 8,
+        "mnq": 50
+       },
+       {
+        "below_profit": 12000,
+        "nq": 9,
+        "mnq": 50
+       },
+       {
+        "below_profit": 14000,
+        "nq": 10,
+        "mnq": 50
+       },
+       {
+        "below_profit": 16000,
+        "nq": 11,
+        "mnq": 50
+       },
+       {
+        "below_profit": 18000,
+        "nq": 12,
+        "mnq": 50
+       },
+       {
+        "below_profit": 20000,
+        "nq": 13,
+        "mnq": 50
+       },
+       {
+        "below_profit": 22000,
+        "nq": 14,
+        "mnq": 50
+       },
+       {
+        "below_profit": null,
+        "nq": 15,
+        "mnq": 50
+       }
+      ],
+      "payout": {
+       "split": 0.8,
+       "first_tier": null,
+       "min_days": 5,
+       "day_min_profit": 250,
+       "consistency": 0.45,
+       "consistency_basis": "best day / gross profit",
+       "min": 250,
+       "cap": 2250,
+       "cap_list": null,
+       "share_of_profit": 0.5,
+       "buffer": 0,
+       "max_payouts": null,
+       "wait_days": null,
+       "floor_after": "first payout moves the floor to the starting balance, where it stays"
+      },
+      "ends": "moved to live at the latest at the 5th payout request"
+     },
+     "sources": {
+      "rules": [
+       "https://www.tradeday.com/rules-and-fees",
+       "https://tradeday.freshdesk.com/support/solutions/articles/103000008847",
+       "https://tradeday.freshdesk.com/support/solutions/articles/103000008849",
+       "https://tradeday.freshdesk.com/support/solutions/articles/103000008855"
+      ],
+      "fees": [
+       "https://www.tradeday.com",
+       "https://tradeday.freshdesk.com/support/solutions/articles/103000304248"
+      ],
+      "payout": [
+       "https://www.tradeday.com/rules-and-fees",
+       "https://tradeday.freshdesk.com/support/solutions/articles/103000404096",
+       "https://tradeday.freshdesk.com/support/solutions/articles/103000250682"
+      ]
+     },
+     "flags": [
+      "Price: homepage today shows $725 as the list price, a help article of Sept 1, 2026 shows $480; the homepage figure is used."
+     ],
+     "ready": true,
+     "notes": "No resets: a new account is bought instead. Contracts on the funded account grow by one mini per $2,000 of end-of-day profit."
+    }
+   ]
+  }
+ ]
+}

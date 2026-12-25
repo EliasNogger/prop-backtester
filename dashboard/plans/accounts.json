@@ -1,0 +1,596 @@
+{
+ "checked": "2026-12-24",
+ "firms": {
+  "Topstep": {
+   "evaluations": null,
+   "funded": 5,
+   "by_plan": {
+    "Trading Combine 50K, Standard price, standard payouts": {
+     "evaluations": null,
+     "funded": 5
+    },
+    "Trading Combine 50K, Standard price, consistency payouts": {
+     "evaluations": null,
+     "funded": 5
+    },
+    "Trading Combine 50K, Standard price, with daily loss limit, standard payouts": {
+     "evaluations": null,
+     "funded": 5
+    },
+    "Trading Combine 50K, Standard price, with daily loss limit, consistency payouts": {
+     "evaluations": null,
+     "funded": 5
+    },
+    "Trading Combine 50K, No Activation Fee price, standard payouts": {
+     "evaluations": null,
+     "funded": 5
+    },
+    "Trading Combine 50K, No Activation Fee price, consistency payouts": {
+     "evaluations": null,
+     "funded": 5
+    },
+    "Trading Combine 50K, No Activation Fee price, with daily loss limit, standard payouts": {
+     "evaluations": null,
+     "funded": 5
+    },
+    "Trading Combine 50K, No Activation Fee price, with daily loss limit, consistency payouts": {
+     "evaluations": null,
+     "funded": 5
+    },
+    "Trading Combine 100K, Standard price, standard payouts": {
+     "evaluations": null,
+     "funded": 5
+    },
+    "Trading Combine 100K, Standard price, consistency payouts": {
+     "evaluations": null,
+     "funded": 5
+    },
+    "Trading Combine 100K, Standard price, with daily loss limit, standard payouts": {
+     "evaluations": null,
+     "funded": 5
+    },
+    "Trading Combine 100K, Standard price, with daily loss limit, consistency payouts": {
+     "evaluations": null,
+     "funded": 5
+    },
+    "Trading Combine 100K, No Activation Fee price, standard payouts": {
+     "evaluations": null,
+     "funded": 5
+    },
+    "Trading Combine 100K, No Activation Fee price, consistency payouts": {
+     "evaluations": null,
+     "funded": 5
+    },
+    "Trading Combine 100K, No Activation Fee price, with daily loss limit, standard payouts": {
+     "evaluations": null,
+     "funded": 5
+    },
+    "Trading Combine 100K, No Activation Fee price, with daily loss limit, consistency payouts": {
+     "evaluations": null,
+     "funded": 5
+    },
+    "Trading Combine 150K, Standard price, standard payouts": {
+     "evaluations": null,
+     "funded": 5
+    },
+    "Trading Combine 150K, Standard price, consistency payouts": {
+     "evaluations": null,
+     "funded": 5
+    },
+    "Trading Combine 150K, Standard price, with daily loss limit, standard payouts": {
+     "evaluations": null,
+     "funded": 5
+    },
+    "Trading Combine 150K, Standard price, with daily loss limit, consistency payouts": {
+     "evaluations": null,
+     "funded": 5
+    },
+    "Trading Combine 150K, No Activation Fee price, standard payouts": {
+     "evaluations": null,
+     "funded": 5
+    },
+    "Trading Combine 150K, No Activation Fee price, consistency payouts": {
+     "evaluations": null,
+     "funded": 5
+    },
+    "Trading Combine 150K, No Activation Fee price, with daily loss limit, standard payouts": {
+     "evaluations": null,
+     "funded": 5
+    },
+    "Trading Combine 150K, No Activation Fee price, with daily loss limit, consistency payouts": {
+     "evaluations": null,
+     "funded": 5
+    },
+    "Labs Static Combine 25K (drop #001), standard payouts": {
+     "evaluations": null,
+     "funded": 5
+    },
+    "Labs Static Combine 25K (drop #001), consistency payouts": {
+     "evaluations": null,
+     "funded": 5
+    },
+    "Labs Static Combine 50K (drop #006), standard payouts": {
+     "evaluations": null,
+     "funded": 5
+    },
+    "Labs Static Combine 50K (drop #006), consistency payouts": {
+     "evaluations": null,
+     "funded": 5
+    },
+    "Labs Static Combine 100K (drop #012), standard payouts": {
+     "evaluations": null,
+     "funded": 5
+    },
+    "Labs Static Combine 100K (drop #012), consistency payouts": {
+     "evaluations": null,
+     "funded": 5
+    },
+    "Labs Static Combine 150K (drop #013), standard payouts": {
+     "evaluations": null,
+     "funded": 5
+    },
+    "Labs Static Combine 150K (drop #013), consistency payouts": {
+     "evaluations": null,
+     "funded": 5
+    },
+    "Labs Freedom Combine 250K (drop #002)": {
+     "evaluations": null,
+     "funded": 5
+    },
+    "Labs Best Trading Combine 5K (drop #014)": {
+     "evaluations": null,
+     "funded": 5
+    },
+    "Labs Best Trading Combine 10K (drop #014)": {
+     "evaluations": null,
+     "funded": 5
+    },
+    "Labs Best Trading Combine 20K (drop #014)": {
+     "evaluations": null,
+     "funded": 5
+    },
+    "Labs Best Trading Combine 25K (drop #014)": {
+     "evaluations": null,
+     "funded": 5
+    },
+    "Labs Best Trading Combine 50K (drop #014)": {
+     "evaluations": null,
+     "funded": 5
+    },
+    "Labs Daily Payouts+ 50K EOD (drop #010)": {
+     "evaluations": 5,
+     "funded": 5
+    },
+    "Labs Daily Payouts+ 50K Static (drop #011)": {
+     "evaluations": 5,
+     "funded": 5
+    },
+    "Starter Challenge ($100)": {
+     "evaluations": null,
+     "funded": 5
+    },
+    "$500 Challenge": {
+     "evaluations": null,
+     "funded": 5
+    },
+    "$1.5K Challenge": {
+     "evaluations": null,
+     "funded": 5
+    },
+    "$3K Challenge": {
+     "evaluations": null,
+     "funded": 5
+    },
+    "$6K Challenge": {
+     "evaluations": 5,
+     "funded": 5
+    },
+    "$9K Challenge": {
+     "evaluations": null,
+     "funded": 5
+    }
+   },
+   "copy": true,
+   "hedge": "forbidden",
+   "notes": [
+    "No cap on how many Trading Combines can be active and traded at once.",
+    "At most 5 active Express Funded Accounts, standard and Labs together. A further pass waits on hold. Shoulder Tap holders: 1. The older Focused Trader Program also allows only 1.",
+    "New Combines per calendar month, from Dec 16, 2026: 20 with a daily loss limit, 5 without. Labs Static and Freedom Combines: 5 of each per month. Best Trading Combine: 10 per size per month. Resets: 2 per account per day.",
+    "Challenges: up to 20 of each type per month (5 in some regions). Labs page also gives: $1.5K 5 per month, $6K 5 ever, Daily Payouts+ Combine 5 ever across both versions; at most 5 active Challenges in the payout round, no limit in the challenge round.",
+    "In by_plan, 'funded' for a Challenge is the payout-round limit, not Express accounts. The 5 for $6K and Daily Payouts+ is a lifetime purchase limit.",
+    "Trade copier allowed on Combine, Express Funded and Challenge accounts, not on Live Funded. Express Funded page: up to $750K buying power with a copier.",
+    "Opposite positions across accounts in the same or correlated instruments are forbidden, even briefly. Tracked per trader."
+   ],
+   "sources": [
+    "https://help.topstep.com/en/articles/10370307-is-there-a-limit-to-the-number-of-accounts-i-can-purchase",
+    "https://help.topstep.com/en/articles/8284215-express-funded-account-parameters",
+    "https://help.topstep.com/en/articles/15520357-topstep-labs",
+    "https://help.topstep.com/en/articles/13747047-understanding-hedging"
+   ],
+   "first_hand": true
+  },
+  "Lucid": {
+   "evaluations": 10,
+   "funded": 5,
+   "by_plan": {
+    "LucidPro with daily loss limit": {
+     "evaluations": 10,
+     "funded": 5
+    },
+    "LucidPro without daily loss limit": {
+     "evaluations": 10,
+     "funded": 5
+    },
+    "LucidFlex with daily loss limit, 40% consistency": {
+     "evaluations": 10,
+     "funded": 5
+    },
+    "LucidFlex with daily loss limit, 50% consistency": {
+     "evaluations": 10,
+     "funded": 5
+    },
+    "LucidFlex without daily loss limit, 40% consistency": {
+     "evaluations": 10,
+     "funded": 5
+    },
+    "LucidFlex without daily loss limit, 50% consistency": {
+     "evaluations": 10,
+     "funded": 5
+    },
+    "LucidDaily, evaluation intraday, funded intraday, daily loss limit, 40% consistency": {
+     "evaluations": 10,
+     "funded": 5
+    },
+    "LucidDaily, evaluation intraday, funded intraday, daily loss limit, 50% consistency": {
+     "evaluations": 10,
+     "funded": 5
+    },
+    "LucidDaily, evaluation intraday, funded intraday, no daily loss limit, 40% consistency": {
+     "evaluations": 10,
+     "funded": 5
+    },
+    "LucidDaily, evaluation intraday, funded intraday, no daily loss limit, 50% consistency": {
+     "evaluations": 10,
+     "funded": 5
+    },
+    "LucidDaily, evaluation eod, funded intraday, daily loss limit, 40% consistency": {
+     "evaluations": 10,
+     "funded": 5
+    },
+    "LucidDaily, evaluation eod, funded intraday, daily loss limit, 50% consistency": {
+     "evaluations": 10,
+     "funded": 5
+    },
+    "LucidDaily, evaluation eod, funded intraday, no daily loss limit, 40% consistency": {
+     "evaluations": 10,
+     "funded": 5
+    },
+    "LucidDaily, evaluation eod, funded intraday, no daily loss limit, 50% consistency": {
+     "evaluations": 10,
+     "funded": 5
+    },
+    "LucidDaily, evaluation eod, funded eod, daily loss limit, 30% consistency": {
+     "evaluations": 10,
+     "funded": 5
+    },
+    "LucidDaily, evaluation eod, funded eod, daily loss limit, 40% consistency": {
+     "evaluations": 10,
+     "funded": 5
+    },
+    "LucidDaily, evaluation eod, funded eod, no daily loss limit, 30% consistency": {
+     "evaluations": 10,
+     "funded": 5
+    },
+    "LucidDaily, evaluation eod, funded eod, no daily loss limit, 40% consistency": {
+     "evaluations": 10,
+     "funded": 5
+    },
+    "LucidDirect": {
+     "evaluations": 10,
+     "funded": 5
+    }
+   },
+   "copy": true,
+   "hedge": "forbidden",
+   "notes": [
+    "Per household: at most 10 evaluations, and 10 accounts in total counting evaluations and funded together.",
+    "At most 5 funded accounts per household, all account types combined. LucidLive: 5 at most.",
+    "Trade copiers are permitted. Hedging is forbidden across own accounts, other users and other firms, including correlated contracts in separate accounts, and mini against micro in separate accounts.",
+    "No monthly purchase limit for evaluations was found."
+   ],
+   "sources": [
+    "https://support.lucidtrading.com/en/articles/11404617-maximum-number-of-accounts",
+    "https://support.lucidtrading.com/en/articles/11404728-other-trading-activities",
+    "https://support.lucidtrading.com/en/articles/11404734-prohibited-hedging"
+   ],
+   "first_hand": true
+  },
+  "MFFU": {
+   "evaluations": 10,
+   "funded": 5,
+   "by_plan": {
+    "Rapid": {
+     "evaluations": 10,
+     "funded": 5
+    },
+    "Rapid with daily loss limit": {
+     "evaluations": 10,
+     "funded": 5
+    },
+    "Rapid EOD": {
+     "evaluations": 10,
+     "funded": 3
+    },
+    "Rapid EOD with daily loss limit": {
+     "evaluations": 10,
+     "funded": 3
+    },
+    "Builder": {
+     "evaluations": 10,
+     "funded": 1
+    },
+    "Builder with 1,500 max loss": {
+     "evaluations": 10,
+     "funded": 1
+    },
+    "Pro": {
+     "evaluations": 10,
+     "funded": 3
+    },
+    "Pro One Day": {
+     "evaluations": 10,
+     "funded": 3
+    },
+    "Signature": {
+     "evaluations": 1,
+     "funded": 1
+    },
+    "Studio Instant #004": {
+     "evaluations": null,
+     "funded": 1
+    },
+    "Studio Instant #005": {
+     "evaluations": null,
+     "funded": 1
+    }
+   },
+   "copy": true,
+   "hedge": "forbidden",
+   "notes": [
+    "At most 10 active evaluation accounts. This figure is second hand: search excerpt of the firm's page that answered 404 when fetched.",
+    "Sim-funded: up to 5 while only 25K and 50K are held. Holding any 100K or 150K lowers the total to 3, all plans together.",
+    "Plan limits: Rapid EOD 3 per size; Builder 25K 2, other Builder sizes 1; Pro 1 per size (50K, 100K, 150K, all at once); Signature 1 account at a time, evaluation or funded; Studio 1 at a time. Per-plan figures other than Pro are largely from search excerpts. Rapid (intraday) shows no own limit, so the general one is used.",
+    "Pro One Day is taken to share the Pro funded limit; not stated separately.",
+    "Flex and Core: no current account limit found (legacy plans).",
+    "Copy trading is allowed on all account types. Copying between traders and hedging of any kind (NQ against MNQ too) are forbidden.",
+    "No monthly purchase limit found. After a Live account closes there is a 21 day wait before buying again."
+   ],
+   "sources": [
+    "https://help.myfundedfutures.com/en/articles/11802636-traders-evaluation-simplified",
+    "https://help.myfundedfutures.com/en/articles/16498635-moving-from-evaluation-to-sim-funded-account",
+    "https://help.myfundedfutures.com/en/articles/17573707-comprehensive-look-into-redesigned-pro-plan",
+    "https://help.myfundedfutures.com/en/articles/10771500-copy-trading-at-myfundedfutures",
+    "https://help.myfundedfutures.com/en/articles/8444599-fair-play-and-prohibited-trading-practices"
+   ],
+   "first_hand": true
+  },
+  "Alpha Futures": {
+   "evaluations": null,
+   "funded": 5,
+   "by_plan": {
+    "Zero": {
+     "evaluations": null,
+     "funded": 5
+    },
+    "Zero without daily limit": {
+     "evaluations": null,
+     "funded": 5
+    },
+    "Standard": {
+     "evaluations": null,
+     "funded": 5
+    },
+    "Standard without funded consistency rule": {
+     "evaluations": null,
+     "funded": 5
+    },
+    "Advanced": {
+     "evaluations": null,
+     "funded": 3
+    },
+    "Direct": {
+     "evaluations": null,
+     "funded": 5
+    },
+    "Static (OPS 003)": {
+     "evaluations": null,
+     "funded": 5
+    },
+    "Alpha Daily (OPS 002)": {
+     "evaluations": null,
+     "funded": 3
+    }
+   },
+   "copy": true,
+   "hedge": "forbidden",
+   "notes": [
+    "Evaluations: the terms say there is no maximum total allocation and several may be held. Collecting excessive evaluations or stored passes ('account stacking') is prohibited, with no number given.",
+    "Qualified accounts: 5 for Zero, Direct and Standard; 3 for Advanced. Standard opened before July 27, 2026: 3. Any active Advanced account limits the user to 3. One person per household.",
+    "The terms also say an active Standard account limits the user to 3, which conflicts with the help page.",
+    "Static and Alpha Daily limits (5 and 3) come from the earlier plan file; the allocation page does not list them.",
+    "Copying is allowed when one person places the trades on their own accounts. The terms mention only copying from an own outside account. Group and reverse trading are forbidden, including NQ against MNQ.",
+    "No monthly purchase limit found."
+   ],
+   "sources": [
+    "https://alpha-futures.com/terms-and-conditions",
+    "https://help.alpha-futures.com/en/articles/9492088-maximum-allocation",
+    "https://help.alpha-futures.com/en/articles/10573989-copy-trading",
+    "https://help.alpha-futures.com/en/articles/9508585-prohibited-trading-practices"
+   ],
+   "first_hand": true
+  },
+  "Take Profit Trader": {
+   "evaluations": null,
+   "funded": 5,
+   "by_plan": {
+    "Intraday": {
+     "evaluations": null,
+     "funded": 5
+    },
+    "Classic": {
+     "evaluations": null,
+     "funded": 5
+    },
+    "EOD": {
+     "evaluations": null,
+     "funded": 5
+    }
+   },
+   "copy": true,
+   "hedge": "forbidden",
+   "notes": [
+    "Second hand: the help centre refused automated access, so this rests on search excerpts of the firm's help and terms pages.",
+    "Test accounts: no limit, may be traded at the same time.",
+    "At most 5 active PRO and PRO+ accounts together. Extra passes wait in a queue.",
+    "At most 10 passed tests can be activated in any 30 days.",
+    "Copying between own accounts is allowed; the earlier research notes only approved copier tools.",
+    "No opposite positions in the same or correlated contracts (ES/MES, NQ/MNQ, YM/MYM) across own accounts."
+   ],
+   "sources": [
+    "https://takeprofittraderhelp.zendesk.com/hc/en-us/articles/15172695563933-Rules-for-Multiple-Accounts",
+    "https://takeprofittraderhelp.zendesk.com/hc/en-us/articles/30331694826909-Rule-6-No-Counter-Positions",
+    "https://takeprofittraderhelp.zendesk.com/hc/en-us/articles/34431176505245-Trade-Copier-Policy",
+    "https://takeprofittrader.com/terms"
+   ],
+   "first_hand": false
+  },
+  "TradeDay": {
+   "evaluations": 10,
+   "funded": 5,
+   "by_plan": {
+    "Quick Pay Intraday": {
+     "evaluations": 10,
+     "funded": 5
+    },
+    "Quick Pay EOD": {
+     "evaluations": 10,
+     "funded": 5
+    },
+    "Fast Pass EOD": {
+     "evaluations": 10,
+     "funded": 5
+    }
+   },
+   "copy": true,
+   "hedge": "forbidden",
+   "notes": [
+    "At most 10 accounts in total at once: up to 10 evaluations, 5 Funded Sim, 5 Funded Live. All with one broker.",
+    "While a Funded Live account is active no new accounts can be bought.",
+    "Copy trading allowed among evaluation and Funded Sim accounts, and among Funded Live accounts, but not between Live and the others.",
+    "Opposite positions in the same product across accounts are forbidden.",
+    "No monthly purchase limit found."
+   ],
+   "sources": [
+    "https://tradeday.freshdesk.com/en/support/solutions/articles/103000354796-multiple-accounts",
+    "https://tradeday.freshdesk.com/en/support/solutions/articles/103000008833-can-i-have-multiple-accounts-can-i-use-copy-trader-",
+    "https://tradeday.freshdesk.com/support/solutions/articles/103000121031"
+   ],
+   "first_hand": true
+  },
+  "FundedNext": {
+   "evaluations": null,
+   "funded": 5,
+   "by_plan": {
+    "Rapid Daily": {
+     "evaluations": null,
+     "funded": 5
+    },
+    "Rapid Pro": {
+     "evaluations": null,
+     "funded": 5
+    },
+    "Rapid Pro with daily-loss add-on": {
+     "evaluations": null,
+     "funded": 5
+    },
+    "Flex": {
+     "evaluations": null,
+     "funded": 5
+    },
+    "Direct": {
+     "evaluations": null,
+     "funded": 5
+    }
+   },
+   "copy": true,
+   "hedge": "forbidden",
+   "notes": [
+    "Challenges: no count limit, but at most $750,000 of challenge allocation at once. Buy as many per month as wanted.",
+    "At most 5 active FundedNext (funded) accounts per user and per household. At most 10 issued per calendar month; further passes wait.",
+    "Copying between own accounts is allowed, also with own accounts at other firms. Signal services and copying others are forbidden.",
+    "Reverse and coordinated hedging are forbidden, also in correlated instruments of the same asset group."
+   ],
+   "sources": [
+    "https://helpfutures.fundednext.com/en/articles/17225812-how-many-accounts-can-i-hold-with-fundednext-futures-and-what-is-the-maximum-allocation-available",
+    "https://helpfutures.fundednext.com/en/articles/14261075",
+    "https://helpfutures.fundednext.com/en/articles/14298337"
+   ],
+   "first_hand": true
+  },
+  "FTMO": {
+   "evaluations": null,
+   "funded": 3,
+   "by_plan": {
+    "Growth": {
+     "evaluations": null,
+     "funded": 3
+    },
+    "Pro": {
+     "evaluations": null,
+     "funded": 3
+    }
+   },
+   "copy": true,
+   "hedge": "forbidden",
+   "notes": [
+    "These are the FTMO Futures rules. Evaluations: the page says there is no limit.",
+    "At most 3 Sim-Funded accounts, Growth and Pro together; also at most 3 Live Funded. No maximum total capital for futures. The $400,000 cap is on the general FTMO page, not futures.",
+    "While a Live Funded account is held, no evaluations or Sim-Funded accounts.",
+    "Copying between own accounts is allowed if each account follows the rules; copying third parties is forbidden.",
+    "Opposite positions across accounts are forbidden, also at other firms and in correlated products. The wording of the Live exception allows them only within a single account."
+   ],
+   "sources": [
+    "https://ftmo.com/en/futures/faq/ftr-how-many-accounts-can-i-have/",
+    "https://ftmo.com/en/futures/forbidden-trading-practices/",
+    "https://ftmo.com/en/faq/how-many-accounts-can-i-have/"
+   ],
+   "first_hand": true
+  },
+  "Vest": {
+   "evaluations": 100,
+   "funded": 10,
+   "by_plan": {
+    "Instant": {
+     "evaluations": null,
+     "funded": 10
+    }
+   },
+   "copy": true,
+   "hedge": "allowed",
+   "notes": [
+    "Docs overview: at most 10 Funded Phase accounts per user, Instant and passed evaluations together; at most 100 evaluation accounts.",
+    "Search excerpt of the Prop Trading Terms words it as 10 Instant Funded Accounts, which may mean a separate limit; the stricter shared reading is used.",
+    "Trading across own accounts is allowed and the site has a built-in copy mode for up to 10 accounts per order, all of one type. API trading is not available, so outside copiers that need it do not work.",
+    "Hedging is second hand (search excerpt of the terms page, which did not render when fetched): offsetting positions across own accounts are allowed, but not hedging that exploits the program or shifts losses to Vest.",
+    "Orders that fill against your own orders on any of your accounts lead to a ban.",
+    "No monthly purchase limit found."
+   ],
+   "sources": [
+    "https://docs.vestmarkets.com/vest-capital/overview",
+    "https://docs.vestmarkets.com/trading/multi-account-trading",
+    "https://next.vestmarkets.com/prop-terms-of-service"
+   ],
+   "first_hand": false
+  }
+ }
+}

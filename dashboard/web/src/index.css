@@ -1,0 +1,44 @@
+@import "tailwindcss";
+@import "@fontsource-variable/geist";
+@import "@fontsource-variable/geist-mono";
+
+/* Layered greys (after Radix Colors gray, MIT). 950 page, 900 panel, 800 rule or hover, 700 field border, 600 graph axis, 500 and 400 second text, 100 text. */
+@theme {
+  --font-sans: 'Geist Variable', 'Segoe UI', system-ui, sans-serif;
+  --font-mono: 'Geist Mono Variable', ui-monospace, Consolas, monospace;
+  --text-xs: 0.75rem; --text-xs--line-height: 1.125rem; --text-sm: 0.8125rem; --text-sm--line-height: 1.25rem; --text-base: 0.9375rem; --text-base--line-height: 1.375rem;
+  --color-neutral-50: #fafafa; --color-neutral-100: #eeeeee; --color-neutral-200: #dedede; --color-neutral-300: #cccccc; --color-neutral-400: #b4b4b4;
+  --color-neutral-500: #999999; --color-neutral-600: #666666; --color-neutral-700: #3d3d3d; --color-neutral-800: #2a2a2a; --color-neutral-900: #1b1b1b; --color-neutral-950: #121212;
+  --color-emerald-300: #5fd39a; --color-red-300: #f28b82; --color-red-200: #f6b0aa; --color-red-900: #5a2624; --color-red-950: #2a1514;
+}
+:root {
+  --up: #3fcf7f; --down: #ef6a60; --surface: var(--color-neutral-900); --rail: #171717; color-scheme: dark; background: var(--color-neutral-950);
+  /* names the chart page and the calculation page read */
+  --bg-surface: #1b1b1b; --bg-subtle: #222222; --bg-sunken: #121212; --border: #3d3d3d; --border-subtle: #272727; --text-primary: #eeeeee; --text-secondary: #cccccc; --text-muted: #b4b4b4; --chart-zero: #666666; --bg-active: #eeeeee; --text-on-active: #121212;
+}
+:root[data-theme='light'] {
+  --color-neutral-50: #0c0c0c; --color-neutral-100: #1a1a1a; --color-neutral-200: #262626; --color-neutral-300: #3c3c3c; --color-neutral-400: #4f4f4f;
+  --color-neutral-500: #636363; --color-neutral-600: #8d8d8d; --color-neutral-700: #c8c8c8; --color-neutral-800: #e2e2e2; --color-neutral-900: #ffffff; --color-neutral-950: #f3f3f3;
+  --color-emerald-300: #14733f; --color-red-300: #b42a22; --color-red-200: #8f1f19; --color-red-900: #e5b3af; --color-red-950: #fbeceb;
+  --up: #18864b; --down: #c4352c; --rail: #fafafa; color-scheme: light;
+  --bg-surface: #ffffff; --bg-subtle: #f0f0f0; --bg-sunken: #f3f3f3; --border: #c8c8c8; --border-subtle: #e6e6e6; --text-primary: #1a1a1a; --text-secondary: #3c3c3c; --text-muted: #4f4f4f; --chart-zero: #8d8d8d; --bg-active: #1a1a1a; --text-on-active: #ffffff;
+}
+/* With a picture behind the page: panels let a little of it through, and second text gets more contrast. */
+:root[data-picture] {
+  --surface: color-mix(in srgb, var(--color-neutral-900) 80%, transparent); --rail: color-mix(in srgb, #171717 88%, transparent);
+  --color-neutral-400: #cacaca; --color-neutral-500: #bababa;
+}
+:root[data-picture][data-theme='light'] { --rail: color-mix(in srgb, #fafafa 88%, transparent); --color-neutral-400: #3c3c3c; --color-neutral-500: #474747; }
+
+body { margin: 0; font-family: var(--font-sans); font-variant-numeric: tabular-nums; -webkit-font-smoothing: antialiased; }
+.surface { background: var(--surface); }
+button, select, summary { cursor: pointer; }
+select { appearance: none; text-overflow: ellipsis; padding-right: 1.5rem !important; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' fill='none' stroke='%238c8c8c' stroke-width='1.5'%3E%3Cpath d='m1 1 4 4 4-4'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 0.5rem center; }
+option, optgroup { background: var(--color-neutral-900); color: var(--color-neutral-100); }
+@layer base { :focus-visible { outline: 2px solid var(--color-neutral-300); outline-offset: 1px; } }
+.recharts-surface:focus, .recharts-wrapper:focus, .recharts-wrapper *:focus { outline: none; }
+* { scrollbar-color: var(--color-neutral-700) transparent; scrollbar-width: thin; }
+
+/* Dragging the edge of the graph: the chart's own page must not take the mouse. */
+body.dragging, body.dragging * { cursor: row-resize !important; user-select: none; }
+body.dragging iframe { pointer-events: none; }

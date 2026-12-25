@@ -1,0 +1,2913 @@
+{
+ "checked": "2026-12-24",
+ "key_notes": {
+  "rules_ready": "every rule that decides pass, fail and payout is known; if ready is false, only a cost is missing",
+  "ready": "rules and costs all known from the firm's own pages; a flag can still name a small conflict between two pages",
+  "scaling": "funded contract limit by profit in the account; below_profit null = from the last level upwards",
+  "qualified_reset": "price to reset a lost funded account: at most 2 times, within 7 days, only if a payout was never reached",
+  "cycle_profit": "cycle_profit_first / cycle_profit_later = profit needed before the first / each later payout",
+  "min": "payout min and cap are amounts taken out of the account; the trader gets the split of that",
+  "max_per_month": "payout requests per month, null = not stated"
+ },
+ "excluded": [
+  {
+   "plan": "Premium",
+   "why": "Older plan, not in the shop's plan list and not in the help centre overviews."
+  },
+  {
+   "plan": "OPS 001 (Direct without consistency rule)",
+   "why": "Marked sold out on the firm's page.",
+   "source": "https://alpha-futures.com/ops-003"
+  }
+ ],
+ "firms": [
+  {
+   "firm": "Alpha Futures",
+   "site": "https://alpha-futures.com/",
+   "automation": {
+    "eval": false,
+    "funded": false,
+    "conditions": "AI, bots and automated trading are banned on all accounts. An indicator that gives signals is allowed if the trader places, watches and manages each trade by hand. Taken in for backtests of the rules, with signals taken by hand.",
+    "source": "https://help.alpha-futures.com/en/articles/9508585-prohibited-trading-practices"
+   },
+   "manual_rules": [
+    "No minimum holding time, but trades under 10 ticks AND under 2 minutes are not allowed as a clear pattern (roughly half of the profit or more).",
+    "No strategies with 100 or more trades a day, by hand or not.",
+    "No full-size all-or-nothing trades, and the daily limit must not serve as the stop loss.",
+    "No opposite positions, also not across accounts or NQ against MNQ.",
+    "No trading the same strategy together with other people. A copier is allowed only between the trader's own accounts, with the trader placing the leader trade by hand.",
+    "No stacks of limit orders at one price and no tight brackets that live off the simulator's lack of slippage."
+   ],
+   "flat_by": "16:20",
+   "overnight": false,
+   "weekend": false,
+   "news": "Evaluations free. Advanced, Static and Alpha Daily also free when funded. Zero, Standard and Direct funded: no order filled within 2 minutes before or after red-folder news.",
+   "commission": "Round turn with exchange and NFA fees: NQ $4.78, MNQ $1.32.",
+   "commission_round_turn": {
+    "nq": 4.78,
+    "mnq": 1.32
+   },
+   "commission_per_side": {
+    "nq": 2.39,
+    "mnq": 0.66
+   },
+   "commission_source": "PDF 'Permitted Products and Fees' linked on https://help.alpha-futures.com/en/articles/9492096-what-and-when-you-can-trade",
+   "notes": "Trading day runs 18:00 to 17:00 New York time, and everything must be closed before 16:20 (the firm closes what is left). All loss limits are checked on open losses too; the floor itself moves only at the end of the day. The daily limit is soft: positions are closed and the account is locked until 18:00, it counts open and closed results and fees. At least one trade every 10 trading days. No trading within 2% of a CME price limit. One person per household. Live accounts start at $0 with a $1,000 / 2,000 / 3,000 / 4,500 loss limit for 25K / 50K / 100K / 150K.",
+   "flags": [
+    "The fee list is titled for the AlphaTrader platform; no separate list was found for TradingView, WealthCharts or Deepchart.",
+    "Not said whether a winning day counts before or after commissions. After is the careful reading."
+   ],
+   "other_sources": [
+    "https://help.alpha-futures.com/en/articles/10573989-copy-trading",
+    "https://help.alpha-futures.com/en/articles/12757982-inactivity-rule",
+    "https://help.alpha-futures.com/en/articles/9806068-price-limit-trading",
+    "https://help.alpha-futures.com/en/articles/9492088-maximum-allocation",
+    "https://help.alpha-futures.com/en/articles/9492068-monthly-subscription"
+   ],
+   "popularity": null,
+   "plans": [
+    {
+     "id": "alpha-zero-25k",
+     "plan": "Zero",
+     "size": 25000,
+     "kind": "evaluation",
+     "steps": [
+      {
+       "target": 1500,
+       "min_days": 1,
+       "consistency": null,
+       "consistency_basis": null,
+       "max_calendar_days": null
+      }
+     ],
+     "loss": {
+      "amount": 1000,
+      "type": "eod",
+      "locks_at": 0,
+      "counts_open_losses": true
+     },
+     "daily_loss": {
+      "amount": 500,
+      "type": "soft"
+     },
+     "max_contracts": {
+      "nq": 1,
+      "mnq": 10
+     },
+     "fees": {
+      "price": 89,
+      "billing": "monthly",
+      "activation": 0,
+      "reset": 79,
+      "max_resets": null,
+      "qualified_reset": 399,
+      "max_qualified_resets": 2
+     },
+     "funded": {
+      "start": "New balance $25,000, floor $24,000",
+      "loss": {
+       "amount": 1000,
+       "type": "eod",
+       "locks_at": 0,
+       "counts_open_losses": true
+      },
+      "daily_loss": {
+       "amount": 500,
+       "type": "soft"
+      },
+      "scaling": null,
+      "payout": {
+       "split": 0.9,
+       "first_tier": null,
+       "min_days": 5,
+       "day_min_profit": 200,
+       "consistency": 0.4,
+       "consistency_basis": "best day as share of the net profit since the last payout request; does not break the account, only blocks the request",
+       "min": 200,
+       "cap": 1000,
+       "cap_list": null,
+       "share_of_profit": 0.5,
+       "buffer": null,
+       "max_payouts": null,
+       "max_per_month": 4,
+       "wait_days": null,
+       "floor_after": "unchanged: a payout lowers the balance only, the floor never goes down and stays at the starting balance once locked"
+      },
+      "ends": "No fixed end. The firm may review or move the trader to a live account after 5 payouts on one account, large payouts over time or outstanding results; all qualified accounts are then closed."
+     },
+     "news": {
+      "evaluation": "no restriction",
+      "funded": "Holding is allowed, but no order may be filled from 2 minutes before to 2 minutes after red-folder events on ForexFactory (USD for NQ). First time: that trade's profit is void, the payout is denied and a warning is given; after that the account is lost."
+     },
+     "max_funded_accounts": 5,
+     "bots_allowed": false,
+     "bots_note": "No bots here: AI, bots and any automated order placing are banned in the evaluation and on the qualified account. Signals are allowed only if every trade is placed, watched and managed by hand. This plan is a backtest of the firm's rules with signals taken by hand.",
+     "bots_source": [
+      "https://help.alpha-futures.com/en/articles/9508585-prohibited-trading-practices",
+      "https://alpha-futures.com/posts/can-you-use-a-trading-bot-on-alpha-futures-2026"
+     ],
+     "manual_rules": [
+      "No minimum holding time, but trades under 10 ticks AND under 2 minutes are not allowed as a clear pattern (roughly half of the profit or more).",
+      "No strategies with 100 or more trades a day, by hand or not.",
+      "No full-size all-or-nothing trades, and the daily limit must not serve as the stop loss.",
+      "No opposite positions, also not across accounts or NQ against MNQ.",
+      "No trading the same strategy together with other people. A copier is allowed only between the trader's own accounts, with the trader placing the leader trade by hand.",
+      "No stacks of limit orders at one price and no tight brackets that live off the simulator's lack of slippage."
+     ],
+     "sources": {
+      "rules": [
+       "https://help.alpha-futures.com/en/articles/11771813-zero-account-overview",
+       "https://alpha-futures.com/product/zero",
+       "https://help.alpha-futures.com/en/articles/9492014-daily-loss-guard",
+       "https://help.alpha-futures.com/en/articles/9492025-scaling-plan",
+       "https://help.alpha-futures.com/en/articles/9491999-maximum-loss-limit-mll",
+       "https://help.alpha-futures.com/en/articles/9492048-consistency-rule",
+       "https://help.alpha-futures.com/en/articles/9492063-news-trading-policy",
+       "https://help.alpha-futures.com/en/articles/9508585-prohibited-trading-practices"
+      ],
+      "fees": [
+       "https://help.alpha-futures.com/en/articles/11771813-zero-account-overview",
+       "https://help.alpha-futures.com/en/articles/9492077-reset",
+       "https://alpha-futures.com/#pricing",
+       "https://alpha-futures.com/api/checkout/v2/accounts/plans/"
+      ],
+      "payout": [
+       "https://help.alpha-futures.com/en/articles/9492051-payout-policy",
+       "https://alpha-futures.com/posts/alpha-futures-payout-rules-2026",
+       "https://help.alpha-futures.com/en/articles/10743344-path-to-live-structure"
+      ]
+     },
+     "notes": "Payment is monthly until the evaluation is passed; a rebill resets a failed account. Payout days need not be in a row. The daily limit can be removed at purchase for $30 per month more (separate entry).",
+     "flags": [
+      "At exactly the consistency limit the help centre allows the payout (day not greater than the limit), the firm's payout article does not (not greater than or equal)."
+     ],
+     "rules_ready": true,
+     "ready": true
+    },
+    {
+     "id": "alpha-zero-50k",
+     "plan": "Zero",
+     "size": 50000,
+     "kind": "evaluation",
+     "steps": [
+      {
+       "target": 3000,
+       "min_days": 1,
+       "consistency": null,
+       "consistency_basis": null,
+       "max_calendar_days": null
+      }
+     ],
+     "loss": {
+      "amount": 2000,
+      "type": "eod",
+      "locks_at": 0,
+      "counts_open_losses": true
+     },
+     "daily_loss": {
+      "amount": 1000,
+      "type": "soft"
+     },
+     "max_contracts": {
+      "nq": 3,
+      "mnq": 30
+     },
+     "fees": {
+      "price": 169,
+      "billing": "monthly",
+      "activation": 0,
+      "reset": 149,
+      "max_resets": null,
+      "qualified_reset": 499,
+      "max_qualified_resets": 2
+     },
+     "funded": {
+      "start": "New balance $50,000, floor $48,000",
+      "loss": {
+       "amount": 2000,
+       "type": "eod",
+       "locks_at": 0,
+       "counts_open_losses": true
+      },
+      "daily_loss": {
+       "amount": 1000,
+       "type": "soft"
+      },
+      "scaling": [
+       {
+        "below_profit": 1500,
+        "nq": 1,
+        "mnq": 10
+       },
+       {
+        "below_profit": 2000,
+        "nq": 2,
+        "mnq": 20
+       },
+       {
+        "below_profit": null,
+        "nq": 3,
+        "mnq": 30
+       }
+      ],
+      "payout": {
+       "split": 0.9,
+       "first_tier": null,
+       "min_days": 5,
+       "day_min_profit": 200,
+       "consistency": 0.4,
+       "consistency_basis": "best day as share of the net profit since the last payout request; does not break the account, only blocks the request",
+       "min": 200,
+       "cap": 1500,
+       "cap_list": null,
+       "share_of_profit": 0.5,
+       "buffer": null,
+       "max_payouts": null,
+       "max_per_month": 4,
+       "wait_days": null,
+       "floor_after": "unchanged: a payout lowers the balance only, the floor never goes down and stays at the starting balance once locked"
+      },
+      "ends": "No fixed end. The firm may review or move the trader to a live account after 5 payouts on one account, large payouts over time or outstanding results; all qualified accounts are then closed."
+     },
+     "news": {
+      "evaluation": "no restriction",
+      "funded": "Holding is allowed, but no order may be filled from 2 minutes before to 2 minutes after red-folder events on ForexFactory (USD for NQ). First time: that trade's profit is void, the payout is denied and a warning is given; after that the account is lost."
+     },
+     "max_funded_accounts": 5,
+     "bots_allowed": false,
+     "bots_note": "No bots here: AI, bots and any automated order placing are banned in the evaluation and on the qualified account. Signals are allowed only if every trade is placed, watched and managed by hand. This plan is a backtest of the firm's rules with signals taken by hand.",
+     "bots_source": [
+      "https://help.alpha-futures.com/en/articles/9508585-prohibited-trading-practices",
+      "https://alpha-futures.com/posts/can-you-use-a-trading-bot-on-alpha-futures-2026"
+     ],
+     "manual_rules": [
+      "No minimum holding time, but trades under 10 ticks AND under 2 minutes are not allowed as a clear pattern (roughly half of the profit or more).",
+      "No strategies with 100 or more trades a day, by hand or not.",
+      "No full-size all-or-nothing trades, and the daily limit must not serve as the stop loss.",
+      "No opposite positions, also not across accounts or NQ against MNQ.",
+      "No trading the same strategy together with other people. A copier is allowed only between the trader's own accounts, with the trader placing the leader trade by hand.",
+      "No stacks of limit orders at one price and no tight brackets that live off the simulator's lack of slippage."
+     ],
+     "sources": {
+      "rules": [
+       "https://help.alpha-futures.com/en/articles/11771813-zero-account-overview",
+       "https://alpha-futures.com/product/zero",
+       "https://help.alpha-futures.com/en/articles/9492014-daily-loss-guard",
+       "https://help.alpha-futures.com/en/articles/9492025-scaling-plan",
+       "https://help.alpha-futures.com/en/articles/9491999-maximum-loss-limit-mll",
+       "https://help.alpha-futures.com/en/articles/9492048-consistency-rule",
+       "https://help.alpha-futures.com/en/articles/9492063-news-trading-policy",
+       "https://help.alpha-futures.com/en/articles/9508585-prohibited-trading-practices"
+      ],
+      "fees": [
+       "https://help.alpha-futures.com/en/articles/11771813-zero-account-overview",
+       "https://help.alpha-futures.com/en/articles/9492077-reset",
+       "https://alpha-futures.com/#pricing",
+       "https://alpha-futures.com/api/checkout/v2/accounts/plans/"
+      ],
+      "payout": [
+       "https://help.alpha-futures.com/en/articles/9492051-payout-policy",
+       "https://alpha-futures.com/posts/alpha-futures-payout-rules-2026",
+       "https://help.alpha-futures.com/en/articles/10743344-path-to-live-structure"
+      ]
+     },
+     "notes": "Payment is monthly until the evaluation is passed; a rebill resets a failed account. Payout days need not be in a row. The daily limit can be removed at purchase for $50 per month more (separate entry).",
+     "flags": [
+      "At exactly the consistency limit the help centre allows the payout (day not greater than the limit), the firm's payout article does not (not greater than or equal).",
+      "Not said whether the funded contract limit rises during the session or only the next day. Next day is the careful reading."
+     ],
+     "rules_ready": true,
+     "ready": true
+    },
+    {
+     "id": "alpha-zero-100k",
+     "plan": "Zero",
+     "size": 100000,
+     "kind": "evaluation",
+     "steps": [
+      {
+       "target": 6000,
+       "min_days": 1,
+       "consistency": null,
+       "consistency_basis": null,
+       "max_calendar_days": null
+      }
+     ],
+     "loss": {
+      "amount": 3000,
+      "type": "eod",
+      "locks_at": 0,
+      "counts_open_losses": true
+     },
+     "daily_loss": {
+      "amount": 2000,
+      "type": "soft"
+     },
+     "max_contracts": {
+      "nq": 6,
+      "mnq": 60
+     },
+     "fees": {
+      "price": 279,
+      "billing": "monthly",
+      "activation": 0,
+      "reset": 249,
+      "max_resets": null,
+      "qualified_reset": 799,
+      "max_qualified_resets": 2
+     },
+     "funded": {
+      "start": "New balance $100,000, floor $97,000",
+      "loss": {
+       "amount": 3000,
+       "type": "eod",
+       "locks_at": 0,
+       "counts_open_losses": true
+      },
+      "daily_loss": {
+       "amount": 2000,
+       "type": "soft"
+      },
+      "scaling": [
+       {
+        "below_profit": 1500,
+        "nq": 2,
+        "mnq": 20
+       },
+       {
+        "below_profit": 2000,
+        "nq": 3,
+        "mnq": 30
+       },
+       {
+        "below_profit": 3000,
+        "nq": 4,
+        "mnq": 40
+       },
+       {
+        "below_profit": 4500,
+        "nq": 5,
+        "mnq": 50
+       },
+       {
+        "below_profit": null,
+        "nq": 6,
+        "mnq": 60
+       }
+      ],
+      "payout": {
+       "split": 0.9,
+       "first_tier": null,
+       "min_days": 5,
+       "day_min_profit": 200,
+       "consistency": 0.4,
+       "consistency_basis": "best day as share of the net profit since the last payout request; does not break the account, only blocks the request",
+       "min": 200,
+       "cap": 2500,
+       "cap_list": null,
+       "share_of_profit": 0.5,
+       "buffer": null,
+       "max_payouts": null,
+       "max_per_month": 4,
+       "wait_days": null,
+       "floor_after": "unchanged: a payout lowers the balance only, the floor never goes down and stays at the starting balance once locked"
+      },
+      "ends": "No fixed end. The firm may review or move the trader to a live account after 5 payouts on one account, large payouts over time or outstanding results; all qualified accounts are then closed."
+     },
+     "news": {
+      "evaluation": "no restriction",
+      "funded": "Holding is allowed, but no order may be filled from 2 minutes before to 2 minutes after red-folder events on ForexFactory (USD for NQ). First time: that trade's profit is void, the payout is denied and a warning is given; after that the account is lost."
+     },
+     "max_funded_accounts": 5,
+     "bots_allowed": false,
+     "bots_note": "No bots here: AI, bots and any automated order placing are banned in the evaluation and on the qualified account. Signals are allowed only if every trade is placed, watched and managed by hand. This plan is a backtest of the firm's rules with signals taken by hand.",
+     "bots_source": [
+      "https://help.alpha-futures.com/en/articles/9508585-prohibited-trading-practices",
+      "https://alpha-futures.com/posts/can-you-use-a-trading-bot-on-alpha-futures-2026"
+     ],
+     "manual_rules": [
+      "No minimum holding time, but trades under 10 ticks AND under 2 minutes are not allowed as a clear pattern (roughly half of the profit or more).",
+      "No strategies with 100 or more trades a day, by hand or not.",
+      "No full-size all-or-nothing trades, and the daily limit must not serve as the stop loss.",
+      "No opposite positions, also not across accounts or NQ against MNQ.",
+      "No trading the same strategy together with other people. A copier is allowed only between the trader's own accounts, with the trader placing the leader trade by hand.",
+      "No stacks of limit orders at one price and no tight brackets that live off the simulator's lack of slippage."
+     ],
+     "sources": {
+      "rules": [
+       "https://help.alpha-futures.com/en/articles/11771813-zero-account-overview",
+       "https://alpha-futures.com/product/zero",
+       "https://help.alpha-futures.com/en/articles/9492014-daily-loss-guard",
+       "https://help.alpha-futures.com/en/articles/9492025-scaling-plan",
+       "https://help.alpha-futures.com/en/articles/9491999-maximum-loss-limit-mll",
+       "https://help.alpha-futures.com/en/articles/9492048-consistency-rule",
+       "https://help.alpha-futures.com/en/articles/9492063-news-trading-policy",
+       "https://help.alpha-futures.com/en/articles/9508585-prohibited-trading-practices"
+      ],
+      "fees": [
+       "https://help.alpha-futures.com/en/articles/11771813-zero-account-overview",
+       "https://help.alpha-futures.com/en/articles/9492077-reset",
+       "https://alpha-futures.com/#pricing",
+       "https://alpha-futures.com/api/checkout/v2/accounts/plans/"
+      ],
+      "payout": [
+       "https://help.alpha-futures.com/en/articles/9492051-payout-policy",
+       "https://alpha-futures.com/posts/alpha-futures-payout-rules-2026",
+       "https://help.alpha-futures.com/en/articles/10743344-path-to-live-structure"
+      ]
+     },
+     "notes": "Payment is monthly until the evaluation is passed; a rebill resets a failed account. Payout days need not be in a row. The daily limit can be removed at purchase for $70 per month more (separate entry).",
+     "flags": [
+      "At exactly the consistency limit the help centre allows the payout (day not greater than the limit), the firm's payout article does not (not greater than or equal).",
+      "Not said whether the funded contract limit rises during the session or only the next day. Next day is the careful reading."
+     ],
+     "rules_ready": true,
+     "ready": true
+    },
+    {
+     "id": "alpha-zero-no-dll-25k",
+     "plan": "Zero without daily limit",
+     "size": 25000,
+     "kind": "evaluation",
+     "steps": [
+      {
+       "target": 1500,
+       "min_days": 1,
+       "consistency": null,
+       "consistency_basis": null,
+       "max_calendar_days": null
+      }
+     ],
+     "loss": {
+      "amount": 1000,
+      "type": "eod",
+      "locks_at": 0,
+      "counts_open_losses": true
+     },
+     "daily_loss": null,
+     "max_contracts": {
+      "nq": 1,
+      "mnq": 10
+     },
+     "fees": {
+      "price": 119,
+      "billing": "monthly",
+      "activation": 0,
+      "reset": null,
+      "max_resets": null,
+      "qualified_reset": 399,
+      "max_qualified_resets": 2
+     },
+     "funded": {
+      "start": "New balance $25,000, floor $24,000",
+      "loss": {
+       "amount": 1000,
+       "type": "eod",
+       "locks_at": 0,
+       "counts_open_losses": true
+      },
+      "daily_loss": null,
+      "scaling": null,
+      "payout": {
+       "split": 0.9,
+       "first_tier": null,
+       "min_days": 5,
+       "day_min_profit": 200,
+       "consistency": 0.4,
+       "consistency_basis": "best day as share of the net profit since the last payout request; does not break the account, only blocks the request",
+       "min": 200,
+       "cap": 1000,
+       "cap_list": null,
+       "share_of_profit": 0.5,
+       "buffer": null,
+       "max_payouts": null,
+       "max_per_month": 4,
+       "wait_days": null,
+       "floor_after": "unchanged: a payout lowers the balance only, the floor never goes down and stays at the starting balance once locked"
+      },
+      "ends": "No fixed end. The firm may review or move the trader to a live account after 5 payouts on one account, large payouts over time or outstanding results; all qualified accounts are then closed."
+     },
+     "news": {
+      "evaluation": "no restriction",
+      "funded": "Holding is allowed, but no order may be filled from 2 minutes before to 2 minutes after red-folder events on ForexFactory (USD for NQ). First time: that trade's profit is void, the payout is denied and a warning is given; after that the account is lost."
+     },
+     "max_funded_accounts": 5,
+     "bots_allowed": false,
+     "bots_note": "No bots here: AI, bots and any automated order placing are banned in the evaluation and on the qualified account. Signals are allowed only if every trade is placed, watched and managed by hand. This plan is a backtest of the firm's rules with signals taken by hand.",
+     "bots_source": [
+      "https://help.alpha-futures.com/en/articles/9508585-prohibited-trading-practices",
+      "https://alpha-futures.com/posts/can-you-use-a-trading-bot-on-alpha-futures-2026"
+     ],
+     "manual_rules": [
+      "No minimum holding time, but trades under 10 ticks AND under 2 minutes are not allowed as a clear pattern (roughly half of the profit or more).",
+      "No strategies with 100 or more trades a day, by hand or not.",
+      "No full-size all-or-nothing trades, and the daily limit must not serve as the stop loss.",
+      "No opposite positions, also not across accounts or NQ against MNQ.",
+      "No trading the same strategy together with other people. A copier is allowed only between the trader's own accounts, with the trader placing the leader trade by hand.",
+      "No stacks of limit orders at one price and no tight brackets that live off the simulator's lack of slippage."
+     ],
+     "sources": {
+      "rules": [
+       "https://help.alpha-futures.com/en/articles/11771813-zero-account-overview",
+       "https://alpha-futures.com/product/zero",
+       "https://help.alpha-futures.com/en/articles/9492014-daily-loss-guard",
+       "https://help.alpha-futures.com/en/articles/9492025-scaling-plan",
+       "https://alpha-futures.com/posts/zero-no-dll-add-on-2026",
+       "https://help.alpha-futures.com/en/articles/9491999-maximum-loss-limit-mll",
+       "https://help.alpha-futures.com/en/articles/9492048-consistency-rule",
+       "https://help.alpha-futures.com/en/articles/9492063-news-trading-policy",
+       "https://help.alpha-futures.com/en/articles/9508585-prohibited-trading-practices"
+      ],
+      "fees": [
+       "https://help.alpha-futures.com/en/articles/11771813-zero-account-overview",
+       "https://help.alpha-futures.com/en/articles/9492077-reset",
+       "https://alpha-futures.com/#pricing",
+       "https://alpha-futures.com/api/checkout/v2/accounts/plans/",
+       "https://alpha-futures.com/posts/zero-no-dll-add-on-2026"
+      ],
+      "payout": [
+       "https://help.alpha-futures.com/en/articles/9492051-payout-policy",
+       "https://alpha-futures.com/posts/alpha-futures-payout-rules-2026",
+       "https://help.alpha-futures.com/en/articles/10743344-path-to-live-structure"
+      ]
+     },
+     "notes": "Payment is monthly until the evaluation is passed; a rebill resets a failed account. Payout days need not be in a row. Version with the add-on that removes the daily limit in both stages: $89 + $30 per month, only at purchase, discount codes do not touch the add-on.",
+     "flags": [
+      "At exactly the consistency limit the help centre allows the payout (day not greater than the limit), the firm's payout article does not (not greater than or equal).",
+      "Reset price with the add-on is not stated in any text. The checkout data lists $79 for the plan and $30 for the add-on, so $109 is likely."
+     ],
+     "rules_ready": true,
+     "ready": false
+    },
+    {
+     "id": "alpha-zero-no-dll-50k",
+     "plan": "Zero without daily limit",
+     "size": 50000,
+     "kind": "evaluation",
+     "steps": [
+      {
+       "target": 3000,
+       "min_days": 1,
+       "consistency": null,
+       "consistency_basis": null,
+       "max_calendar_days": null
+      }
+     ],
+     "loss": {
+      "amount": 2000,
+      "type": "eod",
+      "locks_at": 0,
+      "counts_open_losses": true
+     },
+     "daily_loss": null,
+     "max_contracts": {
+      "nq": 3,
+      "mnq": 30
+     },
+     "fees": {
+      "price": 219,
+      "billing": "monthly",
+      "activation": 0,
+      "reset": null,
+      "max_resets": null,
+      "qualified_reset": 499,
+      "max_qualified_resets": 2
+     },
+     "funded": {
+      "start": "New balance $50,000, floor $48,000",
+      "loss": {
+       "amount": 2000,
+       "type": "eod",
+       "locks_at": 0,
+       "counts_open_losses": true
+      },
+      "daily_loss": null,
+      "scaling": [
+       {
+        "below_profit": 1500,
+        "nq": 1,
+        "mnq": 10
+       },
+       {
+        "below_profit": 2000,
+        "nq": 2,
+        "mnq": 20
+       },
+       {
+        "below_profit": null,
+        "nq": 3,
+        "mnq": 30
+       }
+      ],
+      "payout": {
+       "split": 0.9,
+       "first_tier": null,
+       "min_days": 5,
+       "day_min_profit": 200,
+       "consistency": 0.4,
+       "consistency_basis": "best day as share of the net profit since the last payout request; does not break the account, only blocks the request",
+       "min": 200,
+       "cap": 1500,
+       "cap_list": null,
+       "share_of_profit": 0.5,
+       "buffer": null,
+       "max_payouts": null,
+       "max_per_month": 4,
+       "wait_days": null,
+       "floor_after": "unchanged: a payout lowers the balance only, the floor never goes down and stays at the starting balance once locked"
+      },
+      "ends": "No fixed end. The firm may review or move the trader to a live account after 5 payouts on one account, large payouts over time or outstanding results; all qualified accounts are then closed."
+     },
+     "news": {
+      "evaluation": "no restriction",
+      "funded": "Holding is allowed, but no order may be filled from 2 minutes before to 2 minutes after red-folder events on ForexFactory (USD for NQ). First time: that trade's profit is void, the payout is denied and a warning is given; after that the account is lost."
+     },
+     "max_funded_accounts": 5,
+     "bots_allowed": false,
+     "bots_note": "No bots here: AI, bots and any automated order placing are banned in the evaluation and on the qualified account. Signals are allowed only if every trade is placed, watched and managed by hand. This plan is a backtest of the firm's rules with signals taken by hand.",
+     "bots_source": [
+      "https://help.alpha-futures.com/en/articles/9508585-prohibited-trading-practices",
+      "https://alpha-futures.com/posts/can-you-use-a-trading-bot-on-alpha-futures-2026"
+     ],
+     "manual_rules": [
+      "No minimum holding time, but trades under 10 ticks AND under 2 minutes are not allowed as a clear pattern (roughly half of the profit or more).",
+      "No strategies with 100 or more trades a day, by hand or not.",
+      "No full-size all-or-nothing trades, and the daily limit must not serve as the stop loss.",
+      "No opposite positions, also not across accounts or NQ against MNQ.",
+      "No trading the same strategy together with other people. A copier is allowed only between the trader's own accounts, with the trader placing the leader trade by hand.",
+      "No stacks of limit orders at one price and no tight brackets that live off the simulator's lack of slippage."
+     ],
+     "sources": {
+      "rules": [
+       "https://help.alpha-futures.com/en/articles/11771813-zero-account-overview",
+       "https://alpha-futures.com/product/zero",
+       "https://help.alpha-futures.com/en/articles/9492014-daily-loss-guard",
+       "https://help.alpha-futures.com/en/articles/9492025-scaling-plan",
+       "https://alpha-futures.com/posts/zero-no-dll-add-on-2026",
+       "https://help.alpha-futures.com/en/articles/9491999-maximum-loss-limit-mll",
+       "https://help.alpha-futures.com/en/articles/9492048-consistency-rule",
+       "https://help.alpha-futures.com/en/articles/9492063-news-trading-policy",
+       "https://help.alpha-futures.com/en/articles/9508585-prohibited-trading-practices"
+      ],
+      "fees": [
+       "https://help.alpha-futures.com/en/articles/11771813-zero-account-overview",
+       "https://help.alpha-futures.com/en/articles/9492077-reset",
+       "https://alpha-futures.com/#pricing",
+       "https://alpha-futures.com/api/checkout/v2/accounts/plans/",
+       "https://alpha-futures.com/posts/zero-no-dll-add-on-2026"
+      ],
+      "payout": [
+       "https://help.alpha-futures.com/en/articles/9492051-payout-policy",
+       "https://alpha-futures.com/posts/alpha-futures-payout-rules-2026",
+       "https://help.alpha-futures.com/en/articles/10743344-path-to-live-structure"
+      ]
+     },
+     "notes": "Payment is monthly until the evaluation is passed; a rebill resets a failed account. Payout days need not be in a row. Version with the add-on that removes the daily limit in both stages: $169 + $50 per month, only at purchase, discount codes do not touch the add-on.",
+     "flags": [
+      "At exactly the consistency limit the help centre allows the payout (day not greater than the limit), the firm's payout article does not (not greater than or equal).",
+      "Not said whether the funded contract limit rises during the session or only the next day. Next day is the careful reading.",
+      "Reset price with the add-on is not stated in any text. The checkout data lists $149 for the plan and $50 for the add-on, so $199 is likely."
+     ],
+     "rules_ready": true,
+     "ready": false
+    },
+    {
+     "id": "alpha-zero-no-dll-100k",
+     "plan": "Zero without daily limit",
+     "size": 100000,
+     "kind": "evaluation",
+     "steps": [
+      {
+       "target": 6000,
+       "min_days": 1,
+       "consistency": null,
+       "consistency_basis": null,
+       "max_calendar_days": null
+      }
+     ],
+     "loss": {
+      "amount": 3000,
+      "type": "eod",
+      "locks_at": 0,
+      "counts_open_losses": true
+     },
+     "daily_loss": null,
+     "max_contracts": {
+      "nq": 6,
+      "mnq": 60
+     },
+     "fees": {
+      "price": 349,
+      "billing": "monthly",
+      "activation": 0,
+      "reset": null,
+      "max_resets": null,
+      "qualified_reset": 799,
+      "max_qualified_resets": 2
+     },
+     "funded": {
+      "start": "New balance $100,000, floor $97,000",
+      "loss": {
+       "amount": 3000,
+       "type": "eod",
+       "locks_at": 0,
+       "counts_open_losses": true
+      },
+      "daily_loss": null,
+      "scaling": [
+       {
+        "below_profit": 1500,
+        "nq": 2,
+        "mnq": 20
+       },
+       {
+        "below_profit": 2000,
+        "nq": 3,
+        "mnq": 30
+       },
+       {
+        "below_profit": 3000,
+        "nq": 4,
+        "mnq": 40
+       },
+       {
+        "below_profit": 4500,
+        "nq": 5,
+        "mnq": 50
+       },
+       {
+        "below_profit": null,
+        "nq": 6,
+        "mnq": 60
+       }
+      ],
+      "payout": {
+       "split": 0.9,
+       "first_tier": null,
+       "min_days": 5,
+       "day_min_profit": 200,
+       "consistency": 0.4,
+       "consistency_basis": "best day as share of the net profit since the last payout request; does not break the account, only blocks the request",
+       "min": 200,
+       "cap": 2500,
+       "cap_list": null,
+       "share_of_profit": 0.5,
+       "buffer": null,
+       "max_payouts": null,
+       "max_per_month": 4,
+       "wait_days": null,
+       "floor_after": "unchanged: a payout lowers the balance only, the floor never goes down and stays at the starting balance once locked"
+      },
+      "ends": "No fixed end. The firm may review or move the trader to a live account after 5 payouts on one account, large payouts over time or outstanding results; all qualified accounts are then closed."
+     },
+     "news": {
+      "evaluation": "no restriction",
+      "funded": "Holding is allowed, but no order may be filled from 2 minutes before to 2 minutes after red-folder events on ForexFactory (USD for NQ). First time: that trade's profit is void, the payout is denied and a warning is given; after that the account is lost."
+     },
+     "max_funded_accounts": 5,
+     "bots_allowed": false,
+     "bots_note": "No bots here: AI, bots and any automated order placing are banned in the evaluation and on the qualified account. Signals are allowed only if every trade is placed, watched and managed by hand. This plan is a backtest of the firm's rules with signals taken by hand.",
+     "bots_source": [
+      "https://help.alpha-futures.com/en/articles/9508585-prohibited-trading-practices",
+      "https://alpha-futures.com/posts/can-you-use-a-trading-bot-on-alpha-futures-2026"
+     ],
+     "manual_rules": [
+      "No minimum holding time, but trades under 10 ticks AND under 2 minutes are not allowed as a clear pattern (roughly half of the profit or more).",
+      "No strategies with 100 or more trades a day, by hand or not.",
+      "No full-size all-or-nothing trades, and the daily limit must not serve as the stop loss.",
+      "No opposite positions, also not across accounts or NQ against MNQ.",
+      "No trading the same strategy together with other people. A copier is allowed only between the trader's own accounts, with the trader placing the leader trade by hand.",
+      "No stacks of limit orders at one price and no tight brackets that live off the simulator's lack of slippage."
+     ],
+     "sources": {
+      "rules": [
+       "https://help.alpha-futures.com/en/articles/11771813-zero-account-overview",
+       "https://alpha-futures.com/product/zero",
+       "https://help.alpha-futures.com/en/articles/9492014-daily-loss-guard",
+       "https://help.alpha-futures.com/en/articles/9492025-scaling-plan",
+       "https://alpha-futures.com/posts/zero-no-dll-add-on-2026",
+       "https://help.alpha-futures.com/en/articles/9491999-maximum-loss-limit-mll",
+       "https://help.alpha-futures.com/en/articles/9492048-consistency-rule",
+       "https://help.alpha-futures.com/en/articles/9492063-news-trading-policy",
+       "https://help.alpha-futures.com/en/articles/9508585-prohibited-trading-practices"
+      ],
+      "fees": [
+       "https://help.alpha-futures.com/en/articles/11771813-zero-account-overview",
+       "https://help.alpha-futures.com/en/articles/9492077-reset",
+       "https://alpha-futures.com/#pricing",
+       "https://alpha-futures.com/api/checkout/v2/accounts/plans/",
+       "https://alpha-futures.com/posts/zero-no-dll-add-on-2026"
+      ],
+      "payout": [
+       "https://help.alpha-futures.com/en/articles/9492051-payout-policy",
+       "https://alpha-futures.com/posts/alpha-futures-payout-rules-2026",
+       "https://help.alpha-futures.com/en/articles/10743344-path-to-live-structure"
+      ]
+     },
+     "notes": "Payment is monthly until the evaluation is passed; a rebill resets a failed account. Payout days need not be in a row. Version with the add-on that removes the daily limit in both stages: $279 + $70 per month, only at purchase, discount codes do not touch the add-on.",
+     "flags": [
+      "At exactly the consistency limit the help centre allows the payout (day not greater than the limit), the firm's payout article does not (not greater than or equal).",
+      "Not said whether the funded contract limit rises during the session or only the next day. Next day is the careful reading.",
+      "Reset price with the add-on is not stated in any text. The checkout data lists $249 for the plan and $70 for the add-on, so $319 is likely."
+     ],
+     "rules_ready": true,
+     "ready": false
+    },
+    {
+     "id": "alpha-standard-50k",
+     "plan": "Standard",
+     "size": 50000,
+     "kind": "evaluation",
+     "steps": [
+      {
+       "target": 3000,
+       "min_days": 2,
+       "consistency": 0.5,
+       "consistency_basis": "best day as share of the net profit so far",
+       "max_calendar_days": null
+      }
+     ],
+     "loss": {
+      "amount": 2000,
+      "type": "eod",
+      "locks_at": 0,
+      "counts_open_losses": true
+     },
+     "daily_loss": null,
+     "max_contracts": {
+      "nq": 5,
+      "mnq": 50
+     },
+     "fees": {
+      "price": 149,
+      "billing": "monthly",
+      "activation": 0,
+      "reset": 129,
+      "max_resets": null,
+      "qualified_reset": 599,
+      "max_qualified_resets": 2
+     },
+     "funded": {
+      "start": "New balance $50,000, floor $48,000",
+      "loss": {
+       "amount": 2000,
+       "type": "eod",
+       "locks_at": 0,
+       "counts_open_losses": true
+      },
+      "daily_loss": {
+       "amount": 1000,
+       "type": "soft"
+      },
+      "scaling": [
+       {
+        "below_profit": 1500,
+        "nq": 2,
+        "mnq": 20
+       },
+       {
+        "below_profit": 2000,
+        "nq": 3,
+        "mnq": 30
+       },
+       {
+        "below_profit": null,
+        "nq": 5,
+        "mnq": 50
+       }
+      ],
+      "payout": {
+       "split": 0.9,
+       "first_tier": null,
+       "min_days": 5,
+       "day_min_profit": 200,
+       "consistency": 0.4,
+       "consistency_basis": "best day as share of the net profit since the last payout request; does not break the account, only blocks the request",
+       "min": 500,
+       "cap": 3000,
+       "cap_list": null,
+       "share_of_profit": 0.5,
+       "buffer": null,
+       "max_payouts": null,
+       "max_per_month": 4,
+       "wait_days": null,
+       "floor_after": "unchanged: a payout lowers the balance only, the floor never goes down and stays at the starting balance once locked"
+      },
+      "ends": "No fixed end. The firm may review or move the trader to a live account after 5 payouts on one account, large payouts over time or outstanding results; all qualified accounts are then closed."
+     },
+     "news": {
+      "evaluation": "no restriction",
+      "funded": "Holding is allowed, but no order may be filled from 2 minutes before to 2 minutes after red-folder events on ForexFactory (USD for NQ). First time: that trade's profit is void, the payout is denied and a warning is given; after that the account is lost."
+     },
+     "max_funded_accounts": 5,
+     "bots_allowed": false,
+     "bots_note": "No bots here: AI, bots and any automated order placing are banned in the evaluation and on the qualified account. Signals are allowed only if every trade is placed, watched and managed by hand. This plan is a backtest of the firm's rules with signals taken by hand.",
+     "bots_source": [
+      "https://help.alpha-futures.com/en/articles/9508585-prohibited-trading-practices",
+      "https://alpha-futures.com/posts/can-you-use-a-trading-bot-on-alpha-futures-2026"
+     ],
+     "manual_rules": [
+      "No minimum holding time, but trades under 10 ticks AND under 2 minutes are not allowed as a clear pattern (roughly half of the profit or more).",
+      "No strategies with 100 or more trades a day, by hand or not.",
+      "No full-size all-or-nothing trades, and the daily limit must not serve as the stop loss.",
+      "No opposite positions, also not across accounts or NQ against MNQ.",
+      "No trading the same strategy together with other people. A copier is allowed only between the trader's own accounts, with the trader placing the leader trade by hand.",
+      "No stacks of limit orders at one price and no tight brackets that live off the simulator's lack of slippage."
+     ],
+     "sources": {
+      "rules": [
+       "https://help.alpha-futures.com/en/articles/11632512-standard-account-overview",
+       "https://alpha-futures.com/product/standard",
+       "https://help.alpha-futures.com/en/articles/9492014-daily-loss-guard",
+       "https://help.alpha-futures.com/en/articles/9492025-scaling-plan",
+       "https://help.alpha-futures.com/en/articles/9491999-maximum-loss-limit-mll",
+       "https://help.alpha-futures.com/en/articles/9492048-consistency-rule",
+       "https://help.alpha-futures.com/en/articles/9492063-news-trading-policy",
+       "https://help.alpha-futures.com/en/articles/9508585-prohibited-trading-practices"
+      ],
+      "fees": [
+       "https://help.alpha-futures.com/en/articles/11632512-standard-account-overview",
+       "https://help.alpha-futures.com/en/articles/9492077-reset",
+       "https://alpha-futures.com/product/standard",
+       "https://alpha-futures.com/#pricing",
+       "https://alpha-futures.com/api/checkout/v2/accounts/plans/"
+      ],
+      "payout": [
+       "https://help.alpha-futures.com/en/articles/9492051-payout-policy",
+       "https://alpha-futures.com/posts/alpha-futures-payout-rules-2026",
+       "https://help.alpha-futures.com/en/articles/10743344-path-to-live-structure"
+      ]
+     },
+     "notes": "Payment is monthly until the evaluation is passed; a rebill resets a failed account. No daily limit in the evaluation, a soft one on the qualified account. The 40% rule on the qualified account can be removed at purchase for $70 per month more (separate entry).",
+     "flags": [
+      "Not said whether the funded contract limit rises during the session or only the next day. Next day is the careful reading.",
+      "At exactly the consistency limit the help centre allows the payout (day not greater than the limit), the firm's payout article does not (not greater than or equal)."
+     ],
+     "rules_ready": true,
+     "ready": true
+    },
+    {
+     "id": "alpha-standard-100k",
+     "plan": "Standard",
+     "size": 100000,
+     "kind": "evaluation",
+     "steps": [
+      {
+       "target": 6000,
+       "min_days": 2,
+       "consistency": 0.5,
+       "consistency_basis": "best day as share of the net profit so far",
+       "max_calendar_days": null
+      }
+     ],
+     "loss": {
+      "amount": 3000,
+      "type": "eod",
+      "locks_at": 0,
+      "counts_open_losses": true
+     },
+     "daily_loss": null,
+     "max_contracts": {
+      "nq": 10,
+      "mnq": 100
+     },
+     "fees": {
+      "price": 249,
+      "billing": "monthly",
+      "activation": 0,
+      "reset": 219,
+      "max_resets": null,
+      "qualified_reset": 799,
+      "max_qualified_resets": 2
+     },
+     "funded": {
+      "start": "New balance $100,000, floor $97,000",
+      "loss": {
+       "amount": 3000,
+       "type": "eod",
+       "locks_at": 0,
+       "counts_open_losses": true
+      },
+      "daily_loss": {
+       "amount": 2000,
+       "type": "soft"
+      },
+      "scaling": [
+       {
+        "below_profit": 1500,
+        "nq": 3,
+        "mnq": 30
+       },
+       {
+        "below_profit": 2000,
+        "nq": 4,
+        "mnq": 40
+       },
+       {
+        "below_profit": 3000,
+        "nq": 5,
+        "mnq": 50
+       },
+       {
+        "below_profit": null,
+        "nq": 10,
+        "mnq": 100
+       }
+      ],
+      "payout": {
+       "split": 0.9,
+       "first_tier": null,
+       "min_days": 5,
+       "day_min_profit": 200,
+       "consistency": 0.4,
+       "consistency_basis": "best day as share of the net profit since the last payout request; does not break the account, only blocks the request",
+       "min": 500,
+       "cap": 4000,
+       "cap_list": null,
+       "share_of_profit": 0.5,
+       "buffer": null,
+       "max_payouts": null,
+       "max_per_month": 4,
+       "wait_days": null,
+       "floor_after": "unchanged: a payout lowers the balance only, the floor never goes down and stays at the starting balance once locked"
+      },
+      "ends": "No fixed end. The firm may review or move the trader to a live account after 5 payouts on one account, large payouts over time or outstanding results; all qualified accounts are then closed."
+     },
+     "news": {
+      "evaluation": "no restriction",
+      "funded": "Holding is allowed, but no order may be filled from 2 minutes before to 2 minutes after red-folder events on ForexFactory (USD for NQ). First time: that trade's profit is void, the payout is denied and a warning is given; after that the account is lost."
+     },
+     "max_funded_accounts": 5,
+     "bots_allowed": false,
+     "bots_note": "No bots here: AI, bots and any automated order placing are banned in the evaluation and on the qualified account. Signals are allowed only if every trade is placed, watched and managed by hand. This plan is a backtest of the firm's rules with signals taken by hand.",
+     "bots_source": [
+      "https://help.alpha-futures.com/en/articles/9508585-prohibited-trading-practices",
+      "https://alpha-futures.com/posts/can-you-use-a-trading-bot-on-alpha-futures-2026"
+     ],
+     "manual_rules": [
+      "No minimum holding time, but trades under 10 ticks AND under 2 minutes are not allowed as a clear pattern (roughly half of the profit or more).",
+      "No strategies with 100 or more trades a day, by hand or not.",
+      "No full-size all-or-nothing trades, and the daily limit must not serve as the stop loss.",
+      "No opposite positions, also not across accounts or NQ against MNQ.",
+      "No trading the same strategy together with other people. A copier is allowed only between the trader's own accounts, with the trader placing the leader trade by hand.",
+      "No stacks of limit orders at one price and no tight brackets that live off the simulator's lack of slippage."
+     ],
+     "sources": {
+      "rules": [
+       "https://help.alpha-futures.com/en/articles/11632512-standard-account-overview",
+       "https://alpha-futures.com/product/standard",
+       "https://help.alpha-futures.com/en/articles/9492014-daily-loss-guard",
+       "https://help.alpha-futures.com/en/articles/9492025-scaling-plan",
+       "https://help.alpha-futures.com/en/articles/9491999-maximum-loss-limit-mll",
+       "https://help.alpha-futures.com/en/articles/9492048-consistency-rule",
+       "https://help.alpha-futures.com/en/articles/9492063-news-trading-policy",
+       "https://help.alpha-futures.com/en/articles/9508585-prohibited-trading-practices"
+      ],
+      "fees": [
+       "https://help.alpha-futures.com/en/articles/11632512-standard-account-overview",
+       "https://help.alpha-futures.com/en/articles/9492077-reset",
+       "https://alpha-futures.com/product/standard",
+       "https://alpha-futures.com/#pricing",
+       "https://alpha-futures.com/api/checkout/v2/accounts/plans/"
+      ],
+      "payout": [
+       "https://help.alpha-futures.com/en/articles/9492051-payout-policy",
+       "https://alpha-futures.com/posts/alpha-futures-payout-rules-2026",
+       "https://help.alpha-futures.com/en/articles/10743344-path-to-live-structure"
+      ]
+     },
+     "notes": "Payment is monthly until the evaluation is passed; a rebill resets a failed account. No daily limit in the evaluation, a soft one on the qualified account. The 40% rule on the qualified account can be removed at purchase for $90 per month more (separate entry).",
+     "flags": [
+      "Not said whether the funded contract limit rises during the session or only the next day. Next day is the careful reading.",
+      "At exactly the consistency limit the help centre allows the payout (day not greater than the limit), the firm's payout article does not (not greater than or equal).",
+      "Reset price: product page and checkout data say $219, the help centre says $209 on two pages. $219 is what the checkout uses."
+     ],
+     "rules_ready": true,
+     "ready": true
+    },
+    {
+     "id": "alpha-standard-150k",
+     "plan": "Standard",
+     "size": 150000,
+     "kind": "evaluation",
+     "steps": [
+      {
+       "target": 9000,
+       "min_days": 2,
+       "consistency": 0.5,
+       "consistency_basis": "best day as share of the net profit so far",
+       "max_calendar_days": null
+      }
+     ],
+     "loss": {
+      "amount": 4500,
+      "type": "eod",
+      "locks_at": 0,
+      "counts_open_losses": true
+     },
+     "daily_loss": null,
+     "max_contracts": {
+      "nq": 15,
+      "mnq": 150
+     },
+     "fees": {
+      "price": 349,
+      "billing": "monthly",
+      "activation": 0,
+      "reset": 299,
+      "max_resets": null,
+      "qualified_reset": 999,
+      "max_qualified_resets": 2
+     },
+     "funded": {
+      "start": "New balance $150,000, floor $145,500",
+      "loss": {
+       "amount": 4500,
+       "type": "eod",
+       "locks_at": 0,
+       "counts_open_losses": true
+      },
+      "daily_loss": {
+       "amount": 3000,
+       "type": "soft"
+      },
+      "scaling": [
+       {
+        "below_profit": 1500,
+        "nq": 3,
+        "mnq": 30
+       },
+       {
+        "below_profit": 2000,
+        "nq": 4,
+        "mnq": 40
+       },
+       {
+        "below_profit": 3000,
+        "nq": 5,
+        "mnq": 50
+       },
+       {
+        "below_profit": 4500,
+        "nq": 10,
+        "mnq": 100
+       },
+       {
+        "below_profit": null,
+        "nq": 15,
+        "mnq": 150
+       }
+      ],
+      "payout": {
+       "split": 0.9,
+       "first_tier": null,
+       "min_days": 5,
+       "day_min_profit": 200,
+       "consistency": 0.4,
+       "consistency_basis": "best day as share of the net profit since the last payout request; does not break the account, only blocks the request",
+       "min": 500,
+       "cap": 5000,
+       "cap_list": null,
+       "share_of_profit": 0.5,
+       "buffer": null,
+       "max_payouts": null,
+       "max_per_month": 4,
+       "wait_days": null,
+       "floor_after": "unchanged: a payout lowers the balance only, the floor never goes down and stays at the starting balance once locked"
+      },
+      "ends": "No fixed end. The firm may review or move the trader to a live account after 5 payouts on one account, large payouts over time or outstanding results; all qualified accounts are then closed."
+     },
+     "news": {
+      "evaluation": "no restriction",
+      "funded": "Holding is allowed, but no order may be filled from 2 minutes before to 2 minutes after red-folder events on ForexFactory (USD for NQ). First time: that trade's profit is void, the payout is denied and a warning is given; after that the account is lost."
+     },
+     "max_funded_accounts": 5,
+     "bots_allowed": false,
+     "bots_note": "No bots here: AI, bots and any automated order placing are banned in the evaluation and on the qualified account. Signals are allowed only if every trade is placed, watched and managed by hand. This plan is a backtest of the firm's rules with signals taken by hand.",
+     "bots_source": [
+      "https://help.alpha-futures.com/en/articles/9508585-prohibited-trading-practices",
+      "https://alpha-futures.com/posts/can-you-use-a-trading-bot-on-alpha-futures-2026"
+     ],
+     "manual_rules": [
+      "No minimum holding time, but trades under 10 ticks AND under 2 minutes are not allowed as a clear pattern (roughly half of the profit or more).",
+      "No strategies with 100 or more trades a day, by hand or not.",
+      "No full-size all-or-nothing trades, and the daily limit must not serve as the stop loss.",
+      "No opposite positions, also not across accounts or NQ against MNQ.",
+      "No trading the same strategy together with other people. A copier is allowed only between the trader's own accounts, with the trader placing the leader trade by hand.",
+      "No stacks of limit orders at one price and no tight brackets that live off the simulator's lack of slippage."
+     ],
+     "sources": {
+      "rules": [
+       "https://help.alpha-futures.com/en/articles/11632512-standard-account-overview",
+       "https://alpha-futures.com/product/standard",
+       "https://help.alpha-futures.com/en/articles/9492014-daily-loss-guard",
+       "https://help.alpha-futures.com/en/articles/9492025-scaling-plan",
+       "https://help.alpha-futures.com/en/articles/9491999-maximum-loss-limit-mll",
+       "https://help.alpha-futures.com/en/articles/9492048-consistency-rule",
+       "https://help.alpha-futures.com/en/articles/9492063-news-trading-policy",
+       "https://help.alpha-futures.com/en/articles/9508585-prohibited-trading-practices"
+      ],
+      "fees": [
+       "https://help.alpha-futures.com/en/articles/11632512-standard-account-overview",
+       "https://help.alpha-futures.com/en/articles/9492077-reset",
+       "https://alpha-futures.com/product/standard",
+       "https://alpha-futures.com/#pricing",
+       "https://alpha-futures.com/api/checkout/v2/accounts/plans/"
+      ],
+      "payout": [
+       "https://help.alpha-futures.com/en/articles/9492051-payout-policy",
+       "https://alpha-futures.com/posts/alpha-futures-payout-rules-2026",
+       "https://help.alpha-futures.com/en/articles/10743344-path-to-live-structure"
+      ]
+     },
+     "notes": "Payment is monthly until the evaluation is passed; a rebill resets a failed account. No daily limit in the evaluation, a soft one on the qualified account. The 40% rule on the qualified account can be removed at purchase for $110 per month more (separate entry).",
+     "flags": [
+      "Not said whether the funded contract limit rises during the session or only the next day. Next day is the careful reading.",
+      "At exactly the consistency limit the help centre allows the payout (day not greater than the limit), the firm's payout article does not (not greater than or equal)."
+     ],
+     "rules_ready": true,
+     "ready": true
+    },
+    {
+     "id": "alpha-standard-no-consistency-50k",
+     "plan": "Standard without funded consistency rule",
+     "size": 50000,
+     "kind": "evaluation",
+     "steps": [
+      {
+       "target": 3000,
+       "min_days": 2,
+       "consistency": 0.5,
+       "consistency_basis": "best day as share of the net profit so far",
+       "max_calendar_days": null
+      }
+     ],
+     "loss": {
+      "amount": 2000,
+      "type": "eod",
+      "locks_at": 0,
+      "counts_open_losses": true
+     },
+     "daily_loss": null,
+     "max_contracts": {
+      "nq": 5,
+      "mnq": 50
+     },
+     "fees": {
+      "price": 219,
+      "billing": "monthly",
+      "activation": 0,
+      "reset": null,
+      "max_resets": null,
+      "qualified_reset": 599,
+      "max_qualified_resets": 2
+     },
+     "funded": {
+      "start": "New balance $50,000, floor $48,000",
+      "loss": {
+       "amount": 2000,
+       "type": "eod",
+       "locks_at": 0,
+       "counts_open_losses": true
+      },
+      "daily_loss": {
+       "amount": 1000,
+       "type": "soft"
+      },
+      "scaling": [
+       {
+        "below_profit": 1500,
+        "nq": 2,
+        "mnq": 20
+       },
+       {
+        "below_profit": 2000,
+        "nq": 3,
+        "mnq": 30
+       },
+       {
+        "below_profit": null,
+        "nq": 5,
+        "mnq": 50
+       }
+      ],
+      "payout": {
+       "split": 0.9,
+       "first_tier": null,
+       "min_days": 5,
+       "day_min_profit": 200,
+       "consistency": null,
+       "consistency_basis": null,
+       "min": 500,
+       "cap": 3000,
+       "cap_list": null,
+       "share_of_profit": 0.5,
+       "buffer": null,
+       "max_payouts": null,
+       "max_per_month": 4,
+       "wait_days": null,
+       "floor_after": "unchanged: a payout lowers the balance only, the floor never goes down and stays at the starting balance once locked"
+      },
+      "ends": "No fixed end. The firm may review or move the trader to a live account after 5 payouts on one account, large payouts over time or outstanding results; all qualified accounts are then closed."
+     },
+     "news": {
+      "evaluation": "no restriction",
+      "funded": "Holding is allowed, but no order may be filled from 2 minutes before to 2 minutes after red-folder events on ForexFactory (USD for NQ). First time: that trade's profit is void, the payout is denied and a warning is given; after that the account is lost."
+     },
+     "max_funded_accounts": 5,
+     "bots_allowed": false,
+     "bots_note": "No bots here: AI, bots and any automated order placing are banned in the evaluation and on the qualified account. Signals are allowed only if every trade is placed, watched and managed by hand. This plan is a backtest of the firm's rules with signals taken by hand.",
+     "bots_source": [
+      "https://help.alpha-futures.com/en/articles/9508585-prohibited-trading-practices",
+      "https://alpha-futures.com/posts/can-you-use-a-trading-bot-on-alpha-futures-2026"
+     ],
+     "manual_rules": [
+      "No minimum holding time, but trades under 10 ticks AND under 2 minutes are not allowed as a clear pattern (roughly half of the profit or more).",
+      "No strategies with 100 or more trades a day, by hand or not.",
+      "No full-size all-or-nothing trades, and the daily limit must not serve as the stop loss.",
+      "No opposite positions, also not across accounts or NQ against MNQ.",
+      "No trading the same strategy together with other people. A copier is allowed only between the trader's own accounts, with the trader placing the leader trade by hand.",
+      "No stacks of limit orders at one price and no tight brackets that live off the simulator's lack of slippage."
+     ],
+     "sources": {
+      "rules": [
+       "https://help.alpha-futures.com/en/articles/11632512-standard-account-overview",
+       "https://alpha-futures.com/product/standard",
+       "https://help.alpha-futures.com/en/articles/9492014-daily-loss-guard",
+       "https://help.alpha-futures.com/en/articles/9492025-scaling-plan",
+       "https://alpha-futures.com/posts/alpha-futures-no-consistency-add-on-2026",
+       "https://help.alpha-futures.com/en/articles/9491999-maximum-loss-limit-mll",
+       "https://help.alpha-futures.com/en/articles/9492048-consistency-rule",
+       "https://help.alpha-futures.com/en/articles/9492063-news-trading-policy",
+       "https://help.alpha-futures.com/en/articles/9508585-prohibited-trading-practices"
+      ],
+      "fees": [
+       "https://help.alpha-futures.com/en/articles/11632512-standard-account-overview",
+       "https://help.alpha-futures.com/en/articles/9492077-reset",
+       "https://alpha-futures.com/product/standard",
+       "https://alpha-futures.com/#pricing",
+       "https://alpha-futures.com/api/checkout/v2/accounts/plans/",
+       "https://alpha-futures.com/posts/alpha-futures-no-consistency-add-on-2026"
+      ],
+      "payout": [
+       "https://help.alpha-futures.com/en/articles/9492051-payout-policy",
+       "https://alpha-futures.com/posts/alpha-futures-payout-rules-2026",
+       "https://help.alpha-futures.com/en/articles/10743344-path-to-live-structure"
+      ]
+     },
+     "notes": "Payment is monthly until the evaluation is passed; a rebill resets a failed account. No daily limit in the evaluation, a soft one on the qualified account. Version with the add-on that removes the 40% rule on the qualified account: $149 + $70 per month; the 50% rule in the evaluation stays.",
+     "flags": [
+      "Not said whether the funded contract limit rises during the session or only the next day. Next day is the careful reading.",
+      "Reset price with the add-on is not stated in any text. The checkout data lists $129 for the plan and $70 for the add-on, so $199 is likely."
+     ],
+     "rules_ready": true,
+     "ready": false
+    },
+    {
+     "id": "alpha-standard-no-consistency-100k",
+     "plan": "Standard without funded consistency rule",
+     "size": 100000,
+     "kind": "evaluation",
+     "steps": [
+      {
+       "target": 6000,
+       "min_days": 2,
+       "consistency": 0.5,
+       "consistency_basis": "best day as share of the net profit so far",
+       "max_calendar_days": null
+      }
+     ],
+     "loss": {
+      "amount": 3000,
+      "type": "eod",
+      "locks_at": 0,
+      "counts_open_losses": true
+     },
+     "daily_loss": null,
+     "max_contracts": {
+      "nq": 10,
+      "mnq": 100
+     },
+     "fees": {
+      "price": 339,
+      "billing": "monthly",
+      "activation": 0,
+      "reset": null,
+      "max_resets": null,
+      "qualified_reset": 799,
+      "max_qualified_resets": 2
+     },
+     "funded": {
+      "start": "New balance $100,000, floor $97,000",
+      "loss": {
+       "amount": 3000,
+       "type": "eod",
+       "locks_at": 0,
+       "counts_open_losses": true
+      },
+      "daily_loss": {
+       "amount": 2000,
+       "type": "soft"
+      },
+      "scaling": [
+       {
+        "below_profit": 1500,
+        "nq": 3,
+        "mnq": 30
+       },
+       {
+        "below_profit": 2000,
+        "nq": 4,
+        "mnq": 40
+       },
+       {
+        "below_profit": 3000,
+        "nq": 5,
+        "mnq": 50
+       },
+       {
+        "below_profit": null,
+        "nq": 10,
+        "mnq": 100
+       }
+      ],
+      "payout": {
+       "split": 0.9,
+       "first_tier": null,
+       "min_days": 5,
+       "day_min_profit": 200,
+       "consistency": null,
+       "consistency_basis": null,
+       "min": 500,
+       "cap": 4000,
+       "cap_list": null,
+       "share_of_profit": 0.5,
+       "buffer": null,
+       "max_payouts": null,
+       "max_per_month": 4,
+       "wait_days": null,
+       "floor_after": "unchanged: a payout lowers the balance only, the floor never goes down and stays at the starting balance once locked"
+      },
+      "ends": "No fixed end. The firm may review or move the trader to a live account after 5 payouts on one account, large payouts over time or outstanding results; all qualified accounts are then closed."
+     },
+     "news": {
+      "evaluation": "no restriction",
+      "funded": "Holding is allowed, but no order may be filled from 2 minutes before to 2 minutes after red-folder events on ForexFactory (USD for NQ). First time: that trade's profit is void, the payout is denied and a warning is given; after that the account is lost."
+     },
+     "max_funded_accounts": 5,
+     "bots_allowed": false,
+     "bots_note": "No bots here: AI, bots and any automated order placing are banned in the evaluation and on the qualified account. Signals are allowed only if every trade is placed, watched and managed by hand. This plan is a backtest of the firm's rules with signals taken by hand.",
+     "bots_source": [
+      "https://help.alpha-futures.com/en/articles/9508585-prohibited-trading-practices",
+      "https://alpha-futures.com/posts/can-you-use-a-trading-bot-on-alpha-futures-2026"
+     ],
+     "manual_rules": [
+      "No minimum holding time, but trades under 10 ticks AND under 2 minutes are not allowed as a clear pattern (roughly half of the profit or more).",
+      "No strategies with 100 or more trades a day, by hand or not.",
+      "No full-size all-or-nothing trades, and the daily limit must not serve as the stop loss.",
+      "No opposite positions, also not across accounts or NQ against MNQ.",
+      "No trading the same strategy together with other people. A copier is allowed only between the trader's own accounts, with the trader placing the leader trade by hand.",
+      "No stacks of limit orders at one price and no tight brackets that live off the simulator's lack of slippage."
+     ],
+     "sources": {
+      "rules": [
+       "https://help.alpha-futures.com/en/articles/11632512-standard-account-overview",
+       "https://alpha-futures.com/product/standard",
+       "https://help.alpha-futures.com/en/articles/9492014-daily-loss-guard",
+       "https://help.alpha-futures.com/en/articles/9492025-scaling-plan",
+       "https://alpha-futures.com/posts/alpha-futures-no-consistency-add-on-2026",
+       "https://help.alpha-futures.com/en/articles/9491999-maximum-loss-limit-mll",
+       "https://help.alpha-futures.com/en/articles/9492048-consistency-rule",
+       "https://help.alpha-futures.com/en/articles/9492063-news-trading-policy",
+       "https://help.alpha-futures.com/en/articles/9508585-prohibited-trading-practices"
+      ],
+      "fees": [
+       "https://help.alpha-futures.com/en/articles/11632512-standard-account-overview",
+       "https://help.alpha-futures.com/en/articles/9492077-reset",
+       "https://alpha-futures.com/product/standard",
+       "https://alpha-futures.com/#pricing",
+       "https://alpha-futures.com/api/checkout/v2/accounts/plans/",
+       "https://alpha-futures.com/posts/alpha-futures-no-consistency-add-on-2026"
+      ],
+      "payout": [
+       "https://help.alpha-futures.com/en/articles/9492051-payout-policy",
+       "https://alpha-futures.com/posts/alpha-futures-payout-rules-2026",
+       "https://help.alpha-futures.com/en/articles/10743344-path-to-live-structure"
+      ]
+     },
+     "notes": "Payment is monthly until the evaluation is passed; a rebill resets a failed account. No daily limit in the evaluation, a soft one on the qualified account. Version with the add-on that removes the 40% rule on the qualified account: $249 + $90 per month; the 50% rule in the evaluation stays.",
+     "flags": [
+      "Not said whether the funded contract limit rises during the session or only the next day. Next day is the careful reading.",
+      "Reset price: product page and checkout data say $219, the help centre says $209 on two pages. $219 is what the checkout uses.",
+      "Reset price with the add-on is not stated in any text. The checkout data lists $219 for the plan and $90 for the add-on, so $309 is likely."
+     ],
+     "rules_ready": true,
+     "ready": false
+    },
+    {
+     "id": "alpha-standard-no-consistency-150k",
+     "plan": "Standard without funded consistency rule",
+     "size": 150000,
+     "kind": "evaluation",
+     "steps": [
+      {
+       "target": 9000,
+       "min_days": 2,
+       "consistency": 0.5,
+       "consistency_basis": "best day as share of the net profit so far",
+       "max_calendar_days": null
+      }
+     ],
+     "loss": {
+      "amount": 4500,
+      "type": "eod",
+      "locks_at": 0,
+      "counts_open_losses": true
+     },
+     "daily_loss": null,
+     "max_contracts": {
+      "nq": 15,
+      "mnq": 150
+     },
+     "fees": {
+      "price": 459,
+      "billing": "monthly",
+      "activation": 0,
+      "reset": null,
+      "max_resets": null,
+      "qualified_reset": 999,
+      "max_qualified_resets": 2
+     },
+     "funded": {
+      "start": "New balance $150,000, floor $145,500",
+      "loss": {
+       "amount": 4500,
+       "type": "eod",
+       "locks_at": 0,
+       "counts_open_losses": true
+      },
+      "daily_loss": {
+       "amount": 3000,
+       "type": "soft"
+      },
+      "scaling": [
+       {
+        "below_profit": 1500,
+        "nq": 3,
+        "mnq": 30
+       },
+       {
+        "below_profit": 2000,
+        "nq": 4,
+        "mnq": 40
+       },
+       {
+        "below_profit": 3000,
+        "nq": 5,
+        "mnq": 50
+       },
+       {
+        "below_profit": 4500,
+        "nq": 10,
+        "mnq": 100
+       },
+       {
+        "below_profit": null,
+        "nq": 15,
+        "mnq": 150
+       }
+      ],
+      "payout": {
+       "split": 0.9,
+       "first_tier": null,
+       "min_days": 5,
+       "day_min_profit": 200,
+       "consistency": null,
+       "consistency_basis": null,
+       "min": 500,
+       "cap": 5000,
+       "cap_list": null,
+       "share_of_profit": 0.5,
+       "buffer": null,
+       "max_payouts": null,
+       "max_per_month": 4,
+       "wait_days": null,
+       "floor_after": "unchanged: a payout lowers the balance only, the floor never goes down and stays at the starting balance once locked"
+      },
+      "ends": "No fixed end. The firm may review or move the trader to a live account after 5 payouts on one account, large payouts over time or outstanding results; all qualified accounts are then closed."
+     },
+     "news": {
+      "evaluation": "no restriction",
+      "funded": "Holding is allowed, but no order may be filled from 2 minutes before to 2 minutes after red-folder events on ForexFactory (USD for NQ). First time: that trade's profit is void, the payout is denied and a warning is given; after that the account is lost."
+     },
+     "max_funded_accounts": 5,
+     "bots_allowed": false,
+     "bots_note": "No bots here: AI, bots and any automated order placing are banned in the evaluation and on the qualified account. Signals are allowed only if every trade is placed, watched and managed by hand. This plan is a backtest of the firm's rules with signals taken by hand.",
+     "bots_source": [
+      "https://help.alpha-futures.com/en/articles/9508585-prohibited-trading-practices",
+      "https://alpha-futures.com/posts/can-you-use-a-trading-bot-on-alpha-futures-2026"
+     ],
+     "manual_rules": [
+      "No minimum holding time, but trades under 10 ticks AND under 2 minutes are not allowed as a clear pattern (roughly half of the profit or more).",
+      "No strategies with 100 or more trades a day, by hand or not.",
+      "No full-size all-or-nothing trades, and the daily limit must not serve as the stop loss.",
+      "No opposite positions, also not across accounts or NQ against MNQ.",
+      "No trading the same strategy together with other people. A copier is allowed only between the trader's own accounts, with the trader placing the leader trade by hand.",
+      "No stacks of limit orders at one price and no tight brackets that live off the simulator's lack of slippage."
+     ],
+     "sources": {
+      "rules": [
+       "https://help.alpha-futures.com/en/articles/11632512-standard-account-overview",
+       "https://alpha-futures.com/product/standard",
+       "https://help.alpha-futures.com/en/articles/9492014-daily-loss-guard",
+       "https://help.alpha-futures.com/en/articles/9492025-scaling-plan",
+       "https://alpha-futures.com/posts/alpha-futures-no-consistency-add-on-2026",
+       "https://help.alpha-futures.com/en/articles/9491999-maximum-loss-limit-mll",
+       "https://help.alpha-futures.com/en/articles/9492048-consistency-rule",
+       "https://help.alpha-futures.com/en/articles/9492063-news-trading-policy",
+       "https://help.alpha-futures.com/en/articles/9508585-prohibited-trading-practices"
+      ],
+      "fees": [
+       "https://help.alpha-futures.com/en/articles/11632512-standard-account-overview",
+       "https://help.alpha-futures.com/en/articles/9492077-reset",
+       "https://alpha-futures.com/product/standard",
+       "https://alpha-futures.com/#pricing",
+       "https://alpha-futures.com/api/checkout/v2/accounts/plans/",
+       "https://alpha-futures.com/posts/alpha-futures-no-consistency-add-on-2026"
+      ],
+      "payout": [
+       "https://help.alpha-futures.com/en/articles/9492051-payout-policy",
+       "https://alpha-futures.com/posts/alpha-futures-payout-rules-2026",
+       "https://help.alpha-futures.com/en/articles/10743344-path-to-live-structure"
+      ]
+     },
+     "notes": "Payment is monthly until the evaluation is passed; a rebill resets a failed account. No daily limit in the evaluation, a soft one on the qualified account. Version with the add-on that removes the 40% rule on the qualified account: $349 + $110 per month; the 50% rule in the evaluation stays.",
+     "flags": [
+      "Not said whether the funded contract limit rises during the session or only the next day. Next day is the careful reading.",
+      "Reset price with the add-on is not stated in any text. The checkout data lists $299 for the plan and $110 for the add-on, so $409 is likely."
+     ],
+     "rules_ready": true,
+     "ready": false
+    },
+    {
+     "id": "alpha-advanced-50k",
+     "plan": "Advanced",
+     "size": 50000,
+     "kind": "evaluation",
+     "steps": [
+      {
+       "target": 4000,
+       "min_days": 3,
+       "consistency": 0.4,
+       "consistency_basis": "best day as share of the net profit so far",
+       "max_calendar_days": null
+      }
+     ],
+     "loss": {
+      "amount": 1750,
+      "type": "eod",
+      "locks_at": 0,
+      "counts_open_losses": true
+     },
+     "daily_loss": null,
+     "max_contracts": {
+      "nq": 5,
+      "mnq": 50
+     },
+     "fees": {
+      "price": 209,
+      "billing": "monthly",
+      "activation": 0,
+      "reset": 189,
+      "max_resets": null,
+      "qualified_reset": null,
+      "max_qualified_resets": null
+     },
+     "funded": {
+      "start": "New balance $50,000, floor $48,250",
+      "loss": {
+       "amount": 1750,
+       "type": "eod",
+       "locks_at": 0,
+       "counts_open_losses": true
+      },
+      "daily_loss": null,
+      "scaling": null,
+      "payout": {
+       "split": 0.9,
+       "first_tier": null,
+       "min_days": 5,
+       "day_min_profit": 200,
+       "consistency": null,
+       "consistency_basis": null,
+       "min": 1000,
+       "cap": 15000,
+       "cap_list": null,
+       "share_of_profit": 0.5,
+       "buffer": null,
+       "max_payouts": null,
+       "max_per_month": 4,
+       "wait_days": null,
+       "floor_after": "unchanged: a payout lowers the balance only, the floor never goes down and stays at the starting balance once locked"
+      },
+      "ends": "No fixed end. The firm may review or move the trader to a live account after 5 payouts on one account, large payouts over time or outstanding results; all qualified accounts are then closed."
+     },
+     "news": {
+      "evaluation": "no restriction",
+      "funded": "no restriction"
+     },
+     "max_funded_accounts": 3,
+     "bots_allowed": false,
+     "bots_note": "No bots here: AI, bots and any automated order placing are banned in the evaluation and on the qualified account. Signals are allowed only if every trade is placed, watched and managed by hand. This plan is a backtest of the firm's rules with signals taken by hand.",
+     "bots_source": [
+      "https://help.alpha-futures.com/en/articles/9508585-prohibited-trading-practices",
+      "https://alpha-futures.com/posts/can-you-use-a-trading-bot-on-alpha-futures-2026"
+     ],
+     "manual_rules": [
+      "No minimum holding time, but trades under 10 ticks AND under 2 minutes are not allowed as a clear pattern (roughly half of the profit or more).",
+      "No strategies with 100 or more trades a day, by hand or not.",
+      "No full-size all-or-nothing trades, and the daily limit must not serve as the stop loss.",
+      "No opposite positions, also not across accounts or NQ against MNQ.",
+      "No trading the same strategy together with other people. A copier is allowed only between the trader's own accounts, with the trader placing the leader trade by hand.",
+      "No stacks of limit orders at one price and no tight brackets that live off the simulator's lack of slippage."
+     ],
+     "sources": {
+      "rules": [
+       "https://help.alpha-futures.com/en/articles/11634907-advanced-account-overview",
+       "https://alpha-futures.com/product/advanced",
+       "https://help.alpha-futures.com/en/articles/9491999-maximum-loss-limit-mll",
+       "https://help.alpha-futures.com/en/articles/9492048-consistency-rule",
+       "https://help.alpha-futures.com/en/articles/9492063-news-trading-policy",
+       "https://help.alpha-futures.com/en/articles/9508585-prohibited-trading-practices"
+      ],
+      "fees": [
+       "https://help.alpha-futures.com/en/articles/11634907-advanced-account-overview",
+       "https://help.alpha-futures.com/en/articles/9492077-reset",
+       "https://alpha-futures.com/#pricing",
+       "https://alpha-futures.com/api/checkout/v2/accounts/plans/"
+      ],
+      "payout": [
+       "https://help.alpha-futures.com/en/articles/9492051-payout-policy",
+       "https://alpha-futures.com/posts/alpha-futures-payout-rules-2026",
+       "https://help.alpha-futures.com/en/articles/10743344-path-to-live-structure"
+      ]
+     },
+     "notes": "Payment is monthly until the evaluation is passed; a rebill resets a failed account. The $1,000 minimum with the 50% share means at least $2,000 profit in the account before the first payout. Anyone holding an Advanced account may hold 3 qualified accounts in all.",
+     "flags": [],
+     "rules_ready": true,
+     "ready": true
+    },
+    {
+     "id": "alpha-advanced-100k",
+     "plan": "Advanced",
+     "size": 100000,
+     "kind": "evaluation",
+     "steps": [
+      {
+       "target": 8000,
+       "min_days": 3,
+       "consistency": 0.4,
+       "consistency_basis": "best day as share of the net profit so far",
+       "max_calendar_days": null
+      }
+     ],
+     "loss": {
+      "amount": 3500,
+      "type": "eod",
+      "locks_at": 0,
+      "counts_open_losses": true
+     },
+     "daily_loss": null,
+     "max_contracts": {
+      "nq": 10,
+      "mnq": 100
+     },
+     "fees": {
+      "price": 349,
+      "billing": "monthly",
+      "activation": 0,
+      "reset": 319,
+      "max_resets": null,
+      "qualified_reset": null,
+      "max_qualified_resets": null
+     },
+     "funded": {
+      "start": "New balance $100,000, floor $96,500",
+      "loss": {
+       "amount": 3500,
+       "type": "eod",
+       "locks_at": 0,
+       "counts_open_losses": true
+      },
+      "daily_loss": null,
+      "scaling": null,
+      "payout": {
+       "split": 0.9,
+       "first_tier": null,
+       "min_days": 5,
+       "day_min_profit": 200,
+       "consistency": null,
+       "consistency_basis": null,
+       "min": 1000,
+       "cap": 15000,
+       "cap_list": null,
+       "share_of_profit": 0.5,
+       "buffer": null,
+       "max_payouts": null,
+       "max_per_month": 4,
+       "wait_days": null,
+       "floor_after": "unchanged: a payout lowers the balance only, the floor never goes down and stays at the starting balance once locked"
+      },
+      "ends": "No fixed end. The firm may review or move the trader to a live account after 5 payouts on one account, large payouts over time or outstanding results; all qualified accounts are then closed."
+     },
+     "news": {
+      "evaluation": "no restriction",
+      "funded": "no restriction"
+     },
+     "max_funded_accounts": 3,
+     "bots_allowed": false,
+     "bots_note": "No bots here: AI, bots and any automated order placing are banned in the evaluation and on the qualified account. Signals are allowed only if every trade is placed, watched and managed by hand. This plan is a backtest of the firm's rules with signals taken by hand.",
+     "bots_source": [
+      "https://help.alpha-futures.com/en/articles/9508585-prohibited-trading-practices",
+      "https://alpha-futures.com/posts/can-you-use-a-trading-bot-on-alpha-futures-2026"
+     ],
+     "manual_rules": [
+      "No minimum holding time, but trades under 10 ticks AND under 2 minutes are not allowed as a clear pattern (roughly half of the profit or more).",
+      "No strategies with 100 or more trades a day, by hand or not.",
+      "No full-size all-or-nothing trades, and the daily limit must not serve as the stop loss.",
+      "No opposite positions, also not across accounts or NQ against MNQ.",
+      "No trading the same strategy together with other people. A copier is allowed only between the trader's own accounts, with the trader placing the leader trade by hand.",
+      "No stacks of limit orders at one price and no tight brackets that live off the simulator's lack of slippage."
+     ],
+     "sources": {
+      "rules": [
+       "https://help.alpha-futures.com/en/articles/11634907-advanced-account-overview",
+       "https://alpha-futures.com/product/advanced",
+       "https://help.alpha-futures.com/en/articles/9491999-maximum-loss-limit-mll",
+       "https://help.alpha-futures.com/en/articles/9492048-consistency-rule",
+       "https://help.alpha-futures.com/en/articles/9492063-news-trading-policy",
+       "https://help.alpha-futures.com/en/articles/9508585-prohibited-trading-practices"
+      ],
+      "fees": [
+       "https://help.alpha-futures.com/en/articles/11634907-advanced-account-overview",
+       "https://help.alpha-futures.com/en/articles/9492077-reset",
+       "https://alpha-futures.com/#pricing",
+       "https://alpha-futures.com/api/checkout/v2/accounts/plans/"
+      ],
+      "payout": [
+       "https://help.alpha-futures.com/en/articles/9492051-payout-policy",
+       "https://alpha-futures.com/posts/alpha-futures-payout-rules-2026",
+       "https://help.alpha-futures.com/en/articles/10743344-path-to-live-structure"
+      ]
+     },
+     "notes": "Payment is monthly until the evaluation is passed; a rebill resets a failed account. The $1,000 minimum with the 50% share means at least $2,000 profit in the account before the first payout. Anyone holding an Advanced account may hold 3 qualified accounts in all.",
+     "flags": [],
+     "rules_ready": true,
+     "ready": true
+    },
+    {
+     "id": "alpha-advanced-150k",
+     "plan": "Advanced",
+     "size": 150000,
+     "kind": "evaluation",
+     "steps": [
+      {
+       "target": 12000,
+       "min_days": 3,
+       "consistency": 0.4,
+       "consistency_basis": "best day as share of the net profit so far",
+       "max_calendar_days": null
+      }
+     ],
+     "loss": {
+      "amount": 5250,
+      "type": "eod",
+      "locks_at": 0,
+      "counts_open_losses": true
+     },
+     "daily_loss": null,
+     "max_contracts": {
+      "nq": 15,
+      "mnq": 150
+     },
+     "fees": {
+      "price": 489,
+      "billing": "monthly",
+      "activation": 0,
+      "reset": 449,
+      "max_resets": null,
+      "qualified_reset": null,
+      "max_qualified_resets": null
+     },
+     "funded": {
+      "start": "New balance $150,000, floor $144,750",
+      "loss": {
+       "amount": 5250,
+       "type": "eod",
+       "locks_at": 0,
+       "counts_open_losses": true
+      },
+      "daily_loss": null,
+      "scaling": null,
+      "payout": {
+       "split": 0.9,
+       "first_tier": null,
+       "min_days": 5,
+       "day_min_profit": 200,
+       "consistency": null,
+       "consistency_basis": null,
+       "min": 1000,
+       "cap": 15000,
+       "cap_list": null,
+       "share_of_profit": 0.5,
+       "buffer": null,
+       "max_payouts": null,
+       "max_per_month": 4,
+       "wait_days": null,
+       "floor_after": "unchanged: a payout lowers the balance only, the floor never goes down and stays at the starting balance once locked"
+      },
+      "ends": "No fixed end. The firm may review or move the trader to a live account after 5 payouts on one account, large payouts over time or outstanding results; all qualified accounts are then closed."
+     },
+     "news": {
+      "evaluation": "no restriction",
+      "funded": "no restriction"
+     },
+     "max_funded_accounts": 3,
+     "bots_allowed": false,
+     "bots_note": "No bots here: AI, bots and any automated order placing are banned in the evaluation and on the qualified account. Signals are allowed only if every trade is placed, watched and managed by hand. This plan is a backtest of the firm's rules with signals taken by hand.",
+     "bots_source": [
+      "https://help.alpha-futures.com/en/articles/9508585-prohibited-trading-practices",
+      "https://alpha-futures.com/posts/can-you-use-a-trading-bot-on-alpha-futures-2026"
+     ],
+     "manual_rules": [
+      "No minimum holding time, but trades under 10 ticks AND under 2 minutes are not allowed as a clear pattern (roughly half of the profit or more).",
+      "No strategies with 100 or more trades a day, by hand or not.",
+      "No full-size all-or-nothing trades, and the daily limit must not serve as the stop loss.",
+      "No opposite positions, also not across accounts or NQ against MNQ.",
+      "No trading the same strategy together with other people. A copier is allowed only between the trader's own accounts, with the trader placing the leader trade by hand.",
+      "No stacks of limit orders at one price and no tight brackets that live off the simulator's lack of slippage."
+     ],
+     "sources": {
+      "rules": [
+       "https://help.alpha-futures.com/en/articles/11634907-advanced-account-overview",
+       "https://alpha-futures.com/product/advanced",
+       "https://help.alpha-futures.com/en/articles/9491999-maximum-loss-limit-mll",
+       "https://help.alpha-futures.com/en/articles/9492048-consistency-rule",
+       "https://help.alpha-futures.com/en/articles/9492063-news-trading-policy",
+       "https://help.alpha-futures.com/en/articles/9508585-prohibited-trading-practices"
+      ],
+      "fees": [
+       "https://help.alpha-futures.com/en/articles/11634907-advanced-account-overview",
+       "https://help.alpha-futures.com/en/articles/9492077-reset",
+       "https://alpha-futures.com/#pricing",
+       "https://alpha-futures.com/api/checkout/v2/accounts/plans/"
+      ],
+      "payout": [
+       "https://help.alpha-futures.com/en/articles/9492051-payout-policy",
+       "https://alpha-futures.com/posts/alpha-futures-payout-rules-2026",
+       "https://help.alpha-futures.com/en/articles/10743344-path-to-live-structure"
+      ]
+     },
+     "notes": "Payment is monthly until the evaluation is passed; a rebill resets a failed account. The $1,000 minimum with the 50% share means at least $2,000 profit in the account before the first payout. Anyone holding an Advanced account may hold 3 qualified accounts in all.",
+     "flags": [],
+     "rules_ready": true,
+     "ready": true
+    },
+    {
+     "id": "alpha-direct-25k",
+     "plan": "Direct",
+     "size": 25000,
+     "kind": "instant",
+     "steps": [],
+     "loss": {
+      "amount": 1000,
+      "type": "eod",
+      "locks_at": 0,
+      "counts_open_losses": true
+     },
+     "daily_loss": {
+      "amount": 500,
+      "type": "soft"
+     },
+     "max_contracts": {
+      "nq": 2,
+      "mnq": 20
+     },
+     "fees": {
+      "price": 349,
+      "billing": "once",
+      "activation": 0,
+      "reset": null,
+      "max_resets": null,
+      "qualified_reset": null,
+      "max_qualified_resets": null
+     },
+     "funded": {
+      "start": "Starts funded: balance $25,000, floor $24,000",
+      "loss": {
+       "amount": 1000,
+       "type": "eod",
+       "locks_at": 0,
+       "counts_open_losses": true
+      },
+      "daily_loss": {
+       "amount": 500,
+       "type": "soft"
+      },
+      "scaling": null,
+      "payout": {
+       "split": 0.9,
+       "first_tier": null,
+       "min_days": null,
+       "day_min_profit": null,
+       "consistency": 0.2,
+       "consistency_basis": "best day as share of the net profit since the last payout request; does not break the account, only blocks the request",
+       "min": 500,
+       "cap": 1000,
+       "cap_list": null,
+       "share_of_profit": null,
+       "buffer": null,
+       "max_payouts": null,
+       "max_per_month": 4,
+       "wait_days": null,
+       "floor_after": "unchanged: a payout lowers the balance only, the floor never goes down and stays at the starting balance once locked",
+       "cycle_profit_first": 1500,
+       "cycle_profit_later": 1000
+      },
+      "ends": "No fixed end. The firm may review or move the trader to a live account after 5 payouts on one account, large payouts over time or outstanding results; all qualified accounts are then closed."
+     },
+     "news": {
+      "evaluation": null,
+      "funded": "Holding is allowed, but no order may be filled from 2 minutes before to 2 minutes after red-folder events on ForexFactory (USD for NQ). First time: that trade's profit is void, the payout is denied and a warning is given; after that the account is lost."
+     },
+     "max_funded_accounts": 5,
+     "bots_allowed": false,
+     "bots_note": "No bots here: AI, bots and any automated order placing are banned in the evaluation and on the qualified account. Signals are allowed only if every trade is placed, watched and managed by hand. This plan is a backtest of the firm's rules with signals taken by hand.",
+     "bots_source": [
+      "https://help.alpha-futures.com/en/articles/9508585-prohibited-trading-practices",
+      "https://alpha-futures.com/posts/can-you-use-a-trading-bot-on-alpha-futures-2026"
+     ],
+     "manual_rules": [
+      "No minimum holding time, but trades under 10 ticks AND under 2 minutes are not allowed as a clear pattern (roughly half of the profit or more).",
+      "No strategies with 100 or more trades a day, by hand or not.",
+      "No full-size all-or-nothing trades, and the daily limit must not serve as the stop loss.",
+      "No opposite positions, also not across accounts or NQ against MNQ.",
+      "No trading the same strategy together with other people. A copier is allowed only between the trader's own accounts, with the trader placing the leader trade by hand.",
+      "No stacks of limit orders at one price and no tight brackets that live off the simulator's lack of slippage."
+     ],
+     "sources": {
+      "rules": [
+       "https://help.alpha-futures.com/en/articles/15838742-direct-account-overview",
+       "https://alpha-futures.com/product/direct",
+       "https://help.alpha-futures.com/en/articles/9492014-daily-loss-guard",
+       "https://help.alpha-futures.com/en/articles/9491999-maximum-loss-limit-mll",
+       "https://help.alpha-futures.com/en/articles/9492048-consistency-rule",
+       "https://help.alpha-futures.com/en/articles/9492063-news-trading-policy",
+       "https://help.alpha-futures.com/en/articles/9508585-prohibited-trading-practices"
+      ],
+      "fees": [
+       "https://help.alpha-futures.com/en/articles/15838742-direct-account-overview",
+       "https://alpha-futures.com/#pricing",
+       "https://alpha-futures.com/api/checkout/v2/accounts/plans/"
+      ],
+      "payout": [
+       "https://help.alpha-futures.com/en/articles/9492051-payout-policy",
+       "https://alpha-futures.com/posts/alpha-futures-payout-rules-2026",
+       "https://help.alpha-futures.com/en/articles/10743344-path-to-live-structure"
+      ]
+     },
+     "notes": "No evaluation, one payment, no reset offered. No winning-day count: a payout needs the profit goal of the cycle and the 20% rule. After a payout the goal starts again from zero and leftover profit does not count. The 20% rule alone needs at least 5 profitable days.",
+     "flags": [
+      "At exactly the consistency limit the help centre allows the payout (day not greater than the limit), the firm's payout article does not (not greater than or equal).",
+      "No page says that the 50% share of the other plans holds here, or that it does not; the pages name only profit goal, consistency, minimum and maximum. Taken as no share limit."
+     ],
+     "rules_ready": true,
+     "ready": true
+    },
+    {
+     "id": "alpha-direct-50k",
+     "plan": "Direct",
+     "size": 50000,
+     "kind": "instant",
+     "steps": [],
+     "loss": {
+      "amount": 2000,
+      "type": "eod",
+      "locks_at": 0,
+      "counts_open_losses": true
+     },
+     "daily_loss": {
+      "amount": 1000,
+      "type": "soft"
+     },
+     "max_contracts": {
+      "nq": 4,
+      "mnq": 40
+     },
+     "fees": {
+      "price": 519,
+      "billing": "once",
+      "activation": 0,
+      "reset": null,
+      "max_resets": null,
+      "qualified_reset": null,
+      "max_qualified_resets": null
+     },
+     "funded": {
+      "start": "Starts funded: balance $50,000, floor $48,000",
+      "loss": {
+       "amount": 2000,
+       "type": "eod",
+       "locks_at": 0,
+       "counts_open_losses": true
+      },
+      "daily_loss": {
+       "amount": 1000,
+       "type": "soft"
+      },
+      "scaling": null,
+      "payout": {
+       "split": 0.9,
+       "first_tier": null,
+       "min_days": null,
+       "day_min_profit": null,
+       "consistency": 0.2,
+       "consistency_basis": "best day as share of the net profit since the last payout request; does not break the account, only blocks the request",
+       "min": 500,
+       "cap": 2000,
+       "cap_list": null,
+       "share_of_profit": null,
+       "buffer": null,
+       "max_payouts": null,
+       "max_per_month": 4,
+       "wait_days": null,
+       "floor_after": "unchanged: a payout lowers the balance only, the floor never goes down and stays at the starting balance once locked",
+       "cycle_profit_first": 3000,
+       "cycle_profit_later": 2000
+      },
+      "ends": "No fixed end. The firm may review or move the trader to a live account after 5 payouts on one account, large payouts over time or outstanding results; all qualified accounts are then closed."
+     },
+     "news": {
+      "evaluation": null,
+      "funded": "Holding is allowed, but no order may be filled from 2 minutes before to 2 minutes after red-folder events on ForexFactory (USD for NQ). First time: that trade's profit is void, the payout is denied and a warning is given; after that the account is lost."
+     },
+     "max_funded_accounts": 5,
+     "bots_allowed": false,
+     "bots_note": "No bots here: AI, bots and any automated order placing are banned in the evaluation and on the qualified account. Signals are allowed only if every trade is placed, watched and managed by hand. This plan is a backtest of the firm's rules with signals taken by hand.",
+     "bots_source": [
+      "https://help.alpha-futures.com/en/articles/9508585-prohibited-trading-practices",
+      "https://alpha-futures.com/posts/can-you-use-a-trading-bot-on-alpha-futures-2026"
+     ],
+     "manual_rules": [
+      "No minimum holding time, but trades under 10 ticks AND under 2 minutes are not allowed as a clear pattern (roughly half of the profit or more).",
+      "No strategies with 100 or more trades a day, by hand or not.",
+      "No full-size all-or-nothing trades, and the daily limit must not serve as the stop loss.",
+      "No opposite positions, also not across accounts or NQ against MNQ.",
+      "No trading the same strategy together with other people. A copier is allowed only between the trader's own accounts, with the trader placing the leader trade by hand.",
+      "No stacks of limit orders at one price and no tight brackets that live off the simulator's lack of slippage."
+     ],
+     "sources": {
+      "rules": [
+       "https://help.alpha-futures.com/en/articles/15838742-direct-account-overview",
+       "https://alpha-futures.com/product/direct",
+       "https://help.alpha-futures.com/en/articles/9492014-daily-loss-guard",
+       "https://help.alpha-futures.com/en/articles/9491999-maximum-loss-limit-mll",
+       "https://help.alpha-futures.com/en/articles/9492048-consistency-rule",
+       "https://help.alpha-futures.com/en/articles/9492063-news-trading-policy",
+       "https://help.alpha-futures.com/en/articles/9508585-prohibited-trading-practices"
+      ],
+      "fees": [
+       "https://help.alpha-futures.com/en/articles/15838742-direct-account-overview",
+       "https://alpha-futures.com/#pricing",
+       "https://alpha-futures.com/api/checkout/v2/accounts/plans/"
+      ],
+      "payout": [
+       "https://help.alpha-futures.com/en/articles/9492051-payout-policy",
+       "https://alpha-futures.com/posts/alpha-futures-payout-rules-2026",
+       "https://help.alpha-futures.com/en/articles/10743344-path-to-live-structure"
+      ]
+     },
+     "notes": "No evaluation, one payment, no reset offered. No winning-day count: a payout needs the profit goal of the cycle and the 20% rule. After a payout the goal starts again from zero and leftover profit does not count. The 20% rule alone needs at least 5 profitable days.",
+     "flags": [
+      "At exactly the consistency limit the help centre allows the payout (day not greater than the limit), the firm's payout article does not (not greater than or equal).",
+      "No page says that the 50% share of the other plans holds here, or that it does not; the pages name only profit goal, consistency, minimum and maximum. Taken as no share limit."
+     ],
+     "rules_ready": true,
+     "ready": true
+    },
+    {
+     "id": "alpha-direct-100k",
+     "plan": "Direct",
+     "size": 100000,
+     "kind": "instant",
+     "steps": [],
+     "loss": {
+      "amount": 3000,
+      "type": "eod",
+      "locks_at": 0,
+      "counts_open_losses": true
+     },
+     "daily_loss": {
+      "amount": 2000,
+      "type": "soft"
+     },
+     "max_contracts": {
+      "nq": 8,
+      "mnq": 80
+     },
+     "fees": {
+      "price": 689,
+      "billing": "once",
+      "activation": 0,
+      "reset": null,
+      "max_resets": null,
+      "qualified_reset": null,
+      "max_qualified_resets": null
+     },
+     "funded": {
+      "start": "Starts funded: balance $100,000, floor $97,000",
+      "loss": {
+       "amount": 3000,
+       "type": "eod",
+       "locks_at": 0,
+       "counts_open_losses": true
+      },
+      "daily_loss": {
+       "amount": 2000,
+       "type": "soft"
+      },
+      "scaling": null,
+      "payout": {
+       "split": 0.9,
+       "first_tier": null,
+       "min_days": null,
+       "day_min_profit": null,
+       "consistency": 0.2,
+       "consistency_basis": "best day as share of the net profit since the last payout request; does not break the account, only blocks the request",
+       "min": 500,
+       "cap": 2500,
+       "cap_list": null,
+       "share_of_profit": null,
+       "buffer": null,
+       "max_payouts": null,
+       "max_per_month": 4,
+       "wait_days": null,
+       "floor_after": "unchanged: a payout lowers the balance only, the floor never goes down and stays at the starting balance once locked",
+       "cycle_profit_first": 6000,
+       "cycle_profit_later": 4000
+      },
+      "ends": "No fixed end. The firm may review or move the trader to a live account after 5 payouts on one account, large payouts over time or outstanding results; all qualified accounts are then closed."
+     },
+     "news": {
+      "evaluation": null,
+      "funded": "Holding is allowed, but no order may be filled from 2 minutes before to 2 minutes after red-folder events on ForexFactory (USD for NQ). First time: that trade's profit is void, the payout is denied and a warning is given; after that the account is lost."
+     },
+     "max_funded_accounts": 5,
+     "bots_allowed": false,
+     "bots_note": "No bots here: AI, bots and any automated order placing are banned in the evaluation and on the qualified account. Signals are allowed only if every trade is placed, watched and managed by hand. This plan is a backtest of the firm's rules with signals taken by hand.",
+     "bots_source": [
+      "https://help.alpha-futures.com/en/articles/9508585-prohibited-trading-practices",
+      "https://alpha-futures.com/posts/can-you-use-a-trading-bot-on-alpha-futures-2026"
+     ],
+     "manual_rules": [
+      "No minimum holding time, but trades under 10 ticks AND under 2 minutes are not allowed as a clear pattern (roughly half of the profit or more).",
+      "No strategies with 100 or more trades a day, by hand or not.",
+      "No full-size all-or-nothing trades, and the daily limit must not serve as the stop loss.",
+      "No opposite positions, also not across accounts or NQ against MNQ.",
+      "No trading the same strategy together with other people. A copier is allowed only between the trader's own accounts, with the trader placing the leader trade by hand.",
+      "No stacks of limit orders at one price and no tight brackets that live off the simulator's lack of slippage."
+     ],
+     "sources": {
+      "rules": [
+       "https://help.alpha-futures.com/en/articles/15838742-direct-account-overview",
+       "https://alpha-futures.com/product/direct",
+       "https://help.alpha-futures.com/en/articles/9492014-daily-loss-guard",
+       "https://help.alpha-futures.com/en/articles/9491999-maximum-loss-limit-mll",
+       "https://help.alpha-futures.com/en/articles/9492048-consistency-rule",
+       "https://help.alpha-futures.com/en/articles/9492063-news-trading-policy",
+       "https://help.alpha-futures.com/en/articles/9508585-prohibited-trading-practices"
+      ],
+      "fees": [
+       "https://help.alpha-futures.com/en/articles/15838742-direct-account-overview",
+       "https://alpha-futures.com/#pricing",
+       "https://alpha-futures.com/api/checkout/v2/accounts/plans/"
+      ],
+      "payout": [
+       "https://help.alpha-futures.com/en/articles/9492051-payout-policy",
+       "https://alpha-futures.com/posts/alpha-futures-payout-rules-2026",
+       "https://help.alpha-futures.com/en/articles/10743344-path-to-live-structure"
+      ]
+     },
+     "notes": "No evaluation, one payment, no reset offered. No winning-day count: a payout needs the profit goal of the cycle and the 20% rule. After a payout the goal starts again from zero and leftover profit does not count. The 20% rule alone needs at least 5 profitable days.",
+     "flags": [
+      "At exactly the consistency limit the help centre allows the payout (day not greater than the limit), the firm's payout article does not (not greater than or equal).",
+      "No page says that the 50% share of the other plans holds here, or that it does not; the pages name only profit goal, consistency, minimum and maximum. Taken as no share limit."
+     ],
+     "rules_ready": true,
+     "ready": true
+    },
+    {
+     "id": "alpha-direct-150k",
+     "plan": "Direct",
+     "size": 150000,
+     "kind": "instant",
+     "steps": [],
+     "loss": {
+      "amount": 4500,
+      "type": "eod",
+      "locks_at": 0,
+      "counts_open_losses": true
+     },
+     "daily_loss": {
+      "amount": 3000,
+      "type": "soft"
+     },
+     "max_contracts": {
+      "nq": 10,
+      "mnq": 100
+     },
+     "fees": {
+      "price": 859,
+      "billing": "once",
+      "activation": 0,
+      "reset": null,
+      "max_resets": null,
+      "qualified_reset": null,
+      "max_qualified_resets": null
+     },
+     "funded": {
+      "start": "Starts funded: balance $150,000, floor $145,500",
+      "loss": {
+       "amount": 4500,
+       "type": "eod",
+       "locks_at": 0,
+       "counts_open_losses": true
+      },
+      "daily_loss": {
+       "amount": 3000,
+       "type": "soft"
+      },
+      "scaling": null,
+      "payout": {
+       "split": 0.9,
+       "first_tier": null,
+       "min_days": null,
+       "day_min_profit": null,
+       "consistency": 0.2,
+       "consistency_basis": "best day as share of the net profit since the last payout request; does not break the account, only blocks the request",
+       "min": 500,
+       "cap": 3000,
+       "cap_list": null,
+       "share_of_profit": null,
+       "buffer": null,
+       "max_payouts": null,
+       "max_per_month": 4,
+       "wait_days": null,
+       "floor_after": "unchanged: a payout lowers the balance only, the floor never goes down and stays at the starting balance once locked",
+       "cycle_profit_first": 9000,
+       "cycle_profit_later": 6000
+      },
+      "ends": "No fixed end. The firm may review or move the trader to a live account after 5 payouts on one account, large payouts over time or outstanding results; all qualified accounts are then closed."
+     },
+     "news": {
+      "evaluation": null,
+      "funded": "Holding is allowed, but no order may be filled from 2 minutes before to 2 minutes after red-folder events on ForexFactory (USD for NQ). First time: that trade's profit is void, the payout is denied and a warning is given; after that the account is lost."
+     },
+     "max_funded_accounts": 5,
+     "bots_allowed": false,
+     "bots_note": "No bots here: AI, bots and any automated order placing are banned in the evaluation and on the qualified account. Signals are allowed only if every trade is placed, watched and managed by hand. This plan is a backtest of the firm's rules with signals taken by hand.",
+     "bots_source": [
+      "https://help.alpha-futures.com/en/articles/9508585-prohibited-trading-practices",
+      "https://alpha-futures.com/posts/can-you-use-a-trading-bot-on-alpha-futures-2026"
+     ],
+     "manual_rules": [
+      "No minimum holding time, but trades under 10 ticks AND under 2 minutes are not allowed as a clear pattern (roughly half of the profit or more).",
+      "No strategies with 100 or more trades a day, by hand or not.",
+      "No full-size all-or-nothing trades, and the daily limit must not serve as the stop loss.",
+      "No opposite positions, also not across accounts or NQ against MNQ.",
+      "No trading the same strategy together with other people. A copier is allowed only between the trader's own accounts, with the trader placing the leader trade by hand.",
+      "No stacks of limit orders at one price and no tight brackets that live off the simulator's lack of slippage."
+     ],
+     "sources": {
+      "rules": [
+       "https://help.alpha-futures.com/en/articles/15838742-direct-account-overview",
+       "https://alpha-futures.com/product/direct",
+       "https://help.alpha-futures.com/en/articles/9492014-daily-loss-guard",
+       "https://help.alpha-futures.com/en/articles/9491999-maximum-loss-limit-mll",
+       "https://help.alpha-futures.com/en/articles/9492048-consistency-rule",
+       "https://help.alpha-futures.com/en/articles/9492063-news-trading-policy",
+       "https://help.alpha-futures.com/en/articles/9508585-prohibited-trading-practices"
+      ],
+      "fees": [
+       "https://help.alpha-futures.com/en/articles/15838742-direct-account-overview",
+       "https://alpha-futures.com/#pricing",
+       "https://alpha-futures.com/api/checkout/v2/accounts/plans/"
+      ],
+      "payout": [
+       "https://help.alpha-futures.com/en/articles/9492051-payout-policy",
+       "https://alpha-futures.com/posts/alpha-futures-payout-rules-2026",
+       "https://help.alpha-futures.com/en/articles/10743344-path-to-live-structure"
+      ]
+     },
+     "notes": "No evaluation, one payment, no reset offered. No winning-day count: a payout needs the profit goal of the cycle and the 20% rule. After a payout the goal starts again from zero and leftover profit does not count. The 20% rule alone needs at least 5 profitable days.",
+     "flags": [
+      "At exactly the consistency limit the help centre allows the payout (day not greater than the limit), the firm's payout article does not (not greater than or equal).",
+      "No page says that the 50% share of the other plans holds here, or that it does not; the pages name only profit goal, consistency, minimum and maximum. Taken as no share limit."
+     ],
+     "rules_ready": true,
+     "ready": true
+    },
+    {
+     "id": "alpha-static-5k",
+     "plan": "Static (OPS 003)",
+     "size": 5000,
+     "kind": "evaluation",
+     "steps": [
+      {
+       "target": 400,
+       "min_days": 1,
+       "consistency": null,
+       "consistency_basis": null,
+       "max_calendar_days": null
+      }
+     ],
+     "loss": {
+      "amount": 200,
+      "type": "static",
+      "locks_at": null,
+      "counts_open_losses": true
+     },
+     "daily_loss": null,
+     "max_contracts": {
+      "nq": 0,
+      "mnq": 5
+     },
+     "fees": {
+      "price": 70,
+      "billing": "once",
+      "activation": 0,
+      "reset": null,
+      "max_resets": 0,
+      "qualified_reset": null,
+      "max_qualified_resets": null
+     },
+     "funded": {
+      "start": "New balance $5,000, floor fixed at $4,800",
+      "loss": {
+       "amount": 200,
+       "type": "static",
+       "locks_at": null,
+       "counts_open_losses": true
+      },
+      "daily_loss": null,
+      "scaling": null,
+      "payout": {
+       "split": 0.9,
+       "first_tier": null,
+       "min_days": 5,
+       "day_min_profit": 100,
+       "consistency": null,
+       "consistency_basis": null,
+       "min": 200,
+       "cap": 2000,
+       "cap_list": null,
+       "share_of_profit": 0.5,
+       "buffer": null,
+       "max_payouts": null,
+       "max_per_month": null,
+       "wait_days": null,
+       "floor_after": "Does not move, stays below the start by the full loss amount."
+      },
+      "ends": "No fixed end. The firm may review or move the trader to a live account after 5 payouts on one account, large payouts over time or outstanding results; all qualified accounts are then closed."
+     },
+     "news": {
+      "evaluation": "no restriction",
+      "funded": "no restriction"
+     },
+     "max_funded_accounts": 5,
+     "bots_allowed": false,
+     "bots_note": "No bots here: AI, bots and any automated order placing are banned in the evaluation and on the qualified account. Signals are allowed only if every trade is placed, watched and managed by hand. This plan is a backtest of the firm's rules with signals taken by hand.",
+     "bots_source": [
+      "https://help.alpha-futures.com/en/articles/9508585-prohibited-trading-practices",
+      "https://alpha-futures.com/posts/can-you-use-a-trading-bot-on-alpha-futures-2026"
+     ],
+     "manual_rules": [
+      "No minimum holding time, but trades under 10 ticks AND under 2 minutes are not allowed as a clear pattern (roughly half of the profit or more).",
+      "No strategies with 100 or more trades a day, by hand or not.",
+      "No full-size all-or-nothing trades, and the daily limit must not serve as the stop loss.",
+      "No opposite positions, also not across accounts or NQ against MNQ.",
+      "No trading the same strategy together with other people. A copier is allowed only between the trader's own accounts, with the trader placing the leader trade by hand.",
+      "No stacks of limit orders at one price and no tight brackets that live off the simulator's lack of slippage."
+     ],
+     "sources": {
+      "rules": [
+       "https://help.alpha-futures.com/en/articles/19007898-static-account-overview",
+       "https://alpha-futures.com/ops-003",
+       "https://alpha-futures.com/posts/ops-003-static-plan-2026",
+       "https://help.alpha-futures.com/en/articles/9491999-maximum-loss-limit-mll",
+       "https://help.alpha-futures.com/en/articles/9492048-consistency-rule",
+       "https://help.alpha-futures.com/en/articles/9492063-news-trading-policy",
+       "https://help.alpha-futures.com/en/articles/9508585-prohibited-trading-practices"
+      ],
+      "fees": [
+       "https://help.alpha-futures.com/en/articles/19007898-static-account-overview",
+       "https://alpha-futures.com/ops-003",
+       "https://alpha-futures.com/#pricing",
+       "https://alpha-futures.com/api/checkout/v2/accounts/plans/"
+      ],
+      "payout": [
+       "https://help.alpha-futures.com/en/articles/9492051-payout-policy",
+       "https://alpha-futures.com/posts/alpha-futures-payout-rules-2026",
+       "https://help.alpha-futures.com/en/articles/10743344-path-to-live-structure"
+      ]
+     },
+     "notes": "Limited release, on sale on 2026-12-24. Micros only. The floor never moves in either stage. No reset. The shop fills in a code for half price by itself; the list price is given here.",
+     "flags": [
+      "Minimum days: only the shop's own plan data says 1; the pages name none."
+     ],
+     "rules_ready": true,
+     "ready": true
+    },
+    {
+     "id": "alpha-static-10k",
+     "plan": "Static (OPS 003)",
+     "size": 10000,
+     "kind": "evaluation",
+     "steps": [
+      {
+       "target": 800,
+       "min_days": 1,
+       "consistency": null,
+       "consistency_basis": null,
+       "max_calendar_days": null
+      }
+     ],
+     "loss": {
+      "amount": 400,
+      "type": "static",
+      "locks_at": null,
+      "counts_open_losses": true
+     },
+     "daily_loss": null,
+     "max_contracts": {
+      "nq": 0,
+      "mnq": 10
+     },
+     "fees": {
+      "price": 110,
+      "billing": "once",
+      "activation": 0,
+      "reset": null,
+      "max_resets": 0,
+      "qualified_reset": null,
+      "max_qualified_resets": null
+     },
+     "funded": {
+      "start": "New balance $10,000, floor fixed at $9,600",
+      "loss": {
+       "amount": 400,
+       "type": "static",
+       "locks_at": null,
+       "counts_open_losses": true
+      },
+      "daily_loss": null,
+      "scaling": null,
+      "payout": {
+       "split": 0.9,
+       "first_tier": null,
+       "min_days": 5,
+       "day_min_profit": 100,
+       "consistency": null,
+       "consistency_basis": null,
+       "min": 200,
+       "cap": 2500,
+       "cap_list": null,
+       "share_of_profit": 0.5,
+       "buffer": null,
+       "max_payouts": null,
+       "max_per_month": null,
+       "wait_days": null,
+       "floor_after": "Does not move, stays below the start by the full loss amount."
+      },
+      "ends": "No fixed end. The firm may review or move the trader to a live account after 5 payouts on one account, large payouts over time or outstanding results; all qualified accounts are then closed."
+     },
+     "news": {
+      "evaluation": "no restriction",
+      "funded": "no restriction"
+     },
+     "max_funded_accounts": 5,
+     "bots_allowed": false,
+     "bots_note": "No bots here: AI, bots and any automated order placing are banned in the evaluation and on the qualified account. Signals are allowed only if every trade is placed, watched and managed by hand. This plan is a backtest of the firm's rules with signals taken by hand.",
+     "bots_source": [
+      "https://help.alpha-futures.com/en/articles/9508585-prohibited-trading-practices",
+      "https://alpha-futures.com/posts/can-you-use-a-trading-bot-on-alpha-futures-2026"
+     ],
+     "manual_rules": [
+      "No minimum holding time, but trades under 10 ticks AND under 2 minutes are not allowed as a clear pattern (roughly half of the profit or more).",
+      "No strategies with 100 or more trades a day, by hand or not.",
+      "No full-size all-or-nothing trades, and the daily limit must not serve as the stop loss.",
+      "No opposite positions, also not across accounts or NQ against MNQ.",
+      "No trading the same strategy together with other people. A copier is allowed only between the trader's own accounts, with the trader placing the leader trade by hand.",
+      "No stacks of limit orders at one price and no tight brackets that live off the simulator's lack of slippage."
+     ],
+     "sources": {
+      "rules": [
+       "https://help.alpha-futures.com/en/articles/19007898-static-account-overview",
+       "https://alpha-futures.com/ops-003",
+       "https://alpha-futures.com/posts/ops-003-static-plan-2026",
+       "https://help.alpha-futures.com/en/articles/9491999-maximum-loss-limit-mll",
+       "https://help.alpha-futures.com/en/articles/9492048-consistency-rule",
+       "https://help.alpha-futures.com/en/articles/9492063-news-trading-policy",
+       "https://help.alpha-futures.com/en/articles/9508585-prohibited-trading-practices"
+      ],
+      "fees": [
+       "https://help.alpha-futures.com/en/articles/19007898-static-account-overview",
+       "https://alpha-futures.com/ops-003",
+       "https://alpha-futures.com/#pricing",
+       "https://alpha-futures.com/api/checkout/v2/accounts/plans/"
+      ],
+      "payout": [
+       "https://help.alpha-futures.com/en/articles/9492051-payout-policy",
+       "https://alpha-futures.com/posts/alpha-futures-payout-rules-2026",
+       "https://help.alpha-futures.com/en/articles/10743344-path-to-live-structure"
+      ]
+     },
+     "notes": "Limited release, on sale on 2026-12-24. Micros only. The floor never moves in either stage. No reset. The shop fills in a code for half price by itself; the list price is given here.",
+     "flags": [
+      "Minimum days: only the shop's own plan data says 1; the pages name none."
+     ],
+     "rules_ready": true,
+     "ready": true
+    },
+    {
+     "id": "alpha-static-15k",
+     "plan": "Static (OPS 003)",
+     "size": 15000,
+     "kind": "evaluation",
+     "steps": [
+      {
+       "target": 1200,
+       "min_days": 1,
+       "consistency": null,
+       "consistency_basis": null,
+       "max_calendar_days": null
+      }
+     ],
+     "loss": {
+      "amount": 600,
+      "type": "static",
+      "locks_at": null,
+      "counts_open_losses": true
+     },
+     "daily_loss": null,
+     "max_contracts": {
+      "nq": 0,
+      "mnq": 15
+     },
+     "fees": {
+      "price": 190,
+      "billing": "once",
+      "activation": 0,
+      "reset": null,
+      "max_resets": 0,
+      "qualified_reset": null,
+      "max_qualified_resets": null
+     },
+     "funded": {
+      "start": "New balance $15,000, floor fixed at $14,400",
+      "loss": {
+       "amount": 600,
+       "type": "static",
+       "locks_at": null,
+       "counts_open_losses": true
+      },
+      "daily_loss": null,
+      "scaling": null,
+      "payout": {
+       "split": 0.9,
+       "first_tier": null,
+       "min_days": 5,
+       "day_min_profit": 100,
+       "consistency": null,
+       "consistency_basis": null,
+       "min": 200,
+       "cap": 3000,
+       "cap_list": null,
+       "share_of_profit": 0.5,
+       "buffer": null,
+       "max_payouts": null,
+       "max_per_month": null,
+       "wait_days": null,
+       "floor_after": "Does not move, stays below the start by the full loss amount."
+      },
+      "ends": "No fixed end. The firm may review or move the trader to a live account after 5 payouts on one account, large payouts over time or outstanding results; all qualified accounts are then closed."
+     },
+     "news": {
+      "evaluation": "no restriction",
+      "funded": "no restriction"
+     },
+     "max_funded_accounts": 5,
+     "bots_allowed": false,
+     "bots_note": "No bots here: AI, bots and any automated order placing are banned in the evaluation and on the qualified account. Signals are allowed only if every trade is placed, watched and managed by hand. This plan is a backtest of the firm's rules with signals taken by hand.",
+     "bots_source": [
+      "https://help.alpha-futures.com/en/articles/9508585-prohibited-trading-practices",
+      "https://alpha-futures.com/posts/can-you-use-a-trading-bot-on-alpha-futures-2026"
+     ],
+     "manual_rules": [
+      "No minimum holding time, but trades under 10 ticks AND under 2 minutes are not allowed as a clear pattern (roughly half of the profit or more).",
+      "No strategies with 100 or more trades a day, by hand or not.",
+      "No full-size all-or-nothing trades, and the daily limit must not serve as the stop loss.",
+      "No opposite positions, also not across accounts or NQ against MNQ.",
+      "No trading the same strategy together with other people. A copier is allowed only between the trader's own accounts, with the trader placing the leader trade by hand.",
+      "No stacks of limit orders at one price and no tight brackets that live off the simulator's lack of slippage."
+     ],
+     "sources": {
+      "rules": [
+       "https://help.alpha-futures.com/en/articles/19007898-static-account-overview",
+       "https://alpha-futures.com/ops-003",
+       "https://alpha-futures.com/posts/ops-003-static-plan-2026",
+       "https://help.alpha-futures.com/en/articles/9491999-maximum-loss-limit-mll",
+       "https://help.alpha-futures.com/en/articles/9492048-consistency-rule",
+       "https://help.alpha-futures.com/en/articles/9492063-news-trading-policy",
+       "https://help.alpha-futures.com/en/articles/9508585-prohibited-trading-practices"
+      ],
+      "fees": [
+       "https://help.alpha-futures.com/en/articles/19007898-static-account-overview",
+       "https://alpha-futures.com/ops-003",
+       "https://alpha-futures.com/#pricing",
+       "https://alpha-futures.com/api/checkout/v2/accounts/plans/"
+      ],
+      "payout": [
+       "https://help.alpha-futures.com/en/articles/9492051-payout-policy",
+       "https://alpha-futures.com/posts/alpha-futures-payout-rules-2026",
+       "https://help.alpha-futures.com/en/articles/10743344-path-to-live-structure"
+      ]
+     },
+     "notes": "Limited release, on sale on 2026-12-24. Micros only. The floor never moves in either stage. No reset. The shop fills in a code for half price by itself; the list price is given here.",
+     "flags": [
+      "Minimum days: only the shop's own plan data says 1; the pages name none.",
+      "Reset: both pages say none is offered, the shop's plan data holds a price of $129 for this size. Treated as no reset."
+     ],
+     "rules_ready": true,
+     "ready": true
+    },
+    {
+     "id": "alpha-daily-50k",
+     "plan": "Alpha Daily (OPS 002)",
+     "size": 50000,
+     "kind": "evaluation",
+     "steps": [
+      {
+       "target": 4000,
+       "min_days": 3,
+       "consistency": 0.4,
+       "consistency_basis": "best day as share of the net profit so far",
+       "max_calendar_days": null
+      }
+     ],
+     "loss": {
+      "amount": 1750,
+      "type": "eod",
+      "locks_at": 0,
+      "counts_open_losses": true
+     },
+     "daily_loss": null,
+     "max_contracts": {
+      "nq": 3,
+      "mnq": 30
+     },
+     "fees": {
+      "price": 329,
+      "billing": "once",
+      "activation": 0,
+      "reset": null,
+      "max_resets": null,
+      "qualified_reset": null,
+      "max_qualified_resets": null
+     },
+     "funded": {
+      "start": "New balance $50,000, floor $48,250",
+      "loss": {
+       "amount": 1750,
+       "type": "eod",
+       "locks_at": 0,
+       "counts_open_losses": true
+      },
+      "daily_loss": null,
+      "scaling": null,
+      "payout": {
+       "split": 0.9,
+       "first_tier": null,
+       "min_days": 1,
+       "day_min_profit": null,
+       "consistency": null,
+       "consistency_basis": null,
+       "min": 500,
+       "cap": 15000,
+       "cap_list": null,
+       "share_of_profit": null,
+       "buffer": 1850,
+       "max_payouts": null,
+       "max_per_month": null,
+       "wait_days": 1,
+       "floor_after": "unchanged: a payout lowers the balance only, the floor never goes down and stays at the starting balance once locked",
+       "cycle_profit_later": 500
+      },
+      "ends": "No fixed end. The firm may review or move the trader to a live account after 5 payouts on one account, large payouts over time or outstanding results; all qualified accounts are then closed.",
+      "daily_profit_to_live": 8000,
+      "live_cash_out": "Profit above the buffer, up to $10,000 over all accounts"
+     },
+     "news": {
+      "evaluation": "no restriction",
+      "funded": "no restriction"
+     },
+     "max_funded_accounts": 3,
+     "bots_allowed": false,
+     "bots_note": "No bots here: AI, bots and any automated order placing are banned in the evaluation and on the qualified account. Signals are allowed only if every trade is placed, watched and managed by hand. This plan is a backtest of the firm's rules with signals taken by hand.",
+     "bots_source": [
+      "https://help.alpha-futures.com/en/articles/9508585-prohibited-trading-practices",
+      "https://alpha-futures.com/posts/can-you-use-a-trading-bot-on-alpha-futures-2026"
+     ],
+     "manual_rules": [
+      "No minimum holding time, but trades under 10 ticks AND under 2 minutes are not allowed as a clear pattern (roughly half of the profit or more).",
+      "No strategies with 100 or more trades a day, by hand or not.",
+      "No full-size all-or-nothing trades, and the daily limit must not serve as the stop loss.",
+      "No opposite positions, also not across accounts or NQ against MNQ.",
+      "No trading the same strategy together with other people. A copier is allowed only between the trader's own accounts, with the trader placing the leader trade by hand.",
+      "No stacks of limit orders at one price and no tight brackets that live off the simulator's lack of slippage."
+     ],
+     "sources": {
+      "rules": [
+       "https://help.alpha-futures.com/en/articles/18783028-alpha-daily-account-overview",
+       "https://alpha-futures.com/posts/ops-002-alpha-daily-plan-2026",
+       "https://alpha-futures.com/ops-003",
+       "https://help.alpha-futures.com/en/articles/9491999-maximum-loss-limit-mll",
+       "https://help.alpha-futures.com/en/articles/9492048-consistency-rule",
+       "https://help.alpha-futures.com/en/articles/9492063-news-trading-policy",
+       "https://help.alpha-futures.com/en/articles/9508585-prohibited-trading-practices"
+      ],
+      "fees": [
+       "https://help.alpha-futures.com/en/articles/18783028-alpha-daily-account-overview",
+       "https://alpha-futures.com/posts/ops-002-alpha-daily-plan-2026",
+       "https://alpha-futures.com/#pricing",
+       "https://alpha-futures.com/api/checkout/v2/accounts/plans/"
+      ],
+      "payout": [
+       "https://help.alpha-futures.com/en/articles/9492051-payout-policy",
+       "https://alpha-futures.com/posts/alpha-futures-payout-rules-2026",
+       "https://help.alpha-futures.com/en/articles/10743344-path-to-live-structure"
+      ]
+     },
+     "notes": "Limited release, on sale on 2026-12-24. Payouts every day from the profit above the buffer. The shop fills in a code for 30% off by itself; the list price is given here.",
+     "flags": [
+      "Where the floor stops is not said for this plan. The general rule (starting balance, page of July 2026) is older than the plan, while the $1,850 buffer is $100 above the $1,750 loss limit, which would fit a stop at start + $100. 0 is entered from the general rule.",
+      "Reset price: help centre and article say $299, the shop's own plan data says $219. Left empty.",
+      "Not said whether the 4 payouts a month of the other plans hold here; the pages say every day."
+     ],
+     "rules_ready": false,
+     "ready": false
+    }
+   ]
+  }
+ ]
+}

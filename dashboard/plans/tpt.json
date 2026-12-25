@@ -1,0 +1,1246 @@
+{
+ "checked": "2026-12-24",
+ "key_notes": {
+  "complete": "every deciding number is filled in, some only from search extracts of the firm's blocked help centre (see evidence)",
+  "funded_reset": "price to restart a failed PRO account",
+  "small_withdrawal_fee": "fee when a withdrawal is not above up_to"
+ },
+ "excluded": [],
+ "firms": [
+  {
+   "firm": "Take Profit Trader",
+   "site": "https://takeprofittrader.com/",
+   "automation": {
+    "eval": false,
+    "funded": false,
+    "conditions": "Bots, automated systems and algorithmic execution are banned on every stage; signals have to be taken by hand. For trading signals by hand: following others by hand is allowed, but trading in real-time step with people you do not control is not, and the firm watches for matching times and sizes. Copiers only between own accounts and only approved tools. No opposite positions in the same or related products (long NQ with short MNQ) on any of your accounts. No minimum hold time and no scalping rule turned up in searches of the help centre; its policy page was not opened, so this is not proof there is none.",
+    "source": [
+     "https://takeprofittraderhelp.zendesk.com/hc/en-us/articles/34431153546397-TakeProfitTrader-Universal-Trading-Policies-UTP",
+     "https://takeprofittraderhelp.zendesk.com/hc/en-us/articles/15171769361053-PRO-Account-Rules",
+     "https://takeprofittraderhelp.zendesk.com/hc/en-us/articles/34431223270557-Independent-Trade-Execution-Policy",
+     "https://takeprofittraderhelp.zendesk.com/hc/en-us/articles/34431176505245-Trade-Copier-Policy"
+    ]
+   },
+   "flat_by": "16:55",
+   "overnight": false,
+   "weekend": false,
+   "news": "Test: no rule. PRO and PRO+: flat with no working orders from 1 minute before to 1 minute after FOMC (14:00), jobs report (08:30) and CPI.",
+   "commission": "NQ $4.50 and MNQ $1.50 per round turn on Test and PRO (home page); PRO+ pays the broker's own rates",
+   "commission_per_side": {
+    "nq": 2.25,
+    "mnq": 0.75
+   },
+   "commission_round_turn": {
+    "nq": 4.5,
+    "mnq": 1.5
+   },
+   "commission_source": [
+    "https://takeprofittrader.com/",
+    "https://takeprofittraderhelp.zendesk.com/hc/en-us/articles/15172548967069-Commissions-on-Test-and-PRO-accounts"
+   ],
+   "notes": "Three plan types since Nov 23, 2026. Prices are list prices; the site shows 40% off and no activation fee with a code (NOFEE40), which has been offered repeatedly. The firm closes open positions at 16:55; the rule itself is 17:00 New York (https://takeprofittraderhelp.zendesk.com/hc/en-us/articles/15170347090461-Rule-4-Trade-Approved-Products-During-Approved-Hours). Unlimited tests, at most 5 funded accounts. Older 75K and 100K plans and the old single plan are still in the site's product list but not offered. PRO+ Development is a smaller live account the firm may move a trader to; it cannot be bought.",
+   "plans": [
+    {
+     "id": "tpt-intraday-25k",
+     "plan": "Intraday",
+     "size": 25000,
+     "kind": "evaluation",
+     "steps": [
+      {
+       "target": 1500,
+       "min_days": 3,
+       "consistency": 0.5,
+       "consistency_basis": "share of total profit so far",
+       "max_calendar_days": null
+      }
+     ],
+     "loss": {
+      "amount": 1000,
+      "type": "intraday",
+      "locks_at": 0,
+      "counts_open_losses": true
+     },
+     "daily_loss": null,
+     "max_contracts": {
+      "nq": 3,
+      "mnq": 30
+     },
+     "fees": {
+      "price": 110,
+      "billing": "monthly",
+      "activation": 130,
+      "reset": 59,
+      "max_resets": null,
+      "funded_reset": 449,
+      "funded_max_resets": 3,
+      "sale": 66.0
+     },
+     "funded": {
+      "start": "PRO, simulated: new balance, floor = start minus the loss amount",
+      "loss": {
+       "amount": 1000,
+       "type": "intraday",
+       "locks_at": 0,
+       "counts_open_losses": true
+      },
+      "daily_loss": null,
+      "scaling": null,
+      "daily_profit_cap": 10000,
+      "news": "flat and no working orders from 1 minute before to 1 minute after FOMC (14:00), the jobs report and CPI (08:30)",
+      "payout": {
+       "split": 0.8,
+       "first_tier": null,
+       "min_days": 0,
+       "day_min_profit": null,
+       "consistency": null,
+       "consistency_basis": "",
+       "min": null,
+       "cap": null,
+       "cap_list": null,
+       "share_of_profit": null,
+       "buffer": 1000,
+       "max_payouts": null,
+       "wait_days": null,
+       "small_withdrawal_fee": {
+        "up_to": 250,
+        "fee": 50
+       },
+       "floor_after": null
+      },
+      "ends": "No fixed end. The firm may invite to PRO+, a live account: criteria not published, starts at $0 with the same loss amount (intraday), 90/10, no buffer, broker commissions; $5,000 of PRO profit stays frozen while it is active."
+     },
+     "sources": {
+      "rules": [
+       "https://takeprofittrader.com/",
+       "https://takeprofittraderhelp.zendesk.com/hc/en-us/articles/40866422052125-Intraday-Plan-Overview-Specifications",
+       "https://takeprofittraderhelp.zendesk.com/hc/en-us/articles/15170265979165-Rule-3-Stay-Within-Your-Drawdown-and-Daily-Loss-Limit",
+       "https://takeprofittraderhelp.zendesk.com/hc/en-us/articles/15170316538013-Rule-5-Be-Consistent",
+       "https://takeprofittraderhelp.zendesk.com/hc/en-us/articles/15171769361053-PRO-Account-Rules"
+      ],
+      "fees": [
+       "https://takeprofittrader.com/",
+       "https://takeprofittraderhelp.zendesk.com/hc/en-us/articles/40866422052125-Intraday-Plan-Overview-Specifications",
+       "https://takeprofittraderhelp.zendesk.com/hc/en-us/articles/15171895352733-Resetting-A-PRO-Account",
+       "https://takeprofittraderhelp.zendesk.com/hc/en-us/articles/15141145057053-Test-Subscriptions"
+      ],
+      "payout": [
+       "https://takeprofittrader.com/",
+       "https://takeprofittraderhelp.zendesk.com/hc/en-us/articles/15172219527581-PRO-Account-Profit-Split-Withdrawal-Rules",
+       "https://takeprofittraderhelp.zendesk.com/hc/en-us/articles/15172354954525-Withdrawal-Fees"
+      ]
+     },
+     "evidence": {
+      "opened": [
+       "https://takeprofittrader.com/"
+      ],
+      "search_extract": [
+       "the 50% in the consistency rule",
+       "that the floor stops at the starting balance",
+       "the size of the buffer",
+       "the minutes around news"
+      ],
+      "user_screenshots": [
+       "3 days",
+       "consistency only in the Test",
+       "buffer in PRO",
+       "drawdown type per stage",
+       "no payout limit",
+       "no scaling",
+       "news rule in PRO",
+       "$130 once for PRO",
+       "up to 3 PRO resets",
+       "commission",
+       "40% off"
+      ]
+     },
+     "complete": true,
+     "rules_ready": false,
+     "ready": false,
+     "flags": [
+      "The help centre is behind a bot check and was not opened. Read on the firm's open home page: price, reset, target, drawdown type and amount, daily limit, contracts, 3 days, daily profit limit, 80/20 split, no payout cap, no scaling, commission. Known only from search extracts of the help centre: see evidence.search_extract.",
+      "The commission page does not say in the extract whether exchange fees are inside the $4.50 / $1.50.",
+      "No minimum payout found; no page seen says what a payout does to the floor. It should not matter: the balance must stay at or above the buffer, and the floor has stopped at the starting balance by then."
+     ],
+     "notes": [
+      "Bots are not allowed at this firm on Test, PRO or PRO+: every trade has to be placed by hand (https://takeprofittraderhelp.zendesk.com/hc/en-us/articles/34431153546397-TakeProfitTrader-Universal-Trading-Policies-UTP and https://takeprofittraderhelp.zendesk.com/hc/en-us/articles/15171769361053-PRO-Account-Rules, search extracts). Signals are taken by hand here.",
+      "A best day of 50% or more does not fail the test, it raises the target to more than twice that day.",
+      "PRO stops for the day at $10,000 profit (positions are closed). That is a limit on the day, not on payouts.",
+      "News rule only on PRO and PRO+, not in the Test.",
+      "A failed test keeps being billed monthly until cancelled; a reset does not move the billing date. Passing ends the subscription.",
+      "Withdrawal starts above starting balance plus buffer; half of the buffer can be taken when the account is closed. Wallet withdrawals of $250 or less cost $50."
+     ]
+    },
+    {
+     "id": "tpt-intraday-50k",
+     "plan": "Intraday",
+     "size": 50000,
+     "kind": "evaluation",
+     "steps": [
+      {
+       "target": 3000,
+       "min_days": 3,
+       "consistency": 0.5,
+       "consistency_basis": "share of total profit so far",
+       "max_calendar_days": null
+      }
+     ],
+     "loss": {
+      "amount": 2000,
+      "type": "intraday",
+      "locks_at": 0,
+      "counts_open_losses": true
+     },
+     "daily_loss": null,
+     "max_contracts": {
+      "nq": 6,
+      "mnq": 60
+     },
+     "fees": {
+      "price": 150,
+      "billing": "monthly",
+      "activation": 130,
+      "reset": 89,
+      "max_resets": null,
+      "funded_reset": 649,
+      "funded_max_resets": 3,
+      "sale": 90.0
+     },
+     "funded": {
+      "start": "PRO, simulated: new balance, floor = start minus the loss amount",
+      "loss": {
+       "amount": 2000,
+       "type": "intraday",
+       "locks_at": 0,
+       "counts_open_losses": true
+      },
+      "daily_loss": null,
+      "scaling": null,
+      "daily_profit_cap": 10000,
+      "news": "flat and no working orders from 1 minute before to 1 minute after FOMC (14:00), the jobs report and CPI (08:30)",
+      "payout": {
+       "split": 0.8,
+       "first_tier": null,
+       "min_days": 0,
+       "day_min_profit": null,
+       "consistency": null,
+       "consistency_basis": "",
+       "min": null,
+       "cap": null,
+       "cap_list": null,
+       "share_of_profit": null,
+       "buffer": 2000,
+       "max_payouts": null,
+       "wait_days": null,
+       "small_withdrawal_fee": {
+        "up_to": 250,
+        "fee": 50
+       },
+       "floor_after": null
+      },
+      "ends": "No fixed end. The firm may invite to PRO+, a live account: criteria not published, starts at $0 with the same loss amount (intraday), 90/10, no buffer, broker commissions; $5,000 of PRO profit stays frozen while it is active."
+     },
+     "sources": {
+      "rules": [
+       "https://takeprofittrader.com/",
+       "https://takeprofittraderhelp.zendesk.com/hc/en-us/articles/40866422052125-Intraday-Plan-Overview-Specifications",
+       "https://takeprofittraderhelp.zendesk.com/hc/en-us/articles/15170265979165-Rule-3-Stay-Within-Your-Drawdown-and-Daily-Loss-Limit",
+       "https://takeprofittraderhelp.zendesk.com/hc/en-us/articles/15170316538013-Rule-5-Be-Consistent",
+       "https://takeprofittraderhelp.zendesk.com/hc/en-us/articles/15171769361053-PRO-Account-Rules"
+      ],
+      "fees": [
+       "https://takeprofittrader.com/",
+       "https://takeprofittraderhelp.zendesk.com/hc/en-us/articles/40866422052125-Intraday-Plan-Overview-Specifications",
+       "https://takeprofittraderhelp.zendesk.com/hc/en-us/articles/15171895352733-Resetting-A-PRO-Account",
+       "https://takeprofittraderhelp.zendesk.com/hc/en-us/articles/15141145057053-Test-Subscriptions"
+      ],
+      "payout": [
+       "https://takeprofittrader.com/",
+       "https://takeprofittraderhelp.zendesk.com/hc/en-us/articles/15172219527581-PRO-Account-Profit-Split-Withdrawal-Rules",
+       "https://takeprofittraderhelp.zendesk.com/hc/en-us/articles/15172354954525-Withdrawal-Fees"
+      ]
+     },
+     "evidence": {
+      "opened": [
+       "https://takeprofittrader.com/"
+      ],
+      "search_extract": [
+       "the 50% in the consistency rule",
+       "that the floor stops at the starting balance",
+       "the size of the buffer",
+       "the minutes around news"
+      ],
+      "user_screenshots": [
+       "3 days",
+       "consistency only in the Test",
+       "buffer in PRO",
+       "drawdown type per stage",
+       "no payout limit",
+       "no scaling",
+       "news rule in PRO",
+       "$130 once for PRO",
+       "up to 3 PRO resets",
+       "commission",
+       "40% off"
+      ]
+     },
+     "complete": true,
+     "rules_ready": false,
+     "ready": false,
+     "flags": [
+      "The help centre is behind a bot check and was not opened. Read on the firm's open home page: price, reset, target, drawdown type and amount, daily limit, contracts, 3 days, daily profit limit, 80/20 split, no payout cap, no scaling, commission. Known only from search extracts of the help centre: see evidence.search_extract.",
+      "The commission page does not say in the extract whether exchange fees are inside the $4.50 / $1.50.",
+      "No minimum payout found; no page seen says what a payout does to the floor. It should not matter: the balance must stay at or above the buffer, and the floor has stopped at the starting balance by then."
+     ],
+     "notes": [
+      "Bots are not allowed at this firm on Test, PRO or PRO+: every trade has to be placed by hand (https://takeprofittraderhelp.zendesk.com/hc/en-us/articles/34431153546397-TakeProfitTrader-Universal-Trading-Policies-UTP and https://takeprofittraderhelp.zendesk.com/hc/en-us/articles/15171769361053-PRO-Account-Rules, search extracts). Signals are taken by hand here.",
+      "A best day of 50% or more does not fail the test, it raises the target to more than twice that day.",
+      "PRO stops for the day at $10,000 profit (positions are closed). That is a limit on the day, not on payouts.",
+      "News rule only on PRO and PRO+, not in the Test.",
+      "A failed test keeps being billed monthly until cancelled; a reset does not move the billing date. Passing ends the subscription.",
+      "Withdrawal starts above starting balance plus buffer; half of the buffer can be taken when the account is closed. Wallet withdrawals of $250 or less cost $50."
+     ]
+    },
+    {
+     "id": "tpt-intraday-150k",
+     "plan": "Intraday",
+     "size": 150000,
+     "kind": "evaluation",
+     "steps": [
+      {
+       "target": 9000,
+       "min_days": 3,
+       "consistency": 0.5,
+       "consistency_basis": "share of total profit so far",
+       "max_calendar_days": null
+      }
+     ],
+     "loss": {
+      "amount": 4500,
+      "type": "intraday",
+      "locks_at": 0,
+      "counts_open_losses": true
+     },
+     "daily_loss": null,
+     "max_contracts": {
+      "nq": 12,
+      "mnq": 120
+     },
+     "fees": {
+      "price": 360,
+      "billing": "monthly",
+      "activation": 130,
+      "reset": 199,
+      "max_resets": null,
+      "funded_reset": 1499,
+      "funded_max_resets": 3,
+      "sale": 216.0
+     },
+     "funded": {
+      "start": "PRO, simulated: new balance, floor = start minus the loss amount",
+      "loss": {
+       "amount": 4500,
+       "type": "intraday",
+       "locks_at": 0,
+       "counts_open_losses": true
+      },
+      "daily_loss": null,
+      "scaling": null,
+      "daily_profit_cap": 10000,
+      "news": "flat and no working orders from 1 minute before to 1 minute after FOMC (14:00), the jobs report and CPI (08:30)",
+      "payout": {
+       "split": 0.8,
+       "first_tier": null,
+       "min_days": 0,
+       "day_min_profit": null,
+       "consistency": null,
+       "consistency_basis": "",
+       "min": null,
+       "cap": null,
+       "cap_list": null,
+       "share_of_profit": null,
+       "buffer": 4500,
+       "max_payouts": null,
+       "wait_days": null,
+       "small_withdrawal_fee": {
+        "up_to": 250,
+        "fee": 50
+       },
+       "floor_after": null
+      },
+      "ends": "No fixed end. The firm may invite to PRO+, a live account: criteria not published, starts at $0 with the same loss amount (intraday), 90/10, no buffer, broker commissions; $5,000 of PRO profit stays frozen while it is active."
+     },
+     "sources": {
+      "rules": [
+       "https://takeprofittrader.com/",
+       "https://takeprofittraderhelp.zendesk.com/hc/en-us/articles/40866422052125-Intraday-Plan-Overview-Specifications",
+       "https://takeprofittraderhelp.zendesk.com/hc/en-us/articles/15170265979165-Rule-3-Stay-Within-Your-Drawdown-and-Daily-Loss-Limit",
+       "https://takeprofittraderhelp.zendesk.com/hc/en-us/articles/15170316538013-Rule-5-Be-Consistent",
+       "https://takeprofittraderhelp.zendesk.com/hc/en-us/articles/15171769361053-PRO-Account-Rules"
+      ],
+      "fees": [
+       "https://takeprofittrader.com/",
+       "https://takeprofittraderhelp.zendesk.com/hc/en-us/articles/40866422052125-Intraday-Plan-Overview-Specifications",
+       "https://takeprofittraderhelp.zendesk.com/hc/en-us/articles/15171895352733-Resetting-A-PRO-Account",
+       "https://takeprofittraderhelp.zendesk.com/hc/en-us/articles/15141145057053-Test-Subscriptions"
+      ],
+      "payout": [
+       "https://takeprofittrader.com/",
+       "https://takeprofittraderhelp.zendesk.com/hc/en-us/articles/15172219527581-PRO-Account-Profit-Split-Withdrawal-Rules",
+       "https://takeprofittraderhelp.zendesk.com/hc/en-us/articles/15172354954525-Withdrawal-Fees"
+      ]
+     },
+     "evidence": {
+      "opened": [
+       "https://takeprofittrader.com/"
+      ],
+      "search_extract": [
+       "the 50% in the consistency rule",
+       "that the floor stops at the starting balance",
+       "the size of the buffer",
+       "the minutes around news"
+      ],
+      "user_screenshots": [
+       "3 days",
+       "consistency only in the Test",
+       "buffer in PRO",
+       "drawdown type per stage",
+       "no payout limit",
+       "no scaling",
+       "news rule in PRO",
+       "$130 once for PRO",
+       "up to 3 PRO resets",
+       "commission",
+       "40% off"
+      ]
+     },
+     "complete": true,
+     "rules_ready": false,
+     "ready": false,
+     "flags": [
+      "The help centre is behind a bot check and was not opened. Read on the firm's open home page: price, reset, target, drawdown type and amount, daily limit, contracts, 3 days, daily profit limit, 80/20 split, no payout cap, no scaling, commission. Known only from search extracts of the help centre: see evidence.search_extract.",
+      "The commission page does not say in the extract whether exchange fees are inside the $4.50 / $1.50.",
+      "No minimum payout found; no page seen says what a payout does to the floor. It should not matter: the balance must stay at or above the buffer, and the floor has stopped at the starting balance by then."
+     ],
+     "notes": [
+      "Bots are not allowed at this firm on Test, PRO or PRO+: every trade has to be placed by hand (https://takeprofittraderhelp.zendesk.com/hc/en-us/articles/34431153546397-TakeProfitTrader-Universal-Trading-Policies-UTP and https://takeprofittraderhelp.zendesk.com/hc/en-us/articles/15171769361053-PRO-Account-Rules, search extracts). Signals are taken by hand here.",
+      "A best day of 50% or more does not fail the test, it raises the target to more than twice that day.",
+      "PRO stops for the day at $10,000 profit (positions are closed). That is a limit on the day, not on payouts.",
+      "News rule only on PRO and PRO+, not in the Test.",
+      "A failed test keeps being billed monthly until cancelled; a reset does not move the billing date. Passing ends the subscription.",
+      "Withdrawal starts above starting balance plus buffer; half of the buffer can be taken when the account is closed. Wallet withdrawals of $250 or less cost $50."
+     ]
+    },
+    {
+     "id": "tpt-classic-25k",
+     "plan": "Classic",
+     "size": 25000,
+     "kind": "evaluation",
+     "steps": [
+      {
+       "target": 1500,
+       "min_days": 3,
+       "consistency": 0.5,
+       "consistency_basis": "share of total profit so far",
+       "max_calendar_days": null
+      }
+     ],
+     "loss": {
+      "amount": 1000,
+      "type": "eod",
+      "locks_at": 0,
+      "counts_open_losses": true
+     },
+     "daily_loss": null,
+     "max_contracts": {
+      "nq": 3,
+      "mnq": 30
+     },
+     "fees": {
+      "price": 150,
+      "billing": "monthly",
+      "activation": 130,
+      "reset": 79,
+      "max_resets": null,
+      "funded_reset": 449,
+      "funded_max_resets": 3,
+      "sale": 90.0
+     },
+     "funded": {
+      "start": "PRO, simulated: new balance, floor = start minus the loss amount",
+      "loss": {
+       "amount": 1000,
+       "type": "intraday",
+       "locks_at": 0,
+       "counts_open_losses": true
+      },
+      "daily_loss": null,
+      "scaling": null,
+      "daily_profit_cap": 10000,
+      "news": "flat and no working orders from 1 minute before to 1 minute after FOMC (14:00), the jobs report and CPI (08:30)",
+      "payout": {
+       "split": 0.8,
+       "first_tier": null,
+       "min_days": 0,
+       "day_min_profit": null,
+       "consistency": null,
+       "consistency_basis": "",
+       "min": null,
+       "cap": null,
+       "cap_list": null,
+       "share_of_profit": null,
+       "buffer": 1000,
+       "max_payouts": null,
+       "wait_days": null,
+       "small_withdrawal_fee": {
+        "up_to": 250,
+        "fee": 50
+       },
+       "floor_after": null
+      },
+      "ends": "No fixed end. The firm may invite to PRO+, a live account: criteria not published, starts at $0 with the same loss amount (end of day), 90/10, no buffer, broker commissions; $5,000 of PRO profit stays frozen while it is active."
+     },
+     "sources": {
+      "rules": [
+       "https://takeprofittrader.com/",
+       "https://takeprofittraderhelp.zendesk.com/hc/en-us/articles/40866438124957-Classic-Plan-Overview-Specifications",
+       "https://takeprofittraderhelp.zendesk.com/hc/en-us/articles/15170265979165-Rule-3-Stay-Within-Your-Drawdown-and-Daily-Loss-Limit",
+       "https://takeprofittraderhelp.zendesk.com/hc/en-us/articles/15170316538013-Rule-5-Be-Consistent",
+       "https://takeprofittraderhelp.zendesk.com/hc/en-us/articles/15171769361053-PRO-Account-Rules"
+      ],
+      "fees": [
+       "https://takeprofittrader.com/",
+       "https://takeprofittraderhelp.zendesk.com/hc/en-us/articles/40866438124957-Classic-Plan-Overview-Specifications",
+       "https://takeprofittraderhelp.zendesk.com/hc/en-us/articles/15171895352733-Resetting-A-PRO-Account",
+       "https://takeprofittraderhelp.zendesk.com/hc/en-us/articles/15141145057053-Test-Subscriptions"
+      ],
+      "payout": [
+       "https://takeprofittrader.com/",
+       "https://takeprofittraderhelp.zendesk.com/hc/en-us/articles/15172219527581-PRO-Account-Profit-Split-Withdrawal-Rules",
+       "https://takeprofittraderhelp.zendesk.com/hc/en-us/articles/15172354954525-Withdrawal-Fees"
+      ]
+     },
+     "evidence": {
+      "opened": [
+       "https://takeprofittrader.com/"
+      ],
+      "search_extract": [
+       "the 50% in the consistency rule",
+       "that the floor stops at the starting balance",
+       "the size of the buffer",
+       "the minutes around news"
+      ],
+      "user_screenshots": [
+       "3 days",
+       "consistency only in the Test",
+       "buffer in PRO",
+       "drawdown type per stage",
+       "no payout limit",
+       "no scaling",
+       "news rule in PRO",
+       "$130 once for PRO",
+       "up to 3 PRO resets",
+       "commission",
+       "40% off"
+      ]
+     },
+     "complete": true,
+     "rules_ready": false,
+     "ready": false,
+     "flags": [
+      "The help centre is behind a bot check and was not opened. Read on the firm's open home page: price, reset, target, drawdown type and amount, daily limit, contracts, 3 days, daily profit limit, 80/20 split, no payout cap, no scaling, commission. Known only from search extracts of the help centre: see evidence.search_extract.",
+      "The commission page does not say in the extract whether exchange fees are inside the $4.50 / $1.50.",
+      "No minimum payout found; no page seen says what a payout does to the floor. It should not matter: the balance must stay at or above the buffer, and the floor has stopped at the starting balance by then."
+     ],
+     "notes": [
+      "Bots are not allowed at this firm on Test, PRO or PRO+: every trade has to be placed by hand (https://takeprofittraderhelp.zendesk.com/hc/en-us/articles/34431153546397-TakeProfitTrader-Universal-Trading-Policies-UTP and https://takeprofittraderhelp.zendesk.com/hc/en-us/articles/15171769361053-PRO-Account-Rules, search extracts). Signals are taken by hand here.",
+      "A best day of 50% or more does not fail the test, it raises the target to more than twice that day.",
+      "PRO stops for the day at $10,000 profit (positions are closed). That is a limit on the day, not on payouts.",
+      "News rule only on PRO and PRO+, not in the Test. The drawdown changes with the stage: end of day in the Test, intraday on PRO.",
+      "A failed test keeps being billed monthly until cancelled; a reset does not move the billing date. Passing ends the subscription.",
+      "Withdrawal starts above starting balance plus buffer; half of the buffer can be taken when the account is closed. Wallet withdrawals of $250 or less cost $50."
+     ]
+    },
+    {
+     "id": "tpt-classic-50k",
+     "plan": "Classic",
+     "size": 50000,
+     "kind": "evaluation",
+     "steps": [
+      {
+       "target": 3000,
+       "min_days": 3,
+       "consistency": 0.5,
+       "consistency_basis": "share of total profit so far",
+       "max_calendar_days": null
+      }
+     ],
+     "loss": {
+      "amount": 2000,
+      "type": "eod",
+      "locks_at": 0,
+      "counts_open_losses": true
+     },
+     "daily_loss": null,
+     "max_contracts": {
+      "nq": 6,
+      "mnq": 60
+     },
+     "fees": {
+      "price": 170,
+      "billing": "monthly",
+      "activation": 130,
+      "reset": 99,
+      "max_resets": null,
+      "funded_reset": 649,
+      "funded_max_resets": 3,
+      "sale": 102.0
+     },
+     "funded": {
+      "start": "PRO, simulated: new balance, floor = start minus the loss amount",
+      "loss": {
+       "amount": 2000,
+       "type": "intraday",
+       "locks_at": 0,
+       "counts_open_losses": true
+      },
+      "daily_loss": null,
+      "scaling": null,
+      "daily_profit_cap": 10000,
+      "news": "flat and no working orders from 1 minute before to 1 minute after FOMC (14:00), the jobs report and CPI (08:30)",
+      "payout": {
+       "split": 0.8,
+       "first_tier": null,
+       "min_days": 0,
+       "day_min_profit": null,
+       "consistency": null,
+       "consistency_basis": "",
+       "min": null,
+       "cap": null,
+       "cap_list": null,
+       "share_of_profit": null,
+       "buffer": 2000,
+       "max_payouts": null,
+       "wait_days": null,
+       "small_withdrawal_fee": {
+        "up_to": 250,
+        "fee": 50
+       },
+       "floor_after": null
+      },
+      "ends": "No fixed end. The firm may invite to PRO+, a live account: criteria not published, starts at $0 with the same loss amount (end of day), 90/10, no buffer, broker commissions; $5,000 of PRO profit stays frozen while it is active."
+     },
+     "sources": {
+      "rules": [
+       "https://takeprofittrader.com/",
+       "https://takeprofittraderhelp.zendesk.com/hc/en-us/articles/40866438124957-Classic-Plan-Overview-Specifications",
+       "https://takeprofittraderhelp.zendesk.com/hc/en-us/articles/15170265979165-Rule-3-Stay-Within-Your-Drawdown-and-Daily-Loss-Limit",
+       "https://takeprofittraderhelp.zendesk.com/hc/en-us/articles/15170316538013-Rule-5-Be-Consistent",
+       "https://takeprofittraderhelp.zendesk.com/hc/en-us/articles/15171769361053-PRO-Account-Rules"
+      ],
+      "fees": [
+       "https://takeprofittrader.com/",
+       "https://takeprofittraderhelp.zendesk.com/hc/en-us/articles/40866438124957-Classic-Plan-Overview-Specifications",
+       "https://takeprofittraderhelp.zendesk.com/hc/en-us/articles/15171895352733-Resetting-A-PRO-Account",
+       "https://takeprofittraderhelp.zendesk.com/hc/en-us/articles/15141145057053-Test-Subscriptions"
+      ],
+      "payout": [
+       "https://takeprofittrader.com/",
+       "https://takeprofittraderhelp.zendesk.com/hc/en-us/articles/15172219527581-PRO-Account-Profit-Split-Withdrawal-Rules",
+       "https://takeprofittraderhelp.zendesk.com/hc/en-us/articles/15172354954525-Withdrawal-Fees"
+      ]
+     },
+     "evidence": {
+      "opened": [
+       "https://takeprofittrader.com/"
+      ],
+      "search_extract": [
+       "the 50% in the consistency rule",
+       "that the floor stops at the starting balance",
+       "the size of the buffer",
+       "the minutes around news"
+      ],
+      "user_screenshots": [
+       "3 days",
+       "consistency only in the Test",
+       "buffer in PRO",
+       "drawdown type per stage",
+       "no payout limit",
+       "no scaling",
+       "news rule in PRO",
+       "$130 once for PRO",
+       "up to 3 PRO resets",
+       "commission",
+       "40% off"
+      ]
+     },
+     "complete": true,
+     "rules_ready": false,
+     "ready": false,
+     "flags": [
+      "The help centre is behind a bot check and was not opened. Read on the firm's open home page: price, reset, target, drawdown type and amount, daily limit, contracts, 3 days, daily profit limit, 80/20 split, no payout cap, no scaling, commission. Known only from search extracts of the help centre: see evidence.search_extract.",
+      "The commission page does not say in the extract whether exchange fees are inside the $4.50 / $1.50.",
+      "No minimum payout found; no page seen says what a payout does to the floor. It should not matter: the balance must stay at or above the buffer, and the floor has stopped at the starting balance by then."
+     ],
+     "notes": [
+      "Bots are not allowed at this firm on Test, PRO or PRO+: every trade has to be placed by hand (https://takeprofittraderhelp.zendesk.com/hc/en-us/articles/34431153546397-TakeProfitTrader-Universal-Trading-Policies-UTP and https://takeprofittraderhelp.zendesk.com/hc/en-us/articles/15171769361053-PRO-Account-Rules, search extracts). Signals are taken by hand here.",
+      "A best day of 50% or more does not fail the test, it raises the target to more than twice that day.",
+      "PRO stops for the day at $10,000 profit (positions are closed). That is a limit on the day, not on payouts.",
+      "News rule only on PRO and PRO+, not in the Test. The drawdown changes with the stage: end of day in the Test, intraday on PRO.",
+      "A failed test keeps being billed monthly until cancelled; a reset does not move the billing date. Passing ends the subscription.",
+      "Withdrawal starts above starting balance plus buffer; half of the buffer can be taken when the account is closed. Wallet withdrawals of $250 or less cost $50."
+     ]
+    },
+    {
+     "id": "tpt-classic-150k",
+     "plan": "Classic",
+     "size": 150000,
+     "kind": "evaluation",
+     "steps": [
+      {
+       "target": 9000,
+       "min_days": 3,
+       "consistency": 0.5,
+       "consistency_basis": "share of total profit so far",
+       "max_calendar_days": null
+      }
+     ],
+     "loss": {
+      "amount": 4500,
+      "type": "eod",
+      "locks_at": 0,
+      "counts_open_losses": true
+     },
+     "daily_loss": null,
+     "max_contracts": {
+      "nq": 12,
+      "mnq": 120
+     },
+     "fees": {
+      "price": 465,
+      "billing": "monthly",
+      "activation": 130,
+      "reset": 249,
+      "max_resets": null,
+      "funded_reset": 1499,
+      "funded_max_resets": 3,
+      "sale": 279.0
+     },
+     "funded": {
+      "start": "PRO, simulated: new balance, floor = start minus the loss amount",
+      "loss": {
+       "amount": 4500,
+       "type": "intraday",
+       "locks_at": 0,
+       "counts_open_losses": true
+      },
+      "daily_loss": null,
+      "scaling": null,
+      "daily_profit_cap": 10000,
+      "news": "flat and no working orders from 1 minute before to 1 minute after FOMC (14:00), the jobs report and CPI (08:30)",
+      "payout": {
+       "split": 0.8,
+       "first_tier": null,
+       "min_days": 0,
+       "day_min_profit": null,
+       "consistency": null,
+       "consistency_basis": "",
+       "min": null,
+       "cap": null,
+       "cap_list": null,
+       "share_of_profit": null,
+       "buffer": 4500,
+       "max_payouts": null,
+       "wait_days": null,
+       "small_withdrawal_fee": {
+        "up_to": 250,
+        "fee": 50
+       },
+       "floor_after": null
+      },
+      "ends": "No fixed end. The firm may invite to PRO+, a live account: criteria not published, starts at $0 with the same loss amount (end of day), 90/10, no buffer, broker commissions; $5,000 of PRO profit stays frozen while it is active."
+     },
+     "sources": {
+      "rules": [
+       "https://takeprofittrader.com/",
+       "https://takeprofittraderhelp.zendesk.com/hc/en-us/articles/40866438124957-Classic-Plan-Overview-Specifications",
+       "https://takeprofittraderhelp.zendesk.com/hc/en-us/articles/15170265979165-Rule-3-Stay-Within-Your-Drawdown-and-Daily-Loss-Limit",
+       "https://takeprofittraderhelp.zendesk.com/hc/en-us/articles/15170316538013-Rule-5-Be-Consistent",
+       "https://takeprofittraderhelp.zendesk.com/hc/en-us/articles/15171769361053-PRO-Account-Rules"
+      ],
+      "fees": [
+       "https://takeprofittrader.com/",
+       "https://takeprofittraderhelp.zendesk.com/hc/en-us/articles/40866438124957-Classic-Plan-Overview-Specifications",
+       "https://takeprofittraderhelp.zendesk.com/hc/en-us/articles/15171895352733-Resetting-A-PRO-Account",
+       "https://takeprofittraderhelp.zendesk.com/hc/en-us/articles/15141145057053-Test-Subscriptions"
+      ],
+      "payout": [
+       "https://takeprofittrader.com/",
+       "https://takeprofittraderhelp.zendesk.com/hc/en-us/articles/15172219527581-PRO-Account-Profit-Split-Withdrawal-Rules",
+       "https://takeprofittraderhelp.zendesk.com/hc/en-us/articles/15172354954525-Withdrawal-Fees"
+      ]
+     },
+     "evidence": {
+      "opened": [
+       "https://takeprofittrader.com/"
+      ],
+      "search_extract": [
+       "the 50% in the consistency rule",
+       "that the floor stops at the starting balance",
+       "the size of the buffer",
+       "the minutes around news"
+      ],
+      "user_screenshots": [
+       "3 days",
+       "consistency only in the Test",
+       "buffer in PRO",
+       "drawdown type per stage",
+       "no payout limit",
+       "no scaling",
+       "news rule in PRO",
+       "$130 once for PRO",
+       "up to 3 PRO resets",
+       "commission",
+       "40% off"
+      ]
+     },
+     "complete": true,
+     "rules_ready": false,
+     "ready": false,
+     "flags": [
+      "The help centre is behind a bot check and was not opened. Read on the firm's open home page: price, reset, target, drawdown type and amount, daily limit, contracts, 3 days, daily profit limit, 80/20 split, no payout cap, no scaling, commission. Known only from search extracts of the help centre: see evidence.search_extract.",
+      "The commission page does not say in the extract whether exchange fees are inside the $4.50 / $1.50.",
+      "No minimum payout found; no page seen says what a payout does to the floor. It should not matter: the balance must stay at or above the buffer, and the floor has stopped at the starting balance by then."
+     ],
+     "notes": [
+      "Bots are not allowed at this firm on Test, PRO or PRO+: every trade has to be placed by hand (https://takeprofittraderhelp.zendesk.com/hc/en-us/articles/34431153546397-TakeProfitTrader-Universal-Trading-Policies-UTP and https://takeprofittraderhelp.zendesk.com/hc/en-us/articles/15171769361053-PRO-Account-Rules, search extracts). Signals are taken by hand here.",
+      "A best day of 50% or more does not fail the test, it raises the target to more than twice that day.",
+      "PRO stops for the day at $10,000 profit (positions are closed). That is a limit on the day, not on payouts.",
+      "News rule only on PRO and PRO+, not in the Test. The drawdown changes with the stage: end of day in the Test, intraday on PRO.",
+      "A failed test keeps being billed monthly until cancelled; a reset does not move the billing date. Passing ends the subscription.",
+      "Withdrawal starts above starting balance plus buffer; half of the buffer can be taken when the account is closed. Wallet withdrawals of $250 or less cost $50."
+     ]
+    },
+    {
+     "id": "tpt-eod-25k",
+     "plan": "EOD",
+     "size": 25000,
+     "kind": "evaluation",
+     "steps": [
+      {
+       "target": 1500,
+       "min_days": 3,
+       "consistency": 0.5,
+       "consistency_basis": "share of total profit so far",
+       "max_calendar_days": null
+      }
+     ],
+     "loss": {
+      "amount": 1000,
+      "type": "eod",
+      "locks_at": 0,
+      "counts_open_losses": true
+     },
+     "daily_loss": {
+      "amount": 500,
+      "type": "hard",
+      "soft_at_or_above_start": true
+     },
+     "max_contracts": {
+      "nq": 3,
+      "mnq": 30
+     },
+     "fees": {
+      "price": 160,
+      "billing": "monthly",
+      "activation": 130,
+      "reset": 89,
+      "max_resets": null,
+      "funded_reset": 579,
+      "funded_max_resets": 3,
+      "sale": 96.0
+     },
+     "funded": {
+      "start": "PRO, simulated: new balance, floor = start minus the loss amount",
+      "loss": {
+       "amount": 1000,
+       "type": "eod",
+       "locks_at": 0,
+       "counts_open_losses": true
+      },
+      "daily_loss": {
+       "amount": 500,
+       "type": "hard",
+       "soft_at_or_above_start": true
+      },
+      "scaling": null,
+      "daily_profit_cap": 5000,
+      "news": "flat and no working orders from 1 minute before to 1 minute after FOMC (14:00), the jobs report and CPI (08:30)",
+      "payout": {
+       "split": 0.8,
+       "first_tier": null,
+       "min_days": 0,
+       "day_min_profit": null,
+       "consistency": null,
+       "consistency_basis": "",
+       "min": null,
+       "cap": null,
+       "cap_list": null,
+       "share_of_profit": null,
+       "buffer": 1000,
+       "max_payouts": null,
+       "wait_days": null,
+       "small_withdrawal_fee": {
+        "up_to": 250,
+        "fee": 50
+       },
+       "floor_after": null
+      },
+      "ends": "No fixed end. The firm may invite to PRO+, a live account: criteria not published, starts at $0 with the same loss amount (end of day), 90/10, no buffer, broker commissions; $5,000 of PRO profit stays frozen while it is active."
+     },
+     "sources": {
+      "rules": [
+       "https://takeprofittrader.com/",
+       "https://takeprofittraderhelp.zendesk.com/hc/en-us/articles/40866438043037-EOD-Plan-Overview-Specifications",
+       "https://takeprofittraderhelp.zendesk.com/hc/en-us/articles/15170265979165-Rule-3-Stay-Within-Your-Drawdown-and-Daily-Loss-Limit",
+       "https://takeprofittraderhelp.zendesk.com/hc/en-us/articles/15170316538013-Rule-5-Be-Consistent",
+       "https://takeprofittraderhelp.zendesk.com/hc/en-us/articles/40419036993437-Daily-Loss-Limit-DLL-Soft-Breach-vs-Hard-Breach",
+       "https://takeprofittraderhelp.zendesk.com/hc/en-us/articles/15171769361053-PRO-Account-Rules"
+      ],
+      "fees": [
+       "https://takeprofittrader.com/",
+       "https://takeprofittraderhelp.zendesk.com/hc/en-us/articles/40866438043037-EOD-Plan-Overview-Specifications",
+       "https://takeprofittraderhelp.zendesk.com/hc/en-us/articles/15171895352733-Resetting-A-PRO-Account",
+       "https://takeprofittraderhelp.zendesk.com/hc/en-us/articles/15141145057053-Test-Subscriptions"
+      ],
+      "payout": [
+       "https://takeprofittrader.com/",
+       "https://takeprofittraderhelp.zendesk.com/hc/en-us/articles/15172219527581-PRO-Account-Profit-Split-Withdrawal-Rules",
+       "https://takeprofittraderhelp.zendesk.com/hc/en-us/articles/15172354954525-Withdrawal-Fees"
+      ]
+     },
+     "evidence": {
+      "opened": [
+       "https://takeprofittrader.com/"
+      ],
+      "search_extract": [
+       "the 50% in the consistency rule",
+       "that the floor stops at the starting balance",
+       "the size of the buffer",
+       "the minutes around news"
+      ],
+      "user_screenshots": [
+       "3 days",
+       "consistency only in the Test",
+       "buffer in PRO",
+       "drawdown type per stage",
+       "no payout limit",
+       "no scaling",
+       "news rule in PRO",
+       "$130 once for PRO",
+       "up to 3 PRO resets",
+       "commission",
+       "40% off"
+      ]
+     },
+     "complete": true,
+     "rules_ready": false,
+     "ready": false,
+     "flags": [
+      "The help centre is behind a bot check and was not opened. Read on the firm's open home page: price, reset, target, drawdown type and amount, daily limit, contracts, 3 days, daily profit limit, 80/20 split, no payout cap, no scaling, commission. Known only from search extracts of the help centre: see evidence.search_extract.",
+      "The commission page does not say in the extract whether exchange fees are inside the $4.50 / $1.50.",
+      "No minimum payout found; no page seen says what a payout does to the floor. It should not matter: the balance must stay at or above the buffer, and the floor has stopped at the starting balance by then.",
+      "Daily limit has two outcomes: balance still at or above the starting balance = trading stops until the next session; below it = account failed. 'hard' is the strict reading and is too harsh for an account in profit; soft_at_or_above_start marks the exception."
+     ],
+     "notes": [
+      "Bots are not allowed at this firm on Test, PRO or PRO+: every trade has to be placed by hand (https://takeprofittraderhelp.zendesk.com/hc/en-us/articles/34431153546397-TakeProfitTrader-Universal-Trading-Policies-UTP and https://takeprofittraderhelp.zendesk.com/hc/en-us/articles/15171769361053-PRO-Account-Rules, search extracts). Signals are taken by hand here.",
+      "A best day of 50% or more does not fail the test, it raises the target to more than twice that day.",
+      "PRO stops for the day at $5,000 profit (positions are closed). That is a limit on the day, not on payouts.",
+      "News rule only on PRO and PRO+, not in the Test.",
+      "A failed test keeps being billed monthly until cancelled; a reset does not move the billing date. Passing ends the subscription.",
+      "Withdrawal starts above starting balance plus buffer; half of the buffer can be taken when the account is closed. Wallet withdrawals of $250 or less cost $50."
+     ]
+    },
+    {
+     "id": "tpt-eod-50k",
+     "plan": "EOD",
+     "size": 50000,
+     "kind": "evaluation",
+     "steps": [
+      {
+       "target": 3000,
+       "min_days": 3,
+       "consistency": 0.5,
+       "consistency_basis": "share of total profit so far",
+       "max_calendar_days": null
+      }
+     ],
+     "loss": {
+      "amount": 2000,
+      "type": "eod",
+      "locks_at": 0,
+      "counts_open_losses": true
+     },
+     "daily_loss": {
+      "amount": 1000,
+      "type": "hard",
+      "soft_at_or_above_start": true
+     },
+     "max_contracts": {
+      "nq": 6,
+      "mnq": 60
+     },
+     "fees": {
+      "price": 209,
+      "billing": "monthly",
+      "activation": 130,
+      "reset": 109,
+      "max_resets": null,
+      "funded_reset": 759,
+      "funded_max_resets": 3,
+      "sale": 125.4
+     },
+     "funded": {
+      "start": "PRO, simulated: new balance, floor = start minus the loss amount",
+      "loss": {
+       "amount": 2000,
+       "type": "eod",
+       "locks_at": 0,
+       "counts_open_losses": true
+      },
+      "daily_loss": {
+       "amount": 1000,
+       "type": "hard",
+       "soft_at_or_above_start": true
+      },
+      "scaling": null,
+      "daily_profit_cap": 5000,
+      "news": "flat and no working orders from 1 minute before to 1 minute after FOMC (14:00), the jobs report and CPI (08:30)",
+      "payout": {
+       "split": 0.8,
+       "first_tier": null,
+       "min_days": 0,
+       "day_min_profit": null,
+       "consistency": null,
+       "consistency_basis": "",
+       "min": null,
+       "cap": null,
+       "cap_list": null,
+       "share_of_profit": null,
+       "buffer": 2000,
+       "max_payouts": null,
+       "wait_days": null,
+       "small_withdrawal_fee": {
+        "up_to": 250,
+        "fee": 50
+       },
+       "floor_after": null
+      },
+      "ends": "No fixed end. The firm may invite to PRO+, a live account: criteria not published, starts at $0 with the same loss amount (end of day), 90/10, no buffer, broker commissions; $5,000 of PRO profit stays frozen while it is active."
+     },
+     "sources": {
+      "rules": [
+       "https://takeprofittrader.com/",
+       "https://takeprofittraderhelp.zendesk.com/hc/en-us/articles/40866438043037-EOD-Plan-Overview-Specifications",
+       "https://takeprofittraderhelp.zendesk.com/hc/en-us/articles/15170265979165-Rule-3-Stay-Within-Your-Drawdown-and-Daily-Loss-Limit",
+       "https://takeprofittraderhelp.zendesk.com/hc/en-us/articles/15170316538013-Rule-5-Be-Consistent",
+       "https://takeprofittraderhelp.zendesk.com/hc/en-us/articles/40419036993437-Daily-Loss-Limit-DLL-Soft-Breach-vs-Hard-Breach",
+       "https://takeprofittraderhelp.zendesk.com/hc/en-us/articles/15171769361053-PRO-Account-Rules"
+      ],
+      "fees": [
+       "https://takeprofittrader.com/",
+       "https://takeprofittraderhelp.zendesk.com/hc/en-us/articles/40866438043037-EOD-Plan-Overview-Specifications",
+       "https://takeprofittraderhelp.zendesk.com/hc/en-us/articles/15171895352733-Resetting-A-PRO-Account",
+       "https://takeprofittraderhelp.zendesk.com/hc/en-us/articles/15141145057053-Test-Subscriptions"
+      ],
+      "payout": [
+       "https://takeprofittrader.com/",
+       "https://takeprofittraderhelp.zendesk.com/hc/en-us/articles/15172219527581-PRO-Account-Profit-Split-Withdrawal-Rules",
+       "https://takeprofittraderhelp.zendesk.com/hc/en-us/articles/15172354954525-Withdrawal-Fees"
+      ]
+     },
+     "evidence": {
+      "opened": [
+       "https://takeprofittrader.com/"
+      ],
+      "search_extract": [
+       "the 50% in the consistency rule",
+       "that the floor stops at the starting balance",
+       "the size of the buffer",
+       "the minutes around news"
+      ],
+      "user_screenshots": [
+       "3 days",
+       "consistency only in the Test",
+       "buffer in PRO",
+       "drawdown type per stage",
+       "no payout limit",
+       "no scaling",
+       "news rule in PRO",
+       "$130 once for PRO",
+       "up to 3 PRO resets",
+       "commission",
+       "40% off"
+      ]
+     },
+     "complete": true,
+     "rules_ready": false,
+     "ready": false,
+     "flags": [
+      "The help centre is behind a bot check and was not opened. Read on the firm's open home page: price, reset, target, drawdown type and amount, daily limit, contracts, 3 days, daily profit limit, 80/20 split, no payout cap, no scaling, commission. Known only from search extracts of the help centre: see evidence.search_extract.",
+      "The commission page does not say in the extract whether exchange fees are inside the $4.50 / $1.50.",
+      "No minimum payout found; no page seen says what a payout does to the floor. It should not matter: the balance must stay at or above the buffer, and the floor has stopped at the starting balance by then.",
+      "Daily limit has two outcomes: balance still at or above the starting balance = trading stops until the next session; below it = account failed. 'hard' is the strict reading and is too harsh for an account in profit; soft_at_or_above_start marks the exception."
+     ],
+     "notes": [
+      "Bots are not allowed at this firm on Test, PRO or PRO+: every trade has to be placed by hand (https://takeprofittraderhelp.zendesk.com/hc/en-us/articles/34431153546397-TakeProfitTrader-Universal-Trading-Policies-UTP and https://takeprofittraderhelp.zendesk.com/hc/en-us/articles/15171769361053-PRO-Account-Rules, search extracts). Signals are taken by hand here.",
+      "A best day of 50% or more does not fail the test, it raises the target to more than twice that day.",
+      "PRO stops for the day at $5,000 profit (positions are closed). That is a limit on the day, not on payouts.",
+      "News rule only on PRO and PRO+, not in the Test.",
+      "A failed test keeps being billed monthly until cancelled; a reset does not move the billing date. Passing ends the subscription.",
+      "Withdrawal starts above starting balance plus buffer; half of the buffer can be taken when the account is closed. Wallet withdrawals of $250 or less cost $50."
+     ]
+    },
+    {
+     "id": "tpt-eod-150k",
+     "plan": "EOD",
+     "size": 150000,
+     "kind": "evaluation",
+     "steps": [
+      {
+       "target": 9000,
+       "min_days": 3,
+       "consistency": 0.5,
+       "consistency_basis": "share of total profit so far",
+       "max_calendar_days": null
+      }
+     ],
+     "loss": {
+      "amount": 4500,
+      "type": "eod",
+      "locks_at": 0,
+      "counts_open_losses": true
+     },
+     "daily_loss": {
+      "amount": 2500,
+      "type": "hard",
+      "soft_at_or_above_start": true
+     },
+     "max_contracts": {
+      "nq": 12,
+      "mnq": 120
+     },
+     "fees": {
+      "price": 499,
+      "billing": "monthly",
+      "activation": 130,
+      "reset": 269,
+      "max_resets": null,
+      "funded_reset": 1699,
+      "funded_max_resets": 3,
+      "sale": 299.4
+     },
+     "funded": {
+      "start": "PRO, simulated: new balance, floor = start minus the loss amount",
+      "loss": {
+       "amount": 4500,
+       "type": "eod",
+       "locks_at": 0,
+       "counts_open_losses": true
+      },
+      "daily_loss": {
+       "amount": 2500,
+       "type": "hard",
+       "soft_at_or_above_start": true
+      },
+      "scaling": null,
+      "daily_profit_cap": 5000,
+      "news": "flat and no working orders from 1 minute before to 1 minute after FOMC (14:00), the jobs report and CPI (08:30)",
+      "payout": {
+       "split": 0.8,
+       "first_tier": null,
+       "min_days": 0,
+       "day_min_profit": null,
+       "consistency": null,
+       "consistency_basis": "",
+       "min": null,
+       "cap": null,
+       "cap_list": null,
+       "share_of_profit": null,
+       "buffer": 4500,
+       "max_payouts": null,
+       "wait_days": null,
+       "small_withdrawal_fee": {
+        "up_to": 250,
+        "fee": 50
+       },
+       "floor_after": null
+      },
+      "ends": "No fixed end. The firm may invite to PRO+, a live account: criteria not published, starts at $0 with the same loss amount (end of day), 90/10, no buffer, broker commissions; $5,000 of PRO profit stays frozen while it is active."
+     },
+     "sources": {
+      "rules": [
+       "https://takeprofittrader.com/",
+       "https://takeprofittraderhelp.zendesk.com/hc/en-us/articles/40866438043037-EOD-Plan-Overview-Specifications",
+       "https://takeprofittraderhelp.zendesk.com/hc/en-us/articles/15170265979165-Rule-3-Stay-Within-Your-Drawdown-and-Daily-Loss-Limit",
+       "https://takeprofittraderhelp.zendesk.com/hc/en-us/articles/15170316538013-Rule-5-Be-Consistent",
+       "https://takeprofittraderhelp.zendesk.com/hc/en-us/articles/40419036993437-Daily-Loss-Limit-DLL-Soft-Breach-vs-Hard-Breach",
+       "https://takeprofittraderhelp.zendesk.com/hc/en-us/articles/15171769361053-PRO-Account-Rules"
+      ],
+      "fees": [
+       "https://takeprofittrader.com/",
+       "https://takeprofittraderhelp.zendesk.com/hc/en-us/articles/40866438043037-EOD-Plan-Overview-Specifications",
+       "https://takeprofittraderhelp.zendesk.com/hc/en-us/articles/15171895352733-Resetting-A-PRO-Account",
+       "https://takeprofittraderhelp.zendesk.com/hc/en-us/articles/15141145057053-Test-Subscriptions"
+      ],
+      "payout": [
+       "https://takeprofittrader.com/",
+       "https://takeprofittraderhelp.zendesk.com/hc/en-us/articles/15172219527581-PRO-Account-Profit-Split-Withdrawal-Rules",
+       "https://takeprofittraderhelp.zendesk.com/hc/en-us/articles/15172354954525-Withdrawal-Fees"
+      ]
+     },
+     "evidence": {
+      "opened": [
+       "https://takeprofittrader.com/"
+      ],
+      "search_extract": [
+       "the 50% in the consistency rule",
+       "that the floor stops at the starting balance",
+       "the size of the buffer",
+       "the minutes around news"
+      ],
+      "user_screenshots": [
+       "3 days",
+       "consistency only in the Test",
+       "buffer in PRO",
+       "drawdown type per stage",
+       "no payout limit",
+       "no scaling",
+       "news rule in PRO",
+       "$130 once for PRO",
+       "up to 3 PRO resets",
+       "commission",
+       "40% off"
+      ]
+     },
+     "complete": true,
+     "rules_ready": false,
+     "ready": false,
+     "flags": [
+      "The help centre is behind a bot check and was not opened. Read on the firm's open home page: price, reset, target, drawdown type and amount, daily limit, contracts, 3 days, daily profit limit, 80/20 split, no payout cap, no scaling, commission. Known only from search extracts of the help centre: see evidence.search_extract.",
+      "The commission page does not say in the extract whether exchange fees are inside the $4.50 / $1.50.",
+      "No minimum payout found; no page seen says what a payout does to the floor. It should not matter: the balance must stay at or above the buffer, and the floor has stopped at the starting balance by then.",
+      "Daily limit has two outcomes: balance still at or above the starting balance = trading stops until the next session; below it = account failed. 'hard' is the strict reading and is too harsh for an account in profit; soft_at_or_above_start marks the exception."
+     ],
+     "notes": [
+      "Bots are not allowed at this firm on Test, PRO or PRO+: every trade has to be placed by hand (https://takeprofittraderhelp.zendesk.com/hc/en-us/articles/34431153546397-TakeProfitTrader-Universal-Trading-Policies-UTP and https://takeprofittraderhelp.zendesk.com/hc/en-us/articles/15171769361053-PRO-Account-Rules, search extracts). Signals are taken by hand here.",
+      "A best day of 50% or more does not fail the test, it raises the target to more than twice that day.",
+      "PRO stops for the day at $5,000 profit (positions are closed). That is a limit on the day, not on payouts.",
+      "News rule only on PRO and PRO+, not in the Test.",
+      "A failed test keeps being billed monthly until cancelled; a reset does not move the billing date. Passing ends the subscription.",
+      "Withdrawal starts above starting balance plus buffer; half of the buffer can be taken when the account is closed. Wallet withdrawals of $250 or less cost $50."
+     ]
+    }
+   ]
+  }
+ ]
+}

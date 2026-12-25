@@ -1,0 +1,73 @@
+<!doctype html><meta charset="utf-8"><title>Chart</title>
+<style>html,body{height:100%;margin:0;overflow:hidden;background:var(--g);color:var(--t);font:12px/1.3 system-ui,sans-serif}#c{position:absolute;inset:28px 0 0}#bar{position:absolute;inset:0 0 auto;height:28px;display:flex;align-items:center;gap:2px;padding:0 8px}button{all:unset;cursor:pointer;padding:3px 7px;border-radius:4px;color:var(--d)}button:hover,button[aria-pressed=true]{color:var(--t)}button[aria-pressed=true]{background:var(--l)}button:focus-visible{outline:1px solid var(--t)}#o{margin-left:auto;color:var(--d);font-variant-numeric:tabular-nums}#p{position:absolute;top:36px;left:10px;z-index:9;padding:2px 7px;border-radius:4px;border:1px solid var(--d);background:var(--g);color:var(--t);pointer-events:none}#p:empty{display:none}#m{position:absolute;inset:28px 80px 40px;display:none;align-items:center;justify-content:center;text-align:center;color:var(--d);pointer-events:none}</style>
+<div id="bar" role="group" aria-label="Candle size"></div><div id="c"></div><div id="m"></div><div id="p"></div><script src="/tv/lightweight-charts.js"></script>
+<script>
+// Candles with every trade as a box, on TradingView's Lightweight Charts (Apache 2.0). The dashboard's Chart page calls lite() and gets the functions of `ChartPage` in web/src/tv.ts.
+// The library knows no time zones: it gets New York clock times as if they were UTC, and everything goes in and out by the place of a candle in `raw`, its real times in seconds.
+const L=LightweightCharts,css=n=>getComputedStyle(parent.document.documentElement).getPropertyValue(n).trim(),$=i=>document.getElementById(i);
+const C={up:css('--up'),down:css('--down'),text:css('--text-primary'),soft:css('--text-secondary'),dim:css('--text-muted'),back:css('--bg-surface'),line:css('--border'),faint:css('--border-subtle')};
+for(const[k,v]of[['g',C.back],['t',C.text],['d',C.dim],['l',C.faint]])document.documentElement.style.setProperty('--'+k,v);
+const alpha=(h,a)=>h+Math.round(a*255).toString(16).padStart(2,'0'),off=new Map,fmt=new Intl.DateTimeFormat('en-US',{timeZone:'America/New_York',hour:'numeric',hourCycle:'h23'});
+const shift=t=>{const d=Math.floor(t/86400);if(!off.has(d))off.set(d,(Number(fmt.format((d*86400+43200)*1e3))-12)*3600);return t+off.get(d)},lower=(a,v)=>{let l=0,h=a.length;while(l<h){const m=l+h>>1;a[m]<v?l=m+1:h=m}return l};
+const WHY={take_profit:'target',stop_loss:'stop',trailing_stop:'trailing stop',session_end:'time exit',exit_signal:'exit signal'},SIZES=[['1','1m'],['5','5m'],['15','15m'],['30','30m'],['60','1h'],['240','4h'],['1D','1D']],SEC={1:60,5:300,15:900,30:1800,60:3600,240:14400,'1D':86400},usd=v=>(v<0?'−$':'+$')+Math.abs(v).toLocaleString('en-US',{maximumFractionDigits:0});
+
+window.lite=(ny,seen,tooWide,lv)=>{
+ const chart=L.createChart($('c'),{autoSize:true,layout:{background:{color:C.back},textColor:C.dim,fontSize:12,fontFamily:'system-ui,sans-serif'},grid:{vertLines:{color:C.faint},horzLines:{color:C.faint}},rightPriceScale:{borderColor:C.line,scaleMargins:{top:.1,bottom:.12}},timeScale:{borderColor:C.line,timeVisible:true,secondsVisible:false,rightOffset:0,minBarSpacing:.05},crosshair:{mode:0},localization:{locale:'en-US',priceFormatter:p=>p.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2})}});
+ const S=chart.addSeries(L.CandlestickSeries,{upColor:C.up,downColor:C.down,wickUpColor:C.up,wickDownColor:C.down,borderVisible:false,priceLineVisible:false,lastValueVisible:false}),ts=chart.timeScale();
+ let raw=[],bars=[],T=[],res='30',own=null,gen=0,range=null,cross=null,days=[],levels=false,want=null,wait=0,redraw=()=>{},end=[false,false];
+
+ // ---- candles ----
+ async function get(r,a,z){const big=ny&&(r=='60'||r=='240')?r:null,q=await fetch(`/api/tv/bars?res=${big?'30':r}&from=${Math.floor(a)}&to=${Math.ceil(z)}&count=0`).then(x=>x.json());$('p').textContent=q.made?'Made-up prices, not real NQ data':'';let o=q.t.map((t,i)=>({t,open:q.o[i],high:q.h[i],low:q.l[i],close:q.c[i]}));
+  if(ny&&r!='1D')o=o.filter(b=>{const m=shift(b.t)%86400/60;return m>=570&&m<960});
+  if(big){const w=+big*60,out=[];let k=null;for(const b of o){const s=shift(b.t),g=Math.floor(s/86400)*100+Math.floor((s%86400-34200)/w);if(g===k){const l=out.at(-1);l.high=Math.max(l.high,b.high);l.low=Math.min(l.low,b.low);l.close=b.close}else{out.push({...b});k=g}}o=out}
+  return o}
+ // The smallest candles that still leave a readable number of them.
+ const fit=s=>{const d=s/86400;return d<=.45?'1':d<=4?'5':d<=12?'30':d<=60?'60':d<=400?'240':'1D'};
+ async function show(a,z,r=own??fit(z-a)){const me=++gen,pad=Math.max((z-a)*1.2,SEC[r]*300),from=a-pad,to=z+pad;let b;try{b=await get(r,from,to)}catch{b=[]}if(me!=gen)return;
+  res=r;bars=b;raw=b.map(x=>x.t);range=[from,to];want=[a,z];S.setData(b.map(x=>({time:r=='1D'?x.t:shift(x.t),open:x.open,high:x.high,low:x.low,close:x.close})));chart.applyOptions({timeScale:{timeVisible:r!='1D'}});
+  $('m').style.display=b.length?'none':'flex';$('m').textContent=b.length?'':'There are no candles here. They come from data/prices.parquet.';paint();if(!b.length){seen(a*1e3,z*1e3);return}
+  S.priceScale().applyOptions({autoScale:true});const i=lower(raw,a),j=Math.max(i+5,lower(raw,z));ts.setVisibleLogicalRange({from:i-.5,to:j-.5});await fresh();tell()}
+ const paint=()=>{for(const b of $('bar').querySelectorAll('button'))b.setAttribute('aria-pressed',b.dataset.r==res)};
+ $('bar').innerHTML=SIZES.map(([r,n])=>`<button data-r="${r}">${n}</button>`).join('')+'<span id="o"></span>';
+ $('bar').onclick=e=>{const r=e.target.dataset?.r,v=now();if(!r||!v)return;own=r;let[a,z]=v;const most=SEC[r]*1500*(r=='1D'?1:1.6);if(z-a>most)a=z-most;if(z-a<SEC[r]*20)a=z-SEC[r]*60;show(a,z,r)};
+ const now=()=>{const v=ts.getVisibleLogicalRange();if(!v||!raw.length)return want;const n=raw.length-1,at=x=>x<0?raw[0]+x*SEC[res]:x>n?raw[n]+(x-n)*SEC[res]:raw[Math.round(x)];return[at(v.from),at(v.to)]};
+ // Moved or zoomed: more candles where they run out, other ones where they get too small or too large.
+ function tell(){const v=now();if(!v)return;want=v;seen(v[0]*1e3,v[1]*1e3)}
+ ts.subscribeVisibleLogicalRangeChange(()=>{clearTimeout(wait);wait=setTimeout(async()=>{const v=now(),l=ts.getVisibleLogicalRange();if(!v||!l)return;tell();fresh();
+  const n=l.to-l.from,edge=l.from<0&&raw[0]-range[0]<SEC[res]*50+4*86400||l.to>raw.length&&range[1]-raw.at(-1)<SEC[res]*50+4*86400;
+  if(!own&&(n>1800&&res!='1D'||n<12&&res!='1')){const r=fit(v[1]-v[0]);if(r!=res)return show(...v,r)}if(own&&n>4000)own=null;
+  if(edge&&range[0]>126e7&&!(l.from<0&&end[0]==res+raw[0])&&!(l.to>raw.length&&end[1]==res+raw.at(-1))){end=[l.from<0?res+raw[0]:end[0],l.to>raw.length?res+raw.at(-1):end[1]];show(...v,res)}},120)});
+ chart.subscribeCrosshairMove(p=>{const i=p.logical==null?-1:Math.round(p.logical),b=bars[i];cross=p.point&&b?b.t:null;$('o').textContent=p.point&&b?['open','high','low','close'].map(k=>k[0].toUpperCase()+' '+b[k].toFixed(2)).join('  '):''});
+
+ // ---- levels: yesterday's range dashed, the night's dotted, the average price since 18:00 as a line ----
+ async function fresh(){const v=now(),wide=!v||res=='1D'||+res>30||v[1]-v[0]>lv.WIDEST;tooWide(wide);if(!levels||wide){days=[];redraw();return}const me=gen,all=await lv.get(v[0],v[1]);if(me!=gen)return;const inside=lv.inView(all,raw,...v);tooWide(inside.length>lv.MOST);days=inside.length>lv.MOST?[]:inside.map(d=>lv.lines(d,raw));redraw()}
+
+ // ---- drawing ----
+ const X=t=>ts.logicalToCoordinate(Math.max(0,lower(raw,t+1)-1)),Y=p=>S.priceToCoordinate(p);
+ function draw(ctx,W,H){if(!raw.length)return;const v=now(),near=+res<=30&&v[1]-v[0]<9*86400,half=Math.max(1,ts.options().barSpacing/2),labels=[];
+  const line=(x1,y1,x2,y2,c,w=1,dash=[])=>{ctx.strokeStyle=c;ctx.lineWidth=w;ctx.setLineDash(dash);ctx.beginPath();ctx.moveTo(x1,y1);ctx.lineTo(x2,y2);ctx.stroke();ctx.setLineDash([])},rect=(x1,y1,x2,y2,c)=>{ctx.fillStyle=c;ctx.fillRect(x1,Math.min(y1,y2),x2-x1,Math.max(1,Math.abs(y2-y1)))};
+  ctx.font='11px system-ui,sans-serif';const last=days.length<=3?days:days.slice(-1);
+  for(const d of days)for(const l of d){ctx.strokeStyle=l.kind=='vwap'||l.kind[0]=='p'?C.soft:C.dim;ctx.lineWidth=1;ctx.setLineDash(l.kind=='vwap'?[]:l.kind[0]=='p'?[6,4]:[2,3]);ctx.beginPath();l.points.forEach((p,i)=>ctx[i?'lineTo':'moveTo'](X(p.time),Y(p.price)));ctx.stroke();ctx.setLineDash([])}
+  const gap=Math.abs((S.coordinateToPrice(0)??0)-(S.coordinateToPrice(14)??0));ctx.fillStyle=C.dim;ctx.textAlign='right';for(const d of last)for(const t of lv.labels(d,gap,v[1]))ctx.fillText(t.text,Math.min(W-4,X(t.time)),Y(t.price)-4);ctx.textAlign='left';
+  const some=res=='1D'?[]:T.filter(t=>t.z>=v[0]&&t.a<=v[1]);if(some.length>600){ctx.fillStyle=C.dim;ctx.fillText(`${some.length} trades here: zoom in to see them`,10,H-10);return}
+  if(res=='1D'&&T.length){ctx.fillStyle=C.dim;ctx.fillText('Daily candles: zoom in or pick a trade to see the boxes',10,H-10)}
+  for(const t of some){const x1=X(t.a)-half,x2=Math.max(x1+3,X(t.z)+half),ep=t.ep+t.cx,xp=t.xp+t.cx,won=(xp-ep)*t.s>0,c=won?C.up:C.down,st=t.stops?.map(([n,p])=>[n,Y(p+t.cx)]);
+   rect(x1,Y(ep),x2,Y(xp),alpha(c,near?.32:.4));if(!near)continue;
+   if(st){rect(x1,Y(ep),x2,st[0][1],alpha(C.down,won||t.s*(t.stops[0][1]-t.ep)<0?.1:0));line(x1,st[0][1],x2,st[0][1],C.down);
+    if(st.length>1){ctx.strokeStyle=C.down;ctx.lineWidth=2.5;ctx.beginPath();ctx.moveTo(x1,st[0][1]);st.forEach(([n,y],i)=>{const x=Math.min(x2,X(t.a+n*300)-half),next=i+1<st.length?Math.min(x2,X(t.a+st[i+1][0]*300)-half):x2;ctx.lineTo(x,y);ctx.lineTo(next,y)});ctx.stroke()}}
+   line(x1,Y(ep),x2,Y(ep),C.text);if(t.tp!=null)line(x1,Y(t.tp+t.cx),x2,Y(t.tp+t.cx),C.up);
+   const why=WHY[t.why]??t.why,text=`${t.s>0?'Long':'Short'} ${usd(t.pnl)}, ${why}${st?'':', no stop data'}${t.est?', estimated prices':''}`;labels.push({x:x1,y:Math.min(Y(ep),Y(xp),...(st??[]).map(q=>q[1]),...(t.tp!=null?[Y(t.tp+t.cx)]:[])),text,short:`${usd(t.pnl)} ${why}`,a:t.a,z:t.z})}
+  // Labels above the box and above the candles under them, never on each other. Where trades crowd they are shorter.
+  const crowd=labels.length>6;const put=[];for(const l of labels){const text=crowd?l.short:l.text,w=ctx.measureText(text).width+10,x=Math.max(2,Math.min(W-w-2,l.x));let y=l.y;const i=Math.max(0,Math.floor(ts.coordinateToLogical(x)??0)),j=Math.min(bars.length-1,Math.ceil(ts.coordinateToLogical(x+w)??0));for(let k=i;k<=j;k++)y=Math.min(y,Y(bars[k].high)??y);y=Math.max(20,y-6);
+   for(let n=0;n<30;n++){const q=put.find(p=>p.x<x+w&&p.x+p.w>x&&p.y-17<y&&y-17<p.y);if(!q)break;y=q.y-18<18?q.y+18+n*18:q.y-18}
+   put.push({x,y,w});ctx.fillStyle=alpha(C.back,.85);ctx.fillRect(x,y-16,w,16);ctx.fillStyle=C.text;ctx.fillText(text,x+5,y-4)}}
+ S.attachPrimitive({attached:p=>{redraw=p.requestUpdate},paneViews:()=>[{zOrder:()=>'top',renderer:()=>({draw:t=>t.useMediaCoordinateSpace(s=>draw(s.context,s.mediaSize.width,s.mediaSize.height))})}],updateAllViews(){}});
+
+ // ---- what the Chart page calls ----
+ const take=l=>{T=l.map(t=>({a:Date.parse(t.entry_ts)/1e3,z:Date.parse(t.exit_ts)/1e3,ep:t.entry_price,xp:t.exit_price,s:t.direction=='long'?1:-1,why:t.exit_reason,pnl:t.pnl,stops:t.stops,tp:t.target,cx:t.cx||0,est:t.est})).sort((a,b)=>a.a-b.a);redraw()};
+ const view=(a,z)=>{own=null;return show(a/1e3,z/1e3)},focus=(a,z)=>{const pad=Math.max(z-a,54e5);own=null;return show((a-pad)/1e3,(z+pad)/1e3,z-a<9*36e5?'5':z-a<4*864e5?'30':'60')};
+ return{nq:{setRun:(l,_,at)=>{take(l);return view(at-7*864e5,at)},focusRange:focus,theme(){},chart:()=>chart,ready:()=>Promise.resolve()},retrade:take,view,focus,watch(){},levels:on=>{levels=on;fresh()},
+  axis(on){let f=0,sig='',was;const tick=()=>{f=requestAnimationFrame(tick);const w=Math.round(ts.width()),v=ts.getVisibleLogicalRange();if(!w||!v||!raw.length)return;const s=[w,innerWidth,v.from,v.to,raw[0],raw.length,res].join();if(s==sig&&was.cross===cross)return;
+   const times=s==sig?was.times:Array.from({length:w},(_,x)=>raw[Math.min(raw.length-1,Math.round(ts.coordinateToLogical(x)??-1))]??null);sig=s;on(was={left:0,width:w,right:innerWidth-w,times,cross})};tick();return()=>cancelAnimationFrame(f)}}};
+parent.postMessage('nq-chart',location.origin);
+</script>

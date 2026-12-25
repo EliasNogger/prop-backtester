@@ -1,0 +1,56 @@
+<!doctype html><meta charset="utf-8"><title>Chart</title>
+<style>html,body,#tv{height:100%;margin:0;overflow:hidden;background:var(--g,#121A1C)}#tip{position:absolute;right:76px;bottom:34px;font:12px/1.3 system-ui,sans-serif;color:var(--d,#8E9894);background:var(--g,#121A1C);padding:3px 8px;border-radius:6px;pointer-events:none}#tip:empty{display:none}</style>
+<div id="tv"></div><div id="tip"></div><script src="/tv/lib/charting_library.standalone.js"></script>
+<script>
+// The Chart page with a TradingView library of your own in charting_library/. It may not be passed on, so it is not included. The page calls nq.setRun(trades, resolution) and nq.focusRange(from, to) in ms.
+// Boxes, starting stop, trailing stop, target and exit reason work for any strategy.
+const NAMES={'5m':'5','30m':'30','1d':'1D'},WHY={take_profit:'target',stop_loss:'stop',trailing_stop:'trailing stop',session_end:'time exit',exit_signal:'exit signal'},css=n=>getComputedStyle(parent.document.documentElement).getPropertyValue(n).trim(),dark=()=>parent.document.documentElement.dataset.theme!='light';
+let W,CH,T=[],drawn=new Map,gen=0,timer,busy=false,again=false,mode='',first={},sym='NQ',ready,openAt=null;
+const rgba=(h,a)=>{const n=parseInt(h.slice(1),16);return`rgba(${n>>16},${n>>8&255},${n&255},${a})`},money=v=>(v<0?'-':'+')+'$'+Math.abs(v).toLocaleString('en-US',{maximumFractionDigits:0});
+// The library loads everything between a date and the last candle. So a far jump opens the market up to the end of that year only (NQ:2011
+// stops on January 31, 2012); scrolling past that end moves on to the next year by itself.
+const endOf=n=>n=='NQ'?Infinity:Date.UTC(+n.slice(3)+1,1,1)/1e3,upTo=t=>{const y=new Date(t*1e3).getUTCFullYear();return y>=new Date().getUTCFullYear()-1?'NQ':'NQ:'+y},key=()=>sym+CH.resolution(),setSym=n=>sym==n?0:new Promise(r=>{sym=n;CH.setSymbol(n,r)});
+const feed={onReady:c=>setTimeout(()=>c({supported_resolutions:['1','5','15','30','60','240','1D']})),searchSymbols:(a,b,c,d)=>d([]),
+resolveSymbol:(n,ok)=>setTimeout(()=>ok({name:n,ticker:n,description:'Nasdaq 100 futures',type:'futures',session:'1800-1700',timezone:'America/New_York',exchange:'CME',listed_exchange:'CME',format:'price',minmov:25,pricescale:100,has_intraday:true,intraday_multipliers:['1','5','15','30','60'],has_daily:true,daily_multipliers:['1'],supported_resolutions:['1','5','15','30','60','240','1D'],volume_precision:0,data_status:'endofday'})),
+async getBars(s,r,p,ok,bad){try{const E=endOf(s.ticker),q=await(await fetch(`/api/tv/bars?res=${r}&from=${p.from}&to=${Math.min(p.to,E)}&count=${p.countBack}`)).json();if(q.error)throw q.error;const b=q.t.map((t,i)=>({time:t*1e3,open:q.o[i],high:q.h[i],low:q.l[i],close:q.c[i],volume:q.v[i]}));if(b.length)first[s.ticker+r]=Math.min(first[s.ticker+r]??1e12,q.t[0]);ok(b,{noData:!b.length})}catch(e){bad(String(e))}},subscribeBars(){},unsubscribeBars(){}};
+const both={lock:true,disableSelection:true,disableSave:true,disableUndo:true,showInObjectsTree:false},drop=ids=>ids.forEach(i=>{try{CH.removeEntity(i,{disableUndo:true})}catch{}});
+const reset=()=>{gen++;drop([...drawn.values()].flat());drawn=new Map},later=()=>{clearTimeout(timer);timer=setTimeout(sync,150)};
+const NONE=Object.fromEntries(['tpPriceOffset','tpPercentOffset','tpTickOffset','tpAmount','tpPL','openClosePL','qty','riskRewardRatio','slPriceOffset','slPercentOffset','slTickOffset','slAmount','slPL'].map(o=>[o,{visible:false}]));
+// Room for the label, so it stays above the lines at any zoom.
+const lift=()=>{try{const r=CH.getPanes()[0].getMainSourcePriceScale().getVisiblePriceRange();return(r.to-r.from)*.045}catch{return 0}};
+function shapes(t,near){
+ const up=css('--up'),dn=css('--down'),tx=css('--text-primary'),bg=css('--bg-surface'),res=+CH.resolution(),snap=res*60,a=Math.floor(t.a/snap)*snap,z=Math.max(a+snap,Math.floor(t.z/snap)*snap),k=t.cx,ep=t.ep+k,xp=t.xp+k,win=(xp-ep)*t.s>0,st=t.stops?.map(([n,v])=>[n,v+k]),tk=v=>Math.round(Math.abs(v)/.25),risk=st?Math.max(0,(ep-st[0][1])*t.s):0,o=[],multi=(p,x)=>o.push(CH.createMultipointShape(p,{...both,...x})),line=(v,c)=>multi([{time:a,price:v},{time:z,price:v}],{shape:'trend_line',overrides:{linecolor:c,linewidth:1,linestyle:2,showLabel:false}});
+ if(near&&(win||tk(risk)))multi([{time:a,price:ep},{time:z,price:ep}],{shape:t.s>0?'long_position':'short_position',overrides:{profitLevel:win?tk(xp-ep):0,stopLevel:tk(risk),showPriceLabels:false,alwaysShowStats:false,linecolor:tx,profitBackground:rgba(up,.32),stopBackground:rgba(dn,.14),profitBackgroundTransparency:68,stopBackgroundTransparency:86,infoBlocks:NONE}});
+ if(!win||!near)multi([{time:a,price:ep},{time:z,price:xp}],{shape:'rectangle',overrides:{linewidth:near?0:1,color:rgba(win?up:dn,near?0:.9),fillBackground:true,backgroundColor:rgba(win?up:dn,.4),transparency:60}});
+ if(near){
+  if(st){line(st[0][1],dn);if(st.length>1){const p=[];for(let s=a,i=0,v;s<=z;s+=Math.max(300,snap)){const n=Math.max(0,Math.floor((s-t.a)/300));while(i<st.length&&st[i][0]<=n)v=st[i++][1];p.push({time:s,price:v??st[0][1]})}if(p.length>1)multi(p,{shape:'path',overrides:{lineColor:dn,lineWidth:3,lineStyle:0,leftEnd:0,rightEnd:0}})}}
+  if(t.tp!=null)line(t.tp+k,up);
+  o.push(CH.createShape({time:a,price:Math.max(ep,xp,...(st??[]).map(x=>x[1]))+lift()},{...both,shape:'text',text:`${t.s>0?'Long':'Short'} ${money(t.pnl)}, ${WHY[t.why]??t.why}${st?'':', no stop data'}${t.est?', estimated prices':''}`,overrides:{color:tx,fontsize:12,bold:true,fillBackground:true,backgroundColor:bg,backgroundTransparency:15}}))
+ }return o}
+async function sync(){
+ if(!CH)return;if(busy){again=true;return}busy=true;const g=gen;
+ try{await Promise.race([CH.dataReady(),new Promise(r=>setTimeout(r,4000))]);const v=CH.getVisibleRange(),r=CH.resolution(),tip=document.getElementById('tip');if(!v||g!=gen)return;
+  if(v.to>endOf(sym)-3*86400){const n=upTo(endOf(sym)+86400);await setSym(n);reset();await range(v.from,v.to);again=true;return}
+  const daily=/D/.test(r),span=v.to-v.from,near=!daily&&+r<=30&&span<9*86400,pad=span/2,m=r+near;if(m!=mode){mode=m;reset()}
+  const X=daily?[]:T.filter(t=>t.z>=v.from-pad&&t.a<=v.to+pad&&t.a>=(first[sym+r]??1e12)),many=X.length>400;
+  tip.textContent=daily?'Daily candles: zoom in or pick a trade to see boxes':many?`${X.length} trades here: zoom in to see them`:'';
+  const keep=new Set(many?[]:X.map(t=>t.n));for(const[n,ids]of[...drawn])if(!keep.has(n)){drop(ids);drawn.delete(n)}
+  const G=gen,add=many?[]:X.filter(t=>!drawn.has(t.n));for(let i=0;i<add.length&&G==gen;i+=25)await Promise.all(add.slice(i,i+25).map(async t=>{const ids=(await Promise.all(shapes(t,near).map(p=>Promise.resolve(p).catch(()=>null)))).filter(Boolean);
+   // A drawing made before its candles arrived sits at the wrong time: take it off, the next round draws it again.
+   let ok=true;try{ok=Math.abs(CH.getShapeById(ids[0]).getPoints()[0].time-t.a)<=Math.max(3600,+r*90)}catch{}
+   if(G!=gen||!ok){drop(ids);if(G==gen&&(t.tries=(t.tries||0)+1)<8)again=true}else drawn.set(t.n,ids)}))
+ }finally{busy=false;if(again){again=false;later()}}}
+async function range(from,to){for(let i=0;i<20;i++){try{await CH.setVisibleRange({from,to});break}catch{await new Promise(r=>setTimeout(r,100))}}later()}
+const nq=window.nq={chart:()=>CH,drawn:()=>drawn,ready:()=>ready,
+ async setRun(trades,tf,at){T=trades.map((t,i)=>({n:i+1,a:Date.parse(t.entry_ts)/1e3,z:Date.parse(t.exit_ts)/1e3,ep:t.entry_price,xp:t.exit_price,s:t.direction=='long'?1:-1,why:t.exit_reason,pnl:t.pnl,stops:t.stops,tp:t.target,cx:t.cx||0,est:t.est})).sort((a,b)=>a.a-b.a);const to=(at??Date.now())/1e3,want=NAMES[tf]||'30',back=want=='1D'?260:want=='5'?2:7;
+  if(!W)make(want,to-back*86400,to);await ready;reset();await setSym('NQ');if(CH.resolution()!=want)await new Promise(r=>CH.setResolution(want,r));if(openAt){const o=openAt;openAt=null;await nq.focusRange(...o)}else await range(to-back*86400,to)},
+ // A picked trade: the whole trade with room around it, on candles small enough to see it.
+ async focusRange(a,b){if(!CH){openAt=[a,b];return}a/=1e3;b/=1e3;const w=upTo(a);if(!(a>(first[key()]??1e12)&&b<endOf(sym)-5*86400)&&sym!=w){await setSym(w);reset()}const d=Math.max(b-a,3600),r=d<9*3600?'5':d<5*86400?'30':'60';if(CH.resolution()!=r)await new Promise(k=>CH.setResolution(r,k));CH.getPanes()[0].getMainSourcePriceScale()?.setAutoScale(true);await range(a-Math.max(d,5400),b+Math.max(d,5400))},
+ theme(){if(!W)return;Promise.resolve(W.changeTheme(dark()?'dark':'light')).then(()=>{W.applyOverrides(look());reset();later()});paint()}};
+const paint=()=>{const s=document.documentElement.style;s.setProperty('--g',css('--bg-surface'));s.setProperty('--d',css('--text-muted'))};
+const look=()=>{const g=css('--bg-surface'),u=css('--up'),d=css('--down'),o={'paneProperties.backgroundType':'solid','paneProperties.background':g,'paneProperties.vertGridProperties.color':css('--border-subtle'),'paneProperties.horzGridProperties.color':css('--border-subtle'),'paneProperties.topMargin':18,'scalesProperties.textColor':css('--text-muted'),'scalesProperties.lineColor':css('--border')};for(const[k,v]of Object.entries({upColor:u,downColor:d,borderUpColor:u,borderDownColor:d,wickUpColor:u,wickDownColor:d}))o['mainSeriesProperties.candleStyle.'+k]=v;return o};
+function make(res,from,to){paint();const g=css('--bg-surface');W=new TradingView.widget({container:'tv',library_path:'/tv/lib/',datafeed:feed,symbol:'NQ',interval:res,timezone:'America/New_York',theme:dark()?'dark':'light',autosize:true,locale:'en',timeframe:{from,to},loading_screen:{backgroundColor:g,foregroundColor:css('--text-muted')},toolbar_bg:g,time_scale:{min_bar_spacing:.1},
+ disabled_features:['trading_account_manager','open_account_manager','right_toolbar','show_right_widgets_panel_by_default','show_object_tree','header_symbol_search','symbol_search_hot_key','header_compare','use_localstorage_for_settings','header_saveload','timeframes_toolbar','header_undo_redo'],overrides:look()});
+ ready=new Promise(r=>W.onChartReady(()=>{CH=W.activeChart();CH.onVisibleRangeChanged().subscribe(null,later);CH.onDataLoaded().subscribe(null,later);r()}))}
+parent.postMessage('nq-chart',location.origin);
+</script>

@@ -1,0 +1,20 @@
+# Your prices are usually licensed: never commit them
+data/
+# Your own accounts, saved runs and what the server works out
+dashboard/my_accounts*
+dashboard/runs.json
+dashboard/stop_rules.json
+dashboard/cache/
+dashboard/vix/
+robust/cache/
+robust/results/
+# A TradingView library may not be passed on
+charting_library/
+.env*
+.venv/
+venv/
+__pycache__/
+node_modules/
+dist/
+*.log
+.claude/settings.local.json

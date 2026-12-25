@@ -1,0 +1,5273 @@
+{
+ "firms": [
+  {
+   "firm": "Vest",
+   "site": "https://next.vestmarkets.com/",
+   "read": "2026-12-25",
+   "flat_by": null,
+   "overnight": true,
+   "news": "allowed",
+   "lev": 50,
+   "wlev": 5,
+   "taker": 2.5e-05,
+   "plans": [
+    {
+     "id": "vest-1step-25k",
+     "plan": "1-Step",
+     "size": 25000,
+     "options": {
+      "Target": "10%",
+      "Max loss": "6%",
+      "You keep": "80%"
+     },
+     "steps": [
+      {
+       "target": 2500,
+       "min_days": 1,
+       "consistency": null
+      }
+     ],
+     "loss": {
+      "amount": 1500,
+      "type": "static",
+      "locks_at": null
+     },
+     "daily_loss": null,
+     "max_contracts": {
+      "nq": 0,
+      "mnq": 25
+     },
+     "fees": {
+      "price": 430.0,
+      "billing": "once",
+      "activation": 0,
+      "reset": null
+     },
+     "funded": {
+      "loss": {
+       "amount": 1500,
+       "type": "static",
+       "locks_at": null
+      },
+      "daily_loss": null,
+      "payout": {
+       "split": 0.8,
+       "min": 1
+      }
+     },
+     "sources": {
+      "rules": [
+       "https://docs.vestmarkets.com/vest-capital/loss-limits",
+       "https://docs.vestmarkets.com/vest-capital/account-tiers",
+       "https://next.vestmarkets.com/faq"
+      ],
+      "fees": [
+       "https://next.vestmarkets.com/vest-capital"
+      ],
+      "payout": [
+       "https://docs.vestmarkets.com/vest-capital/claiming-profit"
+      ],
+      "trading": [
+       "https://docs.vestmarkets.com/trading/cross-margin-and-leverage",
+       "https://docs.vestmarkets.com/trading/temporary-leverage-limits-tll"
+      ]
+     },
+     "ready": true,
+     "flags": [
+      "Leverage: Vest's documents say 50 times for the Nasdaq 100, its price list says 5 times on every account. 50 is used here, as for Vest Instant. At 5 times the biggest size would be about a tenth. Please ask Vest before buying.",
+      "No rule on not trading and no rule on what a payout does to the floor was found. The floor is counted as fixed."
+     ],
+     "notes": [
+      "Not simulated: the lower leverage around big news, which matters above about 5 times, and the hourly funding between longs and shorts.",
+      "Also sold: 1K to 10K accounts and splits of 70% and 90%. A 2-Step account is not on sale now.",
+      "Vest showed a 10% code on its own page on December 25, 2026. The list price is used here.",
+      "Vest offers no automatic trading on these accounts. Signals are taken by hand here."
+     ]
+    },
+    {
+     "id": "vest-1step-25k-t5-d6-s80",
+     "plan": "1-Step",
+     "size": 25000,
+     "options": {
+      "Target": "5%",
+      "Max loss": "6%",
+      "You keep": "80%"
+     },
+     "steps": [
+      {
+       "target": 1250,
+       "min_days": 1,
+       "consistency": null
+      }
+     ],
+     "loss": {
+      "amount": 1500,
+      "type": "static",
+      "locks_at": null
+     },
+     "daily_loss": null,
+     "max_contracts": {
+      "nq": 0,
+      "mnq": 25
+     },
+     "fees": {
+      "price": 670.0,
+      "billing": "once",
+      "activation": 0,
+      "reset": null
+     },
+     "funded": {
+      "loss": {
+       "amount": 1500,
+       "type": "static",
+       "locks_at": null
+      },
+      "daily_loss": null,
+      "payout": {
+       "split": 0.8,
+       "min": 1
+      }
+     },
+     "sources": {
+      "rules": [
+       "https://docs.vestmarkets.com/vest-capital/loss-limits",
+       "https://docs.vestmarkets.com/vest-capital/account-tiers",
+       "https://next.vestmarkets.com/faq"
+      ],
+      "fees": [
+       "https://next.vestmarkets.com/vest-capital"
+      ],
+      "payout": [
+       "https://docs.vestmarkets.com/vest-capital/claiming-profit"
+      ],
+      "trading": [
+       "https://docs.vestmarkets.com/trading/cross-margin-and-leverage",
+       "https://docs.vestmarkets.com/trading/temporary-leverage-limits-tll"
+      ]
+     },
+     "ready": true,
+     "flags": [
+      "Leverage: Vest's documents say 50 times for the Nasdaq 100, its price list says 5 times on every account. 50 is used here, as for Vest Instant. At 5 times the biggest size would be about a tenth. Please ask Vest before buying.",
+      "No rule on not trading and no rule on what a payout does to the floor was found. The floor is counted as fixed."
+     ],
+     "notes": [
+      "Not simulated: the lower leverage around big news, which matters above about 5 times, and the hourly funding between longs and shorts.",
+      "Also sold: 1K to 10K accounts and splits of 70% and 90%. A 2-Step account is not on sale now.",
+      "Vest showed a 10% code on its own page on December 25, 2026. The list price is used here.",
+      "Vest offers no automatic trading on these accounts. Signals are taken by hand here."
+     ]
+    },
+    {
+     "id": "vest-1step-25k-t5-d6-s95",
+     "plan": "1-Step",
+     "size": 25000,
+     "options": {
+      "Target": "5%",
+      "Max loss": "6%",
+      "You keep": "95%"
+     },
+     "steps": [
+      {
+       "target": 1250,
+       "min_days": 1,
+       "consistency": null
+      }
+     ],
+     "loss": {
+      "amount": 1500,
+      "type": "static",
+      "locks_at": null
+     },
+     "daily_loss": null,
+     "max_contracts": {
+      "nq": 0,
+      "mnq": 25
+     },
+     "fees": {
+      "price": 840.0,
+      "billing": "once",
+      "activation": 0,
+      "reset": null
+     },
+     "funded": {
+      "loss": {
+       "amount": 1500,
+       "type": "static",
+       "locks_at": null
+      },
+      "daily_loss": null,
+      "payout": {
+       "split": 0.95,
+       "min": 1
+      }
+     },
+     "sources": {
+      "rules": [
+       "https://docs.vestmarkets.com/vest-capital/loss-limits",
+       "https://docs.vestmarkets.com/vest-capital/account-tiers",
+       "https://next.vestmarkets.com/faq"
+      ],
+      "fees": [
+       "https://next.vestmarkets.com/vest-capital"
+      ],
+      "payout": [
+       "https://docs.vestmarkets.com/vest-capital/claiming-profit"
+      ],
+      "trading": [
+       "https://docs.vestmarkets.com/trading/cross-margin-and-leverage",
+       "https://docs.vestmarkets.com/trading/temporary-leverage-limits-tll"
+      ]
+     },
+     "ready": true,
+     "flags": [
+      "Leverage: Vest's documents say 50 times for the Nasdaq 100, its price list says 5 times on every account. 50 is used here, as for Vest Instant. At 5 times the biggest size would be about a tenth. Please ask Vest before buying.",
+      "No rule on not trading and no rule on what a payout does to the floor was found. The floor is counted as fixed."
+     ],
+     "notes": [
+      "Not simulated: the lower leverage around big news, which matters above about 5 times, and the hourly funding between longs and shorts.",
+      "Also sold: 1K to 10K accounts and splits of 70% and 90%. A 2-Step account is not on sale now.",
+      "Vest showed a 10% code on its own page on December 25, 2026. The list price is used here.",
+      "Vest offers no automatic trading on these accounts. Signals are taken by hand here."
+     ]
+    },
+    {
+     "id": "vest-1step-25k-t5-d7-s80",
+     "plan": "1-Step",
+     "size": 25000,
+     "options": {
+      "Target": "5%",
+      "Max loss": "7%",
+      "You keep": "80%"
+     },
+     "steps": [
+      {
+       "target": 1250,
+       "min_days": 1,
+       "consistency": null
+      }
+     ],
+     "loss": {
+      "amount": 1750,
+      "type": "static",
+      "locks_at": null
+     },
+     "daily_loss": null,
+     "max_contracts": {
+      "nq": 0,
+      "mnq": 25
+     },
+     "fees": {
+      "price": 830.0,
+      "billing": "once",
+      "activation": 0,
+      "reset": null
+     },
+     "funded": {
+      "loss": {
+       "amount": 1750,
+       "type": "static",
+       "locks_at": null
+      },
+      "daily_loss": null,
+      "payout": {
+       "split": 0.8,
+       "min": 1
+      }
+     },
+     "sources": {
+      "rules": [
+       "https://docs.vestmarkets.com/vest-capital/loss-limits",
+       "https://docs.vestmarkets.com/vest-capital/account-tiers",
+       "https://next.vestmarkets.com/faq"
+      ],
+      "fees": [
+       "https://next.vestmarkets.com/vest-capital"
+      ],
+      "payout": [
+       "https://docs.vestmarkets.com/vest-capital/claiming-profit"
+      ],
+      "trading": [
+       "https://docs.vestmarkets.com/trading/cross-margin-and-leverage",
+       "https://docs.vestmarkets.com/trading/temporary-leverage-limits-tll"
+      ]
+     },
+     "ready": true,
+     "flags": [
+      "Leverage: Vest's documents say 50 times for the Nasdaq 100, its price list says 5 times on every account. 50 is used here, as for Vest Instant. At 5 times the biggest size would be about a tenth. Please ask Vest before buying.",
+      "No rule on not trading and no rule on what a payout does to the floor was found. The floor is counted as fixed."
+     ],
+     "notes": [
+      "Not simulated: the lower leverage around big news, which matters above about 5 times, and the hourly funding between longs and shorts.",
+      "Also sold: 1K to 10K accounts and splits of 70% and 90%. A 2-Step account is not on sale now.",
+      "Vest showed a 10% code on its own page on December 25, 2026. The list price is used here.",
+      "Vest offers no automatic trading on these accounts. Signals are taken by hand here."
+     ]
+    },
+    {
+     "id": "vest-1step-25k-t5-d7-s95",
+     "plan": "1-Step",
+     "size": 25000,
+     "options": {
+      "Target": "5%",
+      "Max loss": "7%",
+      "You keep": "95%"
+     },
+     "steps": [
+      {
+       "target": 1250,
+       "min_days": 1,
+       "consistency": null
+      }
+     ],
+     "loss": {
+      "amount": 1750,
+      "type": "static",
+      "locks_at": null
+     },
+     "daily_loss": null,
+     "max_contracts": {
+      "nq": 0,
+      "mnq": 25
+     },
+     "fees": {
+      "price": 1040.0,
+      "billing": "once",
+      "activation": 0,
+      "reset": null
+     },
+     "funded": {
+      "loss": {
+       "amount": 1750,
+       "type": "static",
+       "locks_at": null
+      },
+      "daily_loss": null,
+      "payout": {
+       "split": 0.95,
+       "min": 1
+      }
+     },
+     "sources": {
+      "rules": [
+       "https://docs.vestmarkets.com/vest-capital/loss-limits",
+       "https://docs.vestmarkets.com/vest-capital/account-tiers",
+       "https://next.vestmarkets.com/faq"
+      ],
+      "fees": [
+       "https://next.vestmarkets.com/vest-capital"
+      ],
+      "payout": [
+       "https://docs.vestmarkets.com/vest-capital/claiming-profit"
+      ],
+      "trading": [
+       "https://docs.vestmarkets.com/trading/cross-margin-and-leverage",
+       "https://docs.vestmarkets.com/trading/temporary-leverage-limits-tll"
+      ]
+     },
+     "ready": true,
+     "flags": [
+      "Leverage: Vest's documents say 50 times for the Nasdaq 100, its price list says 5 times on every account. 50 is used here, as for Vest Instant. At 5 times the biggest size would be about a tenth. Please ask Vest before buying.",
+      "No rule on not trading and no rule on what a payout does to the floor was found. The floor is counted as fixed."
+     ],
+     "notes": [
+      "Not simulated: the lower leverage around big news, which matters above about 5 times, and the hourly funding between longs and shorts.",
+      "Also sold: 1K to 10K accounts and splits of 70% and 90%. A 2-Step account is not on sale now.",
+      "Vest showed a 10% code on its own page on December 25, 2026. The list price is used here.",
+      "Vest offers no automatic trading on these accounts. Signals are taken by hand here."
+     ]
+    },
+    {
+     "id": "vest-1step-25k-t5-d8-s80",
+     "plan": "1-Step",
+     "size": 25000,
+     "options": {
+      "Target": "5%",
+      "Max loss": "8%",
+      "You keep": "80%"
+     },
+     "steps": [
+      {
+       "target": 1250,
+       "min_days": 1,
+       "consistency": null
+      }
+     ],
+     "loss": {
+      "amount": 2000,
+      "type": "static",
+      "locks_at": null
+     },
+     "daily_loss": null,
+     "max_contracts": {
+      "nq": 0,
+      "mnq": 25
+     },
+     "fees": {
+      "price": 1000.0,
+      "billing": "once",
+      "activation": 0,
+      "reset": null
+     },
+     "funded": {
+      "loss": {
+       "amount": 2000,
+       "type": "static",
+       "locks_at": null
+      },
+      "daily_loss": null,
+      "payout": {
+       "split": 0.8,
+       "min": 1
+      }
+     },
+     "sources": {
+      "rules": [
+       "https://docs.vestmarkets.com/vest-capital/loss-limits",
+       "https://docs.vestmarkets.com/vest-capital/account-tiers",
+       "https://next.vestmarkets.com/faq"
+      ],
+      "fees": [
+       "https://next.vestmarkets.com/vest-capital"
+      ],
+      "payout": [
+       "https://docs.vestmarkets.com/vest-capital/claiming-profit"
+      ],
+      "trading": [
+       "https://docs.vestmarkets.com/trading/cross-margin-and-leverage",
+       "https://docs.vestmarkets.com/trading/temporary-leverage-limits-tll"
+      ]
+     },
+     "ready": true,
+     "flags": [
+      "Leverage: Vest's documents say 50 times for the Nasdaq 100, its price list says 5 times on every account. 50 is used here, as for Vest Instant. At 5 times the biggest size would be about a tenth. Please ask Vest before buying.",
+      "No rule on not trading and no rule on what a payout does to the floor was found. The floor is counted as fixed."
+     ],
+     "notes": [
+      "Not simulated: the lower leverage around big news, which matters above about 5 times, and the hourly funding between longs and shorts.",
+      "Also sold: 1K to 10K accounts and splits of 70% and 90%. A 2-Step account is not on sale now.",
+      "Vest showed a 10% code on its own page on December 25, 2026. The list price is used here.",
+      "Vest offers no automatic trading on these accounts. Signals are taken by hand here."
+     ]
+    },
+    {
+     "id": "vest-1step-25k-t5-d8-s95",
+     "plan": "1-Step",
+     "size": 25000,
+     "options": {
+      "Target": "5%",
+      "Max loss": "8%",
+      "You keep": "95%"
+     },
+     "steps": [
+      {
+       "target": 1250,
+       "min_days": 1,
+       "consistency": null
+      }
+     ],
+     "loss": {
+      "amount": 2000,
+      "type": "static",
+      "locks_at": null
+     },
+     "daily_loss": null,
+     "max_contracts": {
+      "nq": 0,
+      "mnq": 25
+     },
+     "fees": {
+      "price": 1260.0,
+      "billing": "once",
+      "activation": 0,
+      "reset": null
+     },
+     "funded": {
+      "loss": {
+       "amount": 2000,
+       "type": "static",
+       "locks_at": null
+      },
+      "daily_loss": null,
+      "payout": {
+       "split": 0.95,
+       "min": 1
+      }
+     },
+     "sources": {
+      "rules": [
+       "https://docs.vestmarkets.com/vest-capital/loss-limits",
+       "https://docs.vestmarkets.com/vest-capital/account-tiers",
+       "https://next.vestmarkets.com/faq"
+      ],
+      "fees": [
+       "https://next.vestmarkets.com/vest-capital"
+      ],
+      "payout": [
+       "https://docs.vestmarkets.com/vest-capital/claiming-profit"
+      ],
+      "trading": [
+       "https://docs.vestmarkets.com/trading/cross-margin-and-leverage",
+       "https://docs.vestmarkets.com/trading/temporary-leverage-limits-tll"
+      ]
+     },
+     "ready": true,
+     "flags": [
+      "Leverage: Vest's documents say 50 times for the Nasdaq 100, its price list says 5 times on every account. 50 is used here, as for Vest Instant. At 5 times the biggest size would be about a tenth. Please ask Vest before buying.",
+      "No rule on not trading and no rule on what a payout does to the floor was found. The floor is counted as fixed."
+     ],
+     "notes": [
+      "Not simulated: the lower leverage around big news, which matters above about 5 times, and the hourly funding between longs and shorts.",
+      "Also sold: 1K to 10K accounts and splits of 70% and 90%. A 2-Step account is not on sale now.",
+      "Vest showed a 10% code on its own page on December 25, 2026. The list price is used here.",
+      "Vest offers no automatic trading on these accounts. Signals are taken by hand here."
+     ]
+    },
+    {
+     "id": "vest-1step-25k-t10-d6-s95",
+     "plan": "1-Step",
+     "size": 25000,
+     "options": {
+      "Target": "10%",
+      "Max loss": "6%",
+      "You keep": "95%"
+     },
+     "steps": [
+      {
+       "target": 2500,
+       "min_days": 1,
+       "consistency": null
+      }
+     ],
+     "loss": {
+      "amount": 1500,
+      "type": "static",
+      "locks_at": null
+     },
+     "daily_loss": null,
+     "max_contracts": {
+      "nq": 0,
+      "mnq": 25
+     },
+     "fees": {
+      "price": 570.0,
+      "billing": "once",
+      "activation": 0,
+      "reset": null
+     },
+     "funded": {
+      "loss": {
+       "amount": 1500,
+       "type": "static",
+       "locks_at": null
+      },
+      "daily_loss": null,
+      "payout": {
+       "split": 0.95,
+       "min": 1
+      }
+     },
+     "sources": {
+      "rules": [
+       "https://docs.vestmarkets.com/vest-capital/loss-limits",
+       "https://docs.vestmarkets.com/vest-capital/account-tiers",
+       "https://next.vestmarkets.com/faq"
+      ],
+      "fees": [
+       "https://next.vestmarkets.com/vest-capital"
+      ],
+      "payout": [
+       "https://docs.vestmarkets.com/vest-capital/claiming-profit"
+      ],
+      "trading": [
+       "https://docs.vestmarkets.com/trading/cross-margin-and-leverage",
+       "https://docs.vestmarkets.com/trading/temporary-leverage-limits-tll"
+      ]
+     },
+     "ready": true,
+     "flags": [
+      "Leverage: Vest's documents say 50 times for the Nasdaq 100, its price list says 5 times on every account. 50 is used here, as for Vest Instant. At 5 times the biggest size would be about a tenth. Please ask Vest before buying.",
+      "No rule on not trading and no rule on what a payout does to the floor was found. The floor is counted as fixed."
+     ],
+     "notes": [
+      "Not simulated: the lower leverage around big news, which matters above about 5 times, and the hourly funding between longs and shorts.",
+      "Also sold: 1K to 10K accounts and splits of 70% and 90%. A 2-Step account is not on sale now.",
+      "Vest showed a 10% code on its own page on December 25, 2026. The list price is used here.",
+      "Vest offers no automatic trading on these accounts. Signals are taken by hand here."
+     ]
+    },
+    {
+     "id": "vest-1step-25k-t10-d7-s80",
+     "plan": "1-Step",
+     "size": 25000,
+     "options": {
+      "Target": "10%",
+      "Max loss": "7%",
+      "You keep": "80%"
+     },
+     "steps": [
+      {
+       "target": 2500,
+       "min_days": 1,
+       "consistency": null
+      }
+     ],
+     "loss": {
+      "amount": 1750,
+      "type": "static",
+      "locks_at": null
+     },
+     "daily_loss": null,
+     "max_contracts": {
+      "nq": 0,
+      "mnq": 25
+     },
+     "fees": {
+      "price": 590.0,
+      "billing": "once",
+      "activation": 0,
+      "reset": null
+     },
+     "funded": {
+      "loss": {
+       "amount": 1750,
+       "type": "static",
+       "locks_at": null
+      },
+      "daily_loss": null,
+      "payout": {
+       "split": 0.8,
+       "min": 1
+      }
+     },
+     "sources": {
+      "rules": [
+       "https://docs.vestmarkets.com/vest-capital/loss-limits",
+       "https://docs.vestmarkets.com/vest-capital/account-tiers",
+       "https://next.vestmarkets.com/faq"
+      ],
+      "fees": [
+       "https://next.vestmarkets.com/vest-capital"
+      ],
+      "payout": [
+       "https://docs.vestmarkets.com/vest-capital/claiming-profit"
+      ],
+      "trading": [
+       "https://docs.vestmarkets.com/trading/cross-margin-and-leverage",
+       "https://docs.vestmarkets.com/trading/temporary-leverage-limits-tll"
+      ]
+     },
+     "ready": true,
+     "flags": [
+      "Leverage: Vest's documents say 50 times for the Nasdaq 100, its price list says 5 times on every account. 50 is used here, as for Vest Instant. At 5 times the biggest size would be about a tenth. Please ask Vest before buying.",
+      "No rule on not trading and no rule on what a payout does to the floor was found. The floor is counted as fixed."
+     ],
+     "notes": [
+      "Not simulated: the lower leverage around big news, which matters above about 5 times, and the hourly funding between longs and shorts.",
+      "Also sold: 1K to 10K accounts and splits of 70% and 90%. A 2-Step account is not on sale now.",
+      "Vest showed a 10% code on its own page on December 25, 2026. The list price is used here.",
+      "Vest offers no automatic trading on these accounts. Signals are taken by hand here."
+     ]
+    },
+    {
+     "id": "vest-1step-25k-t10-d7-s95",
+     "plan": "1-Step",
+     "size": 25000,
+     "options": {
+      "Target": "10%",
+      "Max loss": "7%",
+      "You keep": "95%"
+     },
+     "steps": [
+      {
+       "target": 2500,
+       "min_days": 1,
+       "consistency": null
+      }
+     ],
+     "loss": {
+      "amount": 1750,
+      "type": "static",
+      "locks_at": null
+     },
+     "daily_loss": null,
+     "max_contracts": {
+      "nq": 0,
+      "mnq": 25
+     },
+     "fees": {
+      "price": 730.0,
+      "billing": "once",
+      "activation": 0,
+      "reset": null
+     },
+     "funded": {
+      "loss": {
+       "amount": 1750,
+       "type": "static",
+       "locks_at": null
+      },
+      "daily_loss": null,
+      "payout": {
+       "split": 0.95,
+       "min": 1
+      }
+     },
+     "sources": {
+      "rules": [
+       "https://docs.vestmarkets.com/vest-capital/loss-limits",
+       "https://docs.vestmarkets.com/vest-capital/account-tiers",
+       "https://next.vestmarkets.com/faq"
+      ],
+      "fees": [
+       "https://next.vestmarkets.com/vest-capital"
+      ],
+      "payout": [
+       "https://docs.vestmarkets.com/vest-capital/claiming-profit"
+      ],
+      "trading": [
+       "https://docs.vestmarkets.com/trading/cross-margin-and-leverage",
+       "https://docs.vestmarkets.com/trading/temporary-leverage-limits-tll"
+      ]
+     },
+     "ready": true,
+     "flags": [
+      "Leverage: Vest's documents say 50 times for the Nasdaq 100, its price list says 5 times on every account. 50 is used here, as for Vest Instant. At 5 times the biggest size would be about a tenth. Please ask Vest before buying.",
+      "No rule on not trading and no rule on what a payout does to the floor was found. The floor is counted as fixed."
+     ],
+     "notes": [
+      "Not simulated: the lower leverage around big news, which matters above about 5 times, and the hourly funding between longs and shorts.",
+      "Also sold: 1K to 10K accounts and splits of 70% and 90%. A 2-Step account is not on sale now.",
+      "Vest showed a 10% code on its own page on December 25, 2026. The list price is used here.",
+      "Vest offers no automatic trading on these accounts. Signals are taken by hand here."
+     ]
+    },
+    {
+     "id": "vest-1step-25k-t10-d8-s80",
+     "plan": "1-Step",
+     "size": 25000,
+     "options": {
+      "Target": "10%",
+      "Max loss": "8%",
+      "You keep": "80%"
+     },
+     "steps": [
+      {
+       "target": 2500,
+       "min_days": 1,
+       "consistency": null
+      }
+     ],
+     "loss": {
+      "amount": 2000,
+      "type": "static",
+      "locks_at": null
+     },
+     "daily_loss": null,
+     "max_contracts": {
+      "nq": 0,
+      "mnq": 25
+     },
+     "fees": {
+      "price": 720.0,
+      "billing": "once",
+      "activation": 0,
+      "reset": null
+     },
+     "funded": {
+      "loss": {
+       "amount": 2000,
+       "type": "static",
+       "locks_at": null
+      },
+      "daily_loss": null,
+      "payout": {
+       "split": 0.8,
+       "min": 1
+      }
+     },
+     "sources": {
+      "rules": [
+       "https://docs.vestmarkets.com/vest-capital/loss-limits",
+       "https://docs.vestmarkets.com/vest-capital/account-tiers",
+       "https://next.vestmarkets.com/faq"
+      ],
+      "fees": [
+       "https://next.vestmarkets.com/vest-capital"
+      ],
+      "payout": [
+       "https://docs.vestmarkets.com/vest-capital/claiming-profit"
+      ],
+      "trading": [
+       "https://docs.vestmarkets.com/trading/cross-margin-and-leverage",
+       "https://docs.vestmarkets.com/trading/temporary-leverage-limits-tll"
+      ]
+     },
+     "ready": true,
+     "flags": [
+      "Leverage: Vest's documents say 50 times for the Nasdaq 100, its price list says 5 times on every account. 50 is used here, as for Vest Instant. At 5 times the biggest size would be about a tenth. Please ask Vest before buying.",
+      "No rule on not trading and no rule on what a payout does to the floor was found. The floor is counted as fixed."
+     ],
+     "notes": [
+      "Not simulated: the lower leverage around big news, which matters above about 5 times, and the hourly funding between longs and shorts.",
+      "Also sold: 1K to 10K accounts and splits of 70% and 90%. A 2-Step account is not on sale now.",
+      "Vest showed a 10% code on its own page on December 25, 2026. The list price is used here.",
+      "Vest offers no automatic trading on these accounts. Signals are taken by hand here."
+     ]
+    },
+    {
+     "id": "vest-1step-25k-t10-d8-s95",
+     "plan": "1-Step",
+     "size": 25000,
+     "options": {
+      "Target": "10%",
+      "Max loss": "8%",
+      "You keep": "95%"
+     },
+     "steps": [
+      {
+       "target": 2500,
+       "min_days": 1,
+       "consistency": null
+      }
+     ],
+     "loss": {
+      "amount": 2000,
+      "type": "static",
+      "locks_at": null
+     },
+     "daily_loss": null,
+     "max_contracts": {
+      "nq": 0,
+      "mnq": 25
+     },
+     "fees": {
+      "price": 910.0,
+      "billing": "once",
+      "activation": 0,
+      "reset": null
+     },
+     "funded": {
+      "loss": {
+       "amount": 2000,
+       "type": "static",
+       "locks_at": null
+      },
+      "daily_loss": null,
+      "payout": {
+       "split": 0.95,
+       "min": 1
+      }
+     },
+     "sources": {
+      "rules": [
+       "https://docs.vestmarkets.com/vest-capital/loss-limits",
+       "https://docs.vestmarkets.com/vest-capital/account-tiers",
+       "https://next.vestmarkets.com/faq"
+      ],
+      "fees": [
+       "https://next.vestmarkets.com/vest-capital"
+      ],
+      "payout": [
+       "https://docs.vestmarkets.com/vest-capital/claiming-profit"
+      ],
+      "trading": [
+       "https://docs.vestmarkets.com/trading/cross-margin-and-leverage",
+       "https://docs.vestmarkets.com/trading/temporary-leverage-limits-tll"
+      ]
+     },
+     "ready": true,
+     "flags": [
+      "Leverage: Vest's documents say 50 times for the Nasdaq 100, its price list says 5 times on every account. 50 is used here, as for Vest Instant. At 5 times the biggest size would be about a tenth. Please ask Vest before buying.",
+      "No rule on not trading and no rule on what a payout does to the floor was found. The floor is counted as fixed."
+     ],
+     "notes": [
+      "Not simulated: the lower leverage around big news, which matters above about 5 times, and the hourly funding between longs and shorts.",
+      "Also sold: 1K to 10K accounts and splits of 70% and 90%. A 2-Step account is not on sale now.",
+      "Vest showed a 10% code on its own page on December 25, 2026. The list price is used here.",
+      "Vest offers no automatic trading on these accounts. Signals are taken by hand here."
+     ]
+    },
+    {
+     "id": "vest-1step-25k-t15-d6-s80",
+     "plan": "1-Step",
+     "size": 25000,
+     "options": {
+      "Target": "15%",
+      "Max loss": "6%",
+      "You keep": "80%"
+     },
+     "steps": [
+      {
+       "target": 3750,
+       "min_days": 1,
+       "consistency": null
+      }
+     ],
+     "loss": {
+      "amount": 1500,
+      "type": "static",
+      "locks_at": null
+     },
+     "daily_loss": null,
+     "max_contracts": {
+      "nq": 0,
+      "mnq": 25
+     },
+     "fees": {
+      "price": 380.0,
+      "billing": "once",
+      "activation": 0,
+      "reset": null
+     },
+     "funded": {
+      "loss": {
+       "amount": 1500,
+       "type": "static",
+       "locks_at": null
+      },
+      "daily_loss": null,
+      "payout": {
+       "split": 0.8,
+       "min": 1
+      }
+     },
+     "sources": {
+      "rules": [
+       "https://docs.vestmarkets.com/vest-capital/loss-limits",
+       "https://docs.vestmarkets.com/vest-capital/account-tiers",
+       "https://next.vestmarkets.com/faq"
+      ],
+      "fees": [
+       "https://next.vestmarkets.com/vest-capital"
+      ],
+      "payout": [
+       "https://docs.vestmarkets.com/vest-capital/claiming-profit"
+      ],
+      "trading": [
+       "https://docs.vestmarkets.com/trading/cross-margin-and-leverage",
+       "https://docs.vestmarkets.com/trading/temporary-leverage-limits-tll"
+      ]
+     },
+     "ready": true,
+     "flags": [
+      "Leverage: Vest's documents say 50 times for the Nasdaq 100, its price list says 5 times on every account. 50 is used here, as for Vest Instant. At 5 times the biggest size would be about a tenth. Please ask Vest before buying.",
+      "No rule on not trading and no rule on what a payout does to the floor was found. The floor is counted as fixed."
+     ],
+     "notes": [
+      "Not simulated: the lower leverage around big news, which matters above about 5 times, and the hourly funding between longs and shorts.",
+      "Also sold: 1K to 10K accounts and splits of 70% and 90%. A 2-Step account is not on sale now.",
+      "Vest showed a 10% code on its own page on December 25, 2026. The list price is used here.",
+      "Vest offers no automatic trading on these accounts. Signals are taken by hand here."
+     ]
+    },
+    {
+     "id": "vest-1step-25k-t15-d6-s95",
+     "plan": "1-Step",
+     "size": 25000,
+     "options": {
+      "Target": "15%",
+      "Max loss": "6%",
+      "You keep": "95%"
+     },
+     "steps": [
+      {
+       "target": 3750,
+       "min_days": 1,
+       "consistency": null
+      }
+     ],
+     "loss": {
+      "amount": 1500,
+      "type": "static",
+      "locks_at": null
+     },
+     "daily_loss": null,
+     "max_contracts": {
+      "nq": 0,
+      "mnq": 25
+     },
+     "fees": {
+      "price": 480.0,
+      "billing": "once",
+      "activation": 0,
+      "reset": null
+     },
+     "funded": {
+      "loss": {
+       "amount": 1500,
+       "type": "static",
+       "locks_at": null
+      },
+      "daily_loss": null,
+      "payout": {
+       "split": 0.95,
+       "min": 1
+      }
+     },
+     "sources": {
+      "rules": [
+       "https://docs.vestmarkets.com/vest-capital/loss-limits",
+       "https://docs.vestmarkets.com/vest-capital/account-tiers",
+       "https://next.vestmarkets.com/faq"
+      ],
+      "fees": [
+       "https://next.vestmarkets.com/vest-capital"
+      ],
+      "payout": [
+       "https://docs.vestmarkets.com/vest-capital/claiming-profit"
+      ],
+      "trading": [
+       "https://docs.vestmarkets.com/trading/cross-margin-and-leverage",
+       "https://docs.vestmarkets.com/trading/temporary-leverage-limits-tll"
+      ]
+     },
+     "ready": true,
+     "flags": [
+      "Leverage: Vest's documents say 50 times for the Nasdaq 100, its price list says 5 times on every account. 50 is used here, as for Vest Instant. At 5 times the biggest size would be about a tenth. Please ask Vest before buying.",
+      "No rule on not trading and no rule on what a payout does to the floor was found. The floor is counted as fixed."
+     ],
+     "notes": [
+      "Not simulated: the lower leverage around big news, which matters above about 5 times, and the hourly funding between longs and shorts.",
+      "Also sold: 1K to 10K accounts and splits of 70% and 90%. A 2-Step account is not on sale now.",
+      "Vest showed a 10% code on its own page on December 25, 2026. The list price is used here.",
+      "Vest offers no automatic trading on these accounts. Signals are taken by hand here."
+     ]
+    },
+    {
+     "id": "vest-1step-25k-t15-d7-s80",
+     "plan": "1-Step",
+     "size": 25000,
+     "options": {
+      "Target": "15%",
+      "Max loss": "7%",
+      "You keep": "80%"
+     },
+     "steps": [
+      {
+       "target": 3750,
+       "min_days": 1,
+       "consistency": null
+      }
+     ],
+     "loss": {
+      "amount": 1750,
+      "type": "static",
+      "locks_at": null
+     },
+     "daily_loss": null,
+     "max_contracts": {
+      "nq": 0,
+      "mnq": 25
+     },
+     "fees": {
+      "price": 490.0,
+      "billing": "once",
+      "activation": 0,
+      "reset": null
+     },
+     "funded": {
+      "loss": {
+       "amount": 1750,
+       "type": "static",
+       "locks_at": null
+      },
+      "daily_loss": null,
+      "payout": {
+       "split": 0.8,
+       "min": 1
+      }
+     },
+     "sources": {
+      "rules": [
+       "https://docs.vestmarkets.com/vest-capital/loss-limits",
+       "https://docs.vestmarkets.com/vest-capital/account-tiers",
+       "https://next.vestmarkets.com/faq"
+      ],
+      "fees": [
+       "https://next.vestmarkets.com/vest-capital"
+      ],
+      "payout": [
+       "https://docs.vestmarkets.com/vest-capital/claiming-profit"
+      ],
+      "trading": [
+       "https://docs.vestmarkets.com/trading/cross-margin-and-leverage",
+       "https://docs.vestmarkets.com/trading/temporary-leverage-limits-tll"
+      ]
+     },
+     "ready": true,
+     "flags": [
+      "Leverage: Vest's documents say 50 times for the Nasdaq 100, its price list says 5 times on every account. 50 is used here, as for Vest Instant. At 5 times the biggest size would be about a tenth. Please ask Vest before buying.",
+      "No rule on not trading and no rule on what a payout does to the floor was found. The floor is counted as fixed."
+     ],
+     "notes": [
+      "Not simulated: the lower leverage around big news, which matters above about 5 times, and the hourly funding between longs and shorts.",
+      "Also sold: 1K to 10K accounts and splits of 70% and 90%. A 2-Step account is not on sale now.",
+      "Vest showed a 10% code on its own page on December 25, 2026. The list price is used here.",
+      "Vest offers no automatic trading on these accounts. Signals are taken by hand here."
+     ]
+    },
+    {
+     "id": "vest-1step-25k-t15-d7-s95",
+     "plan": "1-Step",
+     "size": 25000,
+     "options": {
+      "Target": "15%",
+      "Max loss": "7%",
+      "You keep": "95%"
+     },
+     "steps": [
+      {
+       "target": 3750,
+       "min_days": 1,
+       "consistency": null
+      }
+     ],
+     "loss": {
+      "amount": 1750,
+      "type": "static",
+      "locks_at": null
+     },
+     "daily_loss": null,
+     "max_contracts": {
+      "nq": 0,
+      "mnq": 25
+     },
+     "fees": {
+      "price": 620.0,
+      "billing": "once",
+      "activation": 0,
+      "reset": null
+     },
+     "funded": {
+      "loss": {
+       "amount": 1750,
+       "type": "static",
+       "locks_at": null
+      },
+      "daily_loss": null,
+      "payout": {
+       "split": 0.95,
+       "min": 1
+      }
+     },
+     "sources": {
+      "rules": [
+       "https://docs.vestmarkets.com/vest-capital/loss-limits",
+       "https://docs.vestmarkets.com/vest-capital/account-tiers",
+       "https://next.vestmarkets.com/faq"
+      ],
+      "fees": [
+       "https://next.vestmarkets.com/vest-capital"
+      ],
+      "payout": [
+       "https://docs.vestmarkets.com/vest-capital/claiming-profit"
+      ],
+      "trading": [
+       "https://docs.vestmarkets.com/trading/cross-margin-and-leverage",
+       "https://docs.vestmarkets.com/trading/temporary-leverage-limits-tll"
+      ]
+     },
+     "ready": true,
+     "flags": [
+      "Leverage: Vest's documents say 50 times for the Nasdaq 100, its price list says 5 times on every account. 50 is used here, as for Vest Instant. At 5 times the biggest size would be about a tenth. Please ask Vest before buying.",
+      "No rule on not trading and no rule on what a payout does to the floor was found. The floor is counted as fixed."
+     ],
+     "notes": [
+      "Not simulated: the lower leverage around big news, which matters above about 5 times, and the hourly funding between longs and shorts.",
+      "Also sold: 1K to 10K accounts and splits of 70% and 90%. A 2-Step account is not on sale now.",
+      "Vest showed a 10% code on its own page on December 25, 2026. The list price is used here.",
+      "Vest offers no automatic trading on these accounts. Signals are taken by hand here."
+     ]
+    },
+    {
+     "id": "vest-1step-25k-t15-d8-s80",
+     "plan": "1-Step",
+     "size": 25000,
+     "options": {
+      "Target": "15%",
+      "Max loss": "8%",
+      "You keep": "80%"
+     },
+     "steps": [
+      {
+       "target": 3750,
+       "min_days": 1,
+       "consistency": null
+      }
+     ],
+     "loss": {
+      "amount": 2000,
+      "type": "static",
+      "locks_at": null
+     },
+     "daily_loss": null,
+     "max_contracts": {
+      "nq": 0,
+      "mnq": 25
+     },
+     "fees": {
+      "price": 610.0,
+      "billing": "once",
+      "activation": 0,
+      "reset": null
+     },
+     "funded": {
+      "loss": {
+       "amount": 2000,
+       "type": "static",
+       "locks_at": null
+      },
+      "daily_loss": null,
+      "payout": {
+       "split": 0.8,
+       "min": 1
+      }
+     },
+     "sources": {
+      "rules": [
+       "https://docs.vestmarkets.com/vest-capital/loss-limits",
+       "https://docs.vestmarkets.com/vest-capital/account-tiers",
+       "https://next.vestmarkets.com/faq"
+      ],
+      "fees": [
+       "https://next.vestmarkets.com/vest-capital"
+      ],
+      "payout": [
+       "https://docs.vestmarkets.com/vest-capital/claiming-profit"
+      ],
+      "trading": [
+       "https://docs.vestmarkets.com/trading/cross-margin-and-leverage",
+       "https://docs.vestmarkets.com/trading/temporary-leverage-limits-tll"
+      ]
+     },
+     "ready": true,
+     "flags": [
+      "Leverage: Vest's documents say 50 times for the Nasdaq 100, its price list says 5 times on every account. 50 is used here, as for Vest Instant. At 5 times the biggest size would be about a tenth. Please ask Vest before buying.",
+      "No rule on not trading and no rule on what a payout does to the floor was found. The floor is counted as fixed."
+     ],
+     "notes": [
+      "Not simulated: the lower leverage around big news, which matters above about 5 times, and the hourly funding between longs and shorts.",
+      "Also sold: 1K to 10K accounts and splits of 70% and 90%. A 2-Step account is not on sale now.",
+      "Vest showed a 10% code on its own page on December 25, 2026. The list price is used here.",
+      "Vest offers no automatic trading on these accounts. Signals are taken by hand here."
+     ]
+    },
+    {
+     "id": "vest-1step-25k-t15-d8-s95",
+     "plan": "1-Step",
+     "size": 25000,
+     "options": {
+      "Target": "15%",
+      "Max loss": "8%",
+      "You keep": "95%"
+     },
+     "steps": [
+      {
+       "target": 3750,
+       "min_days": 1,
+       "consistency": null
+      }
+     ],
+     "loss": {
+      "amount": 2000,
+      "type": "static",
+      "locks_at": null
+     },
+     "daily_loss": null,
+     "max_contracts": {
+      "nq": 0,
+      "mnq": 25
+     },
+     "fees": {
+      "price": 770.0,
+      "billing": "once",
+      "activation": 0,
+      "reset": null
+     },
+     "funded": {
+      "loss": {
+       "amount": 2000,
+       "type": "static",
+       "locks_at": null
+      },
+      "daily_loss": null,
+      "payout": {
+       "split": 0.95,
+       "min": 1
+      }
+     },
+     "sources": {
+      "rules": [
+       "https://docs.vestmarkets.com/vest-capital/loss-limits",
+       "https://docs.vestmarkets.com/vest-capital/account-tiers",
+       "https://next.vestmarkets.com/faq"
+      ],
+      "fees": [
+       "https://next.vestmarkets.com/vest-capital"
+      ],
+      "payout": [
+       "https://docs.vestmarkets.com/vest-capital/claiming-profit"
+      ],
+      "trading": [
+       "https://docs.vestmarkets.com/trading/cross-margin-and-leverage",
+       "https://docs.vestmarkets.com/trading/temporary-leverage-limits-tll"
+      ]
+     },
+     "ready": true,
+     "flags": [
+      "Leverage: Vest's documents say 50 times for the Nasdaq 100, its price list says 5 times on every account. 50 is used here, as for Vest Instant. At 5 times the biggest size would be about a tenth. Please ask Vest before buying.",
+      "No rule on not trading and no rule on what a payout does to the floor was found. The floor is counted as fixed."
+     ],
+     "notes": [
+      "Not simulated: the lower leverage around big news, which matters above about 5 times, and the hourly funding between longs and shorts.",
+      "Also sold: 1K to 10K accounts and splits of 70% and 90%. A 2-Step account is not on sale now.",
+      "Vest showed a 10% code on its own page on December 25, 2026. The list price is used here.",
+      "Vest offers no automatic trading on these accounts. Signals are taken by hand here."
+     ]
+    },
+    {
+     "id": "vest-1step-25k-t20-d6-s80",
+     "plan": "1-Step",
+     "size": 25000,
+     "options": {
+      "Target": "20%",
+      "Max loss": "6%",
+      "You keep": "80%"
+     },
+     "steps": [
+      {
+       "target": 5000,
+       "min_days": 1,
+       "consistency": null
+      }
+     ],
+     "loss": {
+      "amount": 1500,
+      "type": "static",
+      "locks_at": null
+     },
+     "daily_loss": null,
+     "max_contracts": {
+      "nq": 0,
+      "mnq": 25
+     },
+     "fees": {
+      "price": 290.0,
+      "billing": "once",
+      "activation": 0,
+      "reset": null
+     },
+     "funded": {
+      "loss": {
+       "amount": 1500,
+       "type": "static",
+       "locks_at": null
+      },
+      "daily_loss": null,
+      "payout": {
+       "split": 0.8,
+       "min": 1
+      }
+     },
+     "sources": {
+      "rules": [
+       "https://docs.vestmarkets.com/vest-capital/loss-limits",
+       "https://docs.vestmarkets.com/vest-capital/account-tiers",
+       "https://next.vestmarkets.com/faq"
+      ],
+      "fees": [
+       "https://next.vestmarkets.com/vest-capital"
+      ],
+      "payout": [
+       "https://docs.vestmarkets.com/vest-capital/claiming-profit"
+      ],
+      "trading": [
+       "https://docs.vestmarkets.com/trading/cross-margin-and-leverage",
+       "https://docs.vestmarkets.com/trading/temporary-leverage-limits-tll"
+      ]
+     },
+     "ready": true,
+     "flags": [
+      "Leverage: Vest's documents say 50 times for the Nasdaq 100, its price list says 5 times on every account. 50 is used here, as for Vest Instant. At 5 times the biggest size would be about a tenth. Please ask Vest before buying.",
+      "No rule on not trading and no rule on what a payout does to the floor was found. The floor is counted as fixed."
+     ],
+     "notes": [
+      "Not simulated: the lower leverage around big news, which matters above about 5 times, and the hourly funding between longs and shorts.",
+      "Also sold: 1K to 10K accounts and splits of 70% and 90%. A 2-Step account is not on sale now.",
+      "Vest showed a 10% code on its own page on December 25, 2026. The list price is used here.",
+      "Vest offers no automatic trading on these accounts. Signals are taken by hand here."
+     ]
+    },
+    {
+     "id": "vest-1step-25k-t20-d6-s95",
+     "plan": "1-Step",
+     "size": 25000,
+     "options": {
+      "Target": "20%",
+      "Max loss": "6%",
+      "You keep": "95%"
+     },
+     "steps": [
+      {
+       "target": 5000,
+       "min_days": 1,
+       "consistency": null
+      }
+     ],
+     "loss": {
+      "amount": 1500,
+      "type": "static",
+      "locks_at": null
+     },
+     "daily_loss": null,
+     "max_contracts": {
+      "nq": 0,
+      "mnq": 25
+     },
+     "fees": {
+      "price": 390.0,
+      "billing": "once",
+      "activation": 0,
+      "reset": null
+     },
+     "funded": {
+      "loss": {
+       "amount": 1500,
+       "type": "static",
+       "locks_at": null
+      },
+      "daily_loss": null,
+      "payout": {
+       "split": 0.95,
+       "min": 1
+      }
+     },
+     "sources": {
+      "rules": [
+       "https://docs.vestmarkets.com/vest-capital/loss-limits",
+       "https://docs.vestmarkets.com/vest-capital/account-tiers",
+       "https://next.vestmarkets.com/faq"
+      ],
+      "fees": [
+       "https://next.vestmarkets.com/vest-capital"
+      ],
+      "payout": [
+       "https://docs.vestmarkets.com/vest-capital/claiming-profit"
+      ],
+      "trading": [
+       "https://docs.vestmarkets.com/trading/cross-margin-and-leverage",
+       "https://docs.vestmarkets.com/trading/temporary-leverage-limits-tll"
+      ]
+     },
+     "ready": true,
+     "flags": [
+      "Leverage: Vest's documents say 50 times for the Nasdaq 100, its price list says 5 times on every account. 50 is used here, as for Vest Instant. At 5 times the biggest size would be about a tenth. Please ask Vest before buying.",
+      "No rule on not trading and no rule on what a payout does to the floor was found. The floor is counted as fixed."
+     ],
+     "notes": [
+      "Not simulated: the lower leverage around big news, which matters above about 5 times, and the hourly funding between longs and shorts.",
+      "Also sold: 1K to 10K accounts and splits of 70% and 90%. A 2-Step account is not on sale now.",
+      "Vest showed a 10% code on its own page on December 25, 2026. The list price is used here.",
+      "Vest offers no automatic trading on these accounts. Signals are taken by hand here."
+     ]
+    },
+    {
+     "id": "vest-1step-25k-t20-d7-s80",
+     "plan": "1-Step",
+     "size": 25000,
+     "options": {
+      "Target": "20%",
+      "Max loss": "7%",
+      "You keep": "80%"
+     },
+     "steps": [
+      {
+       "target": 5000,
+       "min_days": 1,
+       "consistency": null
+      }
+     ],
+     "loss": {
+      "amount": 1750,
+      "type": "static",
+      "locks_at": null
+     },
+     "daily_loss": null,
+     "max_contracts": {
+      "nq": 0,
+      "mnq": 25
+     },
+     "fees": {
+      "price": 400.0,
+      "billing": "once",
+      "activation": 0,
+      "reset": null
+     },
+     "funded": {
+      "loss": {
+       "amount": 1750,
+       "type": "static",
+       "locks_at": null
+      },
+      "daily_loss": null,
+      "payout": {
+       "split": 0.8,
+       "min": 1
+      }
+     },
+     "sources": {
+      "rules": [
+       "https://docs.vestmarkets.com/vest-capital/loss-limits",
+       "https://docs.vestmarkets.com/vest-capital/account-tiers",
+       "https://next.vestmarkets.com/faq"
+      ],
+      "fees": [
+       "https://next.vestmarkets.com/vest-capital"
+      ],
+      "payout": [
+       "https://docs.vestmarkets.com/vest-capital/claiming-profit"
+      ],
+      "trading": [
+       "https://docs.vestmarkets.com/trading/cross-margin-and-leverage",
+       "https://docs.vestmarkets.com/trading/temporary-leverage-limits-tll"
+      ]
+     },
+     "ready": true,
+     "flags": [
+      "Leverage: Vest's documents say 50 times for the Nasdaq 100, its price list says 5 times on every account. 50 is used here, as for Vest Instant. At 5 times the biggest size would be about a tenth. Please ask Vest before buying.",
+      "No rule on not trading and no rule on what a payout does to the floor was found. The floor is counted as fixed."
+     ],
+     "notes": [
+      "Not simulated: the lower leverage around big news, which matters above about 5 times, and the hourly funding between longs and shorts.",
+      "Also sold: 1K to 10K accounts and splits of 70% and 90%. A 2-Step account is not on sale now.",
+      "Vest showed a 10% code on its own page on December 25, 2026. The list price is used here.",
+      "Vest offers no automatic trading on these accounts. Signals are taken by hand here."
+     ]
+    },
+    {
+     "id": "vest-1step-25k-t20-d7-s95",
+     "plan": "1-Step",
+     "size": 25000,
+     "options": {
+      "Target": "20%",
+      "Max loss": "7%",
+      "You keep": "95%"
+     },
+     "steps": [
+      {
+       "target": 5000,
+       "min_days": 1,
+       "consistency": null
+      }
+     ],
+     "loss": {
+      "amount": 1750,
+      "type": "static",
+      "locks_at": null
+     },
+     "daily_loss": null,
+     "max_contracts": {
+      "nq": 0,
+      "mnq": 25
+     },
+     "fees": {
+      "price": 510.0,
+      "billing": "once",
+      "activation": 0,
+      "reset": null
+     },
+     "funded": {
+      "loss": {
+       "amount": 1750,
+       "type": "static",
+       "locks_at": null
+      },
+      "daily_loss": null,
+      "payout": {
+       "split": 0.95,
+       "min": 1
+      }
+     },
+     "sources": {
+      "rules": [
+       "https://docs.vestmarkets.com/vest-capital/loss-limits",
+       "https://docs.vestmarkets.com/vest-capital/account-tiers",
+       "https://next.vestmarkets.com/faq"
+      ],
+      "fees": [
+       "https://next.vestmarkets.com/vest-capital"
+      ],
+      "payout": [
+       "https://docs.vestmarkets.com/vest-capital/claiming-profit"
+      ],
+      "trading": [
+       "https://docs.vestmarkets.com/trading/cross-margin-and-leverage",
+       "https://docs.vestmarkets.com/trading/temporary-leverage-limits-tll"
+      ]
+     },
+     "ready": true,
+     "flags": [
+      "Leverage: Vest's documents say 50 times for the Nasdaq 100, its price list says 5 times on every account. 50 is used here, as for Vest Instant. At 5 times the biggest size would be about a tenth. Please ask Vest before buying.",
+      "No rule on not trading and no rule on what a payout does to the floor was found. The floor is counted as fixed."
+     ],
+     "notes": [
+      "Not simulated: the lower leverage around big news, which matters above about 5 times, and the hourly funding between longs and shorts.",
+      "Also sold: 1K to 10K accounts and splits of 70% and 90%. A 2-Step account is not on sale now.",
+      "Vest showed a 10% code on its own page on December 25, 2026. The list price is used here.",
+      "Vest offers no automatic trading on these accounts. Signals are taken by hand here."
+     ]
+    },
+    {
+     "id": "vest-1step-25k-t20-d8-s80",
+     "plan": "1-Step",
+     "size": 25000,
+     "options": {
+      "Target": "20%",
+      "Max loss": "8%",
+      "You keep": "80%"
+     },
+     "steps": [
+      {
+       "target": 5000,
+       "min_days": 1,
+       "consistency": null
+      }
+     ],
+     "loss": {
+      "amount": 2000,
+      "type": "static",
+      "locks_at": null
+     },
+     "daily_loss": null,
+     "max_contracts": {
+      "nq": 0,
+      "mnq": 25
+     },
+     "fees": {
+      "price": 510.0,
+      "billing": "once",
+      "activation": 0,
+      "reset": null
+     },
+     "funded": {
+      "loss": {
+       "amount": 2000,
+       "type": "static",
+       "locks_at": null
+      },
+      "daily_loss": null,
+      "payout": {
+       "split": 0.8,
+       "min": 1
+      }
+     },
+     "sources": {
+      "rules": [
+       "https://docs.vestmarkets.com/vest-capital/loss-limits",
+       "https://docs.vestmarkets.com/vest-capital/account-tiers",
+       "https://next.vestmarkets.com/faq"
+      ],
+      "fees": [
+       "https://next.vestmarkets.com/vest-capital"
+      ],
+      "payout": [
+       "https://docs.vestmarkets.com/vest-capital/claiming-profit"
+      ],
+      "trading": [
+       "https://docs.vestmarkets.com/trading/cross-margin-and-leverage",
+       "https://docs.vestmarkets.com/trading/temporary-leverage-limits-tll"
+      ]
+     },
+     "ready": true,
+     "flags": [
+      "Leverage: Vest's documents say 50 times for the Nasdaq 100, its price list says 5 times on every account. 50 is used here, as for Vest Instant. At 5 times the biggest size would be about a tenth. Please ask Vest before buying.",
+      "No rule on not trading and no rule on what a payout does to the floor was found. The floor is counted as fixed."
+     ],
+     "notes": [
+      "Not simulated: the lower leverage around big news, which matters above about 5 times, and the hourly funding between longs and shorts.",
+      "Also sold: 1K to 10K accounts and splits of 70% and 90%. A 2-Step account is not on sale now.",
+      "Vest showed a 10% code on its own page on December 25, 2026. The list price is used here.",
+      "Vest offers no automatic trading on these accounts. Signals are taken by hand here."
+     ]
+    },
+    {
+     "id": "vest-1step-25k-t20-d8-s95",
+     "plan": "1-Step",
+     "size": 25000,
+     "options": {
+      "Target": "20%",
+      "Max loss": "8%",
+      "You keep": "95%"
+     },
+     "steps": [
+      {
+       "target": 5000,
+       "min_days": 1,
+       "consistency": null
+      }
+     ],
+     "loss": {
+      "amount": 2000,
+      "type": "static",
+      "locks_at": null
+     },
+     "daily_loss": null,
+     "max_contracts": {
+      "nq": 0,
+      "mnq": 25
+     },
+     "fees": {
+      "price": 630.0,
+      "billing": "once",
+      "activation": 0,
+      "reset": null
+     },
+     "funded": {
+      "loss": {
+       "amount": 2000,
+       "type": "static",
+       "locks_at": null
+      },
+      "daily_loss": null,
+      "payout": {
+       "split": 0.95,
+       "min": 1
+      }
+     },
+     "sources": {
+      "rules": [
+       "https://docs.vestmarkets.com/vest-capital/loss-limits",
+       "https://docs.vestmarkets.com/vest-capital/account-tiers",
+       "https://next.vestmarkets.com/faq"
+      ],
+      "fees": [
+       "https://next.vestmarkets.com/vest-capital"
+      ],
+      "payout": [
+       "https://docs.vestmarkets.com/vest-capital/claiming-profit"
+      ],
+      "trading": [
+       "https://docs.vestmarkets.com/trading/cross-margin-and-leverage",
+       "https://docs.vestmarkets.com/trading/temporary-leverage-limits-tll"
+      ]
+     },
+     "ready": true,
+     "flags": [
+      "Leverage: Vest's documents say 50 times for the Nasdaq 100, its price list says 5 times on every account. 50 is used here, as for Vest Instant. At 5 times the biggest size would be about a tenth. Please ask Vest before buying.",
+      "No rule on not trading and no rule on what a payout does to the floor was found. The floor is counted as fixed."
+     ],
+     "notes": [
+      "Not simulated: the lower leverage around big news, which matters above about 5 times, and the hourly funding between longs and shorts.",
+      "Also sold: 1K to 10K accounts and splits of 70% and 90%. A 2-Step account is not on sale now.",
+      "Vest showed a 10% code on its own page on December 25, 2026. The list price is used here.",
+      "Vest offers no automatic trading on these accounts. Signals are taken by hand here."
+     ]
+    },
+    {
+     "id": "vest-1step-50k",
+     "plan": "1-Step",
+     "size": 50000,
+     "options": {
+      "Target": "10%",
+      "Max loss": "6%",
+      "You keep": "80%"
+     },
+     "steps": [
+      {
+       "target": 5000,
+       "min_days": 1,
+       "consistency": null
+      }
+     ],
+     "loss": {
+      "amount": 3000,
+      "type": "static",
+      "locks_at": null
+     },
+     "daily_loss": null,
+     "max_contracts": {
+      "nq": 0,
+      "mnq": 50
+     },
+     "fees": {
+      "price": 850.0,
+      "billing": "once",
+      "activation": 0,
+      "reset": null
+     },
+     "funded": {
+      "loss": {
+       "amount": 3000,
+       "type": "static",
+       "locks_at": null
+      },
+      "daily_loss": null,
+      "payout": {
+       "split": 0.8,
+       "min": 1
+      }
+     },
+     "sources": {
+      "rules": [
+       "https://docs.vestmarkets.com/vest-capital/loss-limits",
+       "https://docs.vestmarkets.com/vest-capital/account-tiers",
+       "https://next.vestmarkets.com/faq"
+      ],
+      "fees": [
+       "https://next.vestmarkets.com/vest-capital"
+      ],
+      "payout": [
+       "https://docs.vestmarkets.com/vest-capital/claiming-profit"
+      ],
+      "trading": [
+       "https://docs.vestmarkets.com/trading/cross-margin-and-leverage",
+       "https://docs.vestmarkets.com/trading/temporary-leverage-limits-tll"
+      ]
+     },
+     "ready": true,
+     "flags": [
+      "Leverage: Vest's documents say 50 times for the Nasdaq 100, its price list says 5 times on every account. 50 is used here, as for Vest Instant. At 5 times the biggest size would be about a tenth. Please ask Vest before buying.",
+      "No rule on not trading and no rule on what a payout does to the floor was found. The floor is counted as fixed."
+     ],
+     "notes": [
+      "Not simulated: the lower leverage around big news, which matters above about 5 times, and the hourly funding between longs and shorts.",
+      "Also sold: 1K to 10K accounts and splits of 70% and 90%. A 2-Step account is not on sale now.",
+      "Vest showed a 10% code on its own page on December 25, 2026. The list price is used here.",
+      "Vest offers no automatic trading on these accounts. Signals are taken by hand here."
+     ]
+    },
+    {
+     "id": "vest-1step-50k-t5-d6-s80",
+     "plan": "1-Step",
+     "size": 50000,
+     "options": {
+      "Target": "5%",
+      "Max loss": "6%",
+      "You keep": "80%"
+     },
+     "steps": [
+      {
+       "target": 2500,
+       "min_days": 1,
+       "consistency": null
+      }
+     ],
+     "loss": {
+      "amount": 3000,
+      "type": "static",
+      "locks_at": null
+     },
+     "daily_loss": null,
+     "max_contracts": {
+      "nq": 0,
+      "mnq": 50
+     },
+     "fees": {
+      "price": 1300.0,
+      "billing": "once",
+      "activation": 0,
+      "reset": null
+     },
+     "funded": {
+      "loss": {
+       "amount": 3000,
+       "type": "static",
+       "locks_at": null
+      },
+      "daily_loss": null,
+      "payout": {
+       "split": 0.8,
+       "min": 1
+      }
+     },
+     "sources": {
+      "rules": [
+       "https://docs.vestmarkets.com/vest-capital/loss-limits",
+       "https://docs.vestmarkets.com/vest-capital/account-tiers",
+       "https://next.vestmarkets.com/faq"
+      ],
+      "fees": [
+       "https://next.vestmarkets.com/vest-capital"
+      ],
+      "payout": [
+       "https://docs.vestmarkets.com/vest-capital/claiming-profit"
+      ],
+      "trading": [
+       "https://docs.vestmarkets.com/trading/cross-margin-and-leverage",
+       "https://docs.vestmarkets.com/trading/temporary-leverage-limits-tll"
+      ]
+     },
+     "ready": true,
+     "flags": [
+      "Leverage: Vest's documents say 50 times for the Nasdaq 100, its price list says 5 times on every account. 50 is used here, as for Vest Instant. At 5 times the biggest size would be about a tenth. Please ask Vest before buying.",
+      "No rule on not trading and no rule on what a payout does to the floor was found. The floor is counted as fixed."
+     ],
+     "notes": [
+      "Not simulated: the lower leverage around big news, which matters above about 5 times, and the hourly funding between longs and shorts.",
+      "Also sold: 1K to 10K accounts and splits of 70% and 90%. A 2-Step account is not on sale now.",
+      "Vest showed a 10% code on its own page on December 25, 2026. The list price is used here.",
+      "Vest offers no automatic trading on these accounts. Signals are taken by hand here."
+     ]
+    },
+    {
+     "id": "vest-1step-50k-t5-d6-s95",
+     "plan": "1-Step",
+     "size": 50000,
+     "options": {
+      "Target": "5%",
+      "Max loss": "6%",
+      "You keep": "95%"
+     },
+     "steps": [
+      {
+       "target": 2500,
+       "min_days": 1,
+       "consistency": null
+      }
+     ],
+     "loss": {
+      "amount": 3000,
+      "type": "static",
+      "locks_at": null
+     },
+     "daily_loss": null,
+     "max_contracts": {
+      "nq": 0,
+      "mnq": 50
+     },
+     "fees": {
+      "price": 1660.0,
+      "billing": "once",
+      "activation": 0,
+      "reset": null
+     },
+     "funded": {
+      "loss": {
+       "amount": 3000,
+       "type": "static",
+       "locks_at": null
+      },
+      "daily_loss": null,
+      "payout": {
+       "split": 0.95,
+       "min": 1
+      }
+     },
+     "sources": {
+      "rules": [
+       "https://docs.vestmarkets.com/vest-capital/loss-limits",
+       "https://docs.vestmarkets.com/vest-capital/account-tiers",
+       "https://next.vestmarkets.com/faq"
+      ],
+      "fees": [
+       "https://next.vestmarkets.com/vest-capital"
+      ],
+      "payout": [
+       "https://docs.vestmarkets.com/vest-capital/claiming-profit"
+      ],
+      "trading": [
+       "https://docs.vestmarkets.com/trading/cross-margin-and-leverage",
+       "https://docs.vestmarkets.com/trading/temporary-leverage-limits-tll"
+      ]
+     },
+     "ready": true,
+     "flags": [
+      "Leverage: Vest's documents say 50 times for the Nasdaq 100, its price list says 5 times on every account. 50 is used here, as for Vest Instant. At 5 times the biggest size would be about a tenth. Please ask Vest before buying.",
+      "No rule on not trading and no rule on what a payout does to the floor was found. The floor is counted as fixed."
+     ],
+     "notes": [
+      "Not simulated: the lower leverage around big news, which matters above about 5 times, and the hourly funding between longs and shorts.",
+      "Also sold: 1K to 10K accounts and splits of 70% and 90%. A 2-Step account is not on sale now.",
+      "Vest showed a 10% code on its own page on December 25, 2026. The list price is used here.",
+      "Vest offers no automatic trading on these accounts. Signals are taken by hand here."
+     ]
+    },
+    {
+     "id": "vest-1step-50k-t5-d7-s80",
+     "plan": "1-Step",
+     "size": 50000,
+     "options": {
+      "Target": "5%",
+      "Max loss": "7%",
+      "You keep": "80%"
+     },
+     "steps": [
+      {
+       "target": 2500,
+       "min_days": 1,
+       "consistency": null
+      }
+     ],
+     "loss": {
+      "amount": 3500,
+      "type": "static",
+      "locks_at": null
+     },
+     "daily_loss": null,
+     "max_contracts": {
+      "nq": 0,
+      "mnq": 50
+     },
+     "fees": {
+      "price": 1620.0,
+      "billing": "once",
+      "activation": 0,
+      "reset": null
+     },
+     "funded": {
+      "loss": {
+       "amount": 3500,
+       "type": "static",
+       "locks_at": null
+      },
+      "daily_loss": null,
+      "payout": {
+       "split": 0.8,
+       "min": 1
+      }
+     },
+     "sources": {
+      "rules": [
+       "https://docs.vestmarkets.com/vest-capital/loss-limits",
+       "https://docs.vestmarkets.com/vest-capital/account-tiers",
+       "https://next.vestmarkets.com/faq"
+      ],
+      "fees": [
+       "https://next.vestmarkets.com/vest-capital"
+      ],
+      "payout": [
+       "https://docs.vestmarkets.com/vest-capital/claiming-profit"
+      ],
+      "trading": [
+       "https://docs.vestmarkets.com/trading/cross-margin-and-leverage",
+       "https://docs.vestmarkets.com/trading/temporary-leverage-limits-tll"
+      ]
+     },
+     "ready": true,
+     "flags": [
+      "Leverage: Vest's documents say 50 times for the Nasdaq 100, its price list says 5 times on every account. 50 is used here, as for Vest Instant. At 5 times the biggest size would be about a tenth. Please ask Vest before buying.",
+      "No rule on not trading and no rule on what a payout does to the floor was found. The floor is counted as fixed."
+     ],
+     "notes": [
+      "Not simulated: the lower leverage around big news, which matters above about 5 times, and the hourly funding between longs and shorts.",
+      "Also sold: 1K to 10K accounts and splits of 70% and 90%. A 2-Step account is not on sale now.",
+      "Vest showed a 10% code on its own page on December 25, 2026. The list price is used here.",
+      "Vest offers no automatic trading on these accounts. Signals are taken by hand here."
+     ]
+    },
+    {
+     "id": "vest-1step-50k-t5-d7-s95",
+     "plan": "1-Step",
+     "size": 50000,
+     "options": {
+      "Target": "5%",
+      "Max loss": "7%",
+      "You keep": "95%"
+     },
+     "steps": [
+      {
+       "target": 2500,
+       "min_days": 1,
+       "consistency": null
+      }
+     ],
+     "loss": {
+      "amount": 3500,
+      "type": "static",
+      "locks_at": null
+     },
+     "daily_loss": null,
+     "max_contracts": {
+      "nq": 0,
+      "mnq": 50
+     },
+     "fees": {
+      "price": 2060.0,
+      "billing": "once",
+      "activation": 0,
+      "reset": null
+     },
+     "funded": {
+      "loss": {
+       "amount": 3500,
+       "type": "static",
+       "locks_at": null
+      },
+      "daily_loss": null,
+      "payout": {
+       "split": 0.95,
+       "min": 1
+      }
+     },
+     "sources": {
+      "rules": [
+       "https://docs.vestmarkets.com/vest-capital/loss-limits",
+       "https://docs.vestmarkets.com/vest-capital/account-tiers",
+       "https://next.vestmarkets.com/faq"
+      ],
+      "fees": [
+       "https://next.vestmarkets.com/vest-capital"
+      ],
+      "payout": [
+       "https://docs.vestmarkets.com/vest-capital/claiming-profit"
+      ],
+      "trading": [
+       "https://docs.vestmarkets.com/trading/cross-margin-and-leverage",
+       "https://docs.vestmarkets.com/trading/temporary-leverage-limits-tll"
+      ]
+     },
+     "ready": true,
+     "flags": [
+      "Leverage: Vest's documents say 50 times for the Nasdaq 100, its price list says 5 times on every account. 50 is used here, as for Vest Instant. At 5 times the biggest size would be about a tenth. Please ask Vest before buying.",
+      "No rule on not trading and no rule on what a payout does to the floor was found. The floor is counted as fixed."
+     ],
+     "notes": [
+      "Not simulated: the lower leverage around big news, which matters above about 5 times, and the hourly funding between longs and shorts.",
+      "Also sold: 1K to 10K accounts and splits of 70% and 90%. A 2-Step account is not on sale now.",
+      "Vest showed a 10% code on its own page on December 25, 2026. The list price is used here.",
+      "Vest offers no automatic trading on these accounts. Signals are taken by hand here."
+     ]
+    },
+    {
+     "id": "vest-1step-50k-t5-d8-s80",
+     "plan": "1-Step",
+     "size": 50000,
+     "options": {
+      "Target": "5%",
+      "Max loss": "8%",
+      "You keep": "80%"
+     },
+     "steps": [
+      {
+       "target": 2500,
+       "min_days": 1,
+       "consistency": null
+      }
+     ],
+     "loss": {
+      "amount": 4000,
+      "type": "static",
+      "locks_at": null
+     },
+     "daily_loss": null,
+     "max_contracts": {
+      "nq": 0,
+      "mnq": 50
+     },
+     "fees": {
+      "price": 1960.0,
+      "billing": "once",
+      "activation": 0,
+      "reset": null
+     },
+     "funded": {
+      "loss": {
+       "amount": 4000,
+       "type": "static",
+       "locks_at": null
+      },
+      "daily_loss": null,
+      "payout": {
+       "split": 0.8,
+       "min": 1
+      }
+     },
+     "sources": {
+      "rules": [
+       "https://docs.vestmarkets.com/vest-capital/loss-limits",
+       "https://docs.vestmarkets.com/vest-capital/account-tiers",
+       "https://next.vestmarkets.com/faq"
+      ],
+      "fees": [
+       "https://next.vestmarkets.com/vest-capital"
+      ],
+      "payout": [
+       "https://docs.vestmarkets.com/vest-capital/claiming-profit"
+      ],
+      "trading": [
+       "https://docs.vestmarkets.com/trading/cross-margin-and-leverage",
+       "https://docs.vestmarkets.com/trading/temporary-leverage-limits-tll"
+      ]
+     },
+     "ready": true,
+     "flags": [
+      "Leverage: Vest's documents say 50 times for the Nasdaq 100, its price list says 5 times on every account. 50 is used here, as for Vest Instant. At 5 times the biggest size would be about a tenth. Please ask Vest before buying.",
+      "No rule on not trading and no rule on what a payout does to the floor was found. The floor is counted as fixed."
+     ],
+     "notes": [
+      "Not simulated: the lower leverage around big news, which matters above about 5 times, and the hourly funding between longs and shorts.",
+      "Also sold: 1K to 10K accounts and splits of 70% and 90%. A 2-Step account is not on sale now.",
+      "Vest showed a 10% code on its own page on December 25, 2026. The list price is used here.",
+      "Vest offers no automatic trading on these accounts. Signals are taken by hand here."
+     ]
+    },
+    {
+     "id": "vest-1step-50k-t5-d8-s95",
+     "plan": "1-Step",
+     "size": 50000,
+     "options": {
+      "Target": "5%",
+      "Max loss": "8%",
+      "You keep": "95%"
+     },
+     "steps": [
+      {
+       "target": 2500,
+       "min_days": 1,
+       "consistency": null
+      }
+     ],
+     "loss": {
+      "amount": 4000,
+      "type": "static",
+      "locks_at": null
+     },
+     "daily_loss": null,
+     "max_contracts": {
+      "nq": 0,
+      "mnq": 50
+     },
+     "fees": {
+      "price": 2480.0,
+      "billing": "once",
+      "activation": 0,
+      "reset": null
+     },
+     "funded": {
+      "loss": {
+       "amount": 4000,
+       "type": "static",
+       "locks_at": null
+      },
+      "daily_loss": null,
+      "payout": {
+       "split": 0.95,
+       "min": 1
+      }
+     },
+     "sources": {
+      "rules": [
+       "https://docs.vestmarkets.com/vest-capital/loss-limits",
+       "https://docs.vestmarkets.com/vest-capital/account-tiers",
+       "https://next.vestmarkets.com/faq"
+      ],
+      "fees": [
+       "https://next.vestmarkets.com/vest-capital"
+      ],
+      "payout": [
+       "https://docs.vestmarkets.com/vest-capital/claiming-profit"
+      ],
+      "trading": [
+       "https://docs.vestmarkets.com/trading/cross-margin-and-leverage",
+       "https://docs.vestmarkets.com/trading/temporary-leverage-limits-tll"
+      ]
+     },
+     "ready": true,
+     "flags": [
+      "Leverage: Vest's documents say 50 times for the Nasdaq 100, its price list says 5 times on every account. 50 is used here, as for Vest Instant. At 5 times the biggest size would be about a tenth. Please ask Vest before buying.",
+      "No rule on not trading and no rule on what a payout does to the floor was found. The floor is counted as fixed."
+     ],
+     "notes": [
+      "Not simulated: the lower leverage around big news, which matters above about 5 times, and the hourly funding between longs and shorts.",
+      "Also sold: 1K to 10K accounts and splits of 70% and 90%. A 2-Step account is not on sale now.",
+      "Vest showed a 10% code on its own page on December 25, 2026. The list price is used here.",
+      "Vest offers no automatic trading on these accounts. Signals are taken by hand here."
+     ]
+    },
+    {
+     "id": "vest-1step-50k-t10-d6-s95",
+     "plan": "1-Step",
+     "size": 50000,
+     "options": {
+      "Target": "10%",
+      "Max loss": "6%",
+      "You keep": "95%"
+     },
+     "steps": [
+      {
+       "target": 5000,
+       "min_days": 1,
+       "consistency": null
+      }
+     ],
+     "loss": {
+      "amount": 3000,
+      "type": "static",
+      "locks_at": null
+     },
+     "daily_loss": null,
+     "max_contracts": {
+      "nq": 0,
+      "mnq": 50
+     },
+     "fees": {
+      "price": 1140.0,
+      "billing": "once",
+      "activation": 0,
+      "reset": null
+     },
+     "funded": {
+      "loss": {
+       "amount": 3000,
+       "type": "static",
+       "locks_at": null
+      },
+      "daily_loss": null,
+      "payout": {
+       "split": 0.95,
+       "min": 1
+      }
+     },
+     "sources": {
+      "rules": [
+       "https://docs.vestmarkets.com/vest-capital/loss-limits",
+       "https://docs.vestmarkets.com/vest-capital/account-tiers",
+       "https://next.vestmarkets.com/faq"
+      ],
+      "fees": [
+       "https://next.vestmarkets.com/vest-capital"
+      ],
+      "payout": [
+       "https://docs.vestmarkets.com/vest-capital/claiming-profit"
+      ],
+      "trading": [
+       "https://docs.vestmarkets.com/trading/cross-margin-and-leverage",
+       "https://docs.vestmarkets.com/trading/temporary-leverage-limits-tll"
+      ]
+     },
+     "ready": true,
+     "flags": [
+      "Leverage: Vest's documents say 50 times for the Nasdaq 100, its price list says 5 times on every account. 50 is used here, as for Vest Instant. At 5 times the biggest size would be about a tenth. Please ask Vest before buying.",
+      "No rule on not trading and no rule on what a payout does to the floor was found. The floor is counted as fixed."
+     ],
+     "notes": [
+      "Not simulated: the lower leverage around big news, which matters above about 5 times, and the hourly funding between longs and shorts.",
+      "Also sold: 1K to 10K accounts and splits of 70% and 90%. A 2-Step account is not on sale now.",
+      "Vest showed a 10% code on its own page on December 25, 2026. The list price is used here.",
+      "Vest offers no automatic trading on these accounts. Signals are taken by hand here."
+     ]
+    },
+    {
+     "id": "vest-1step-50k-t10-d7-s80",
+     "plan": "1-Step",
+     "size": 50000,
+     "options": {
+      "Target": "10%",
+      "Max loss": "7%",
+      "You keep": "80%"
+     },
+     "steps": [
+      {
+       "target": 5000,
+       "min_days": 1,
+       "consistency": null
+      }
+     ],
+     "loss": {
+      "amount": 3500,
+      "type": "static",
+      "locks_at": null
+     },
+     "daily_loss": null,
+     "max_contracts": {
+      "nq": 0,
+      "mnq": 50
+     },
+     "fees": {
+      "price": 1160.0,
+      "billing": "once",
+      "activation": 0,
+      "reset": null
+     },
+     "funded": {
+      "loss": {
+       "amount": 3500,
+       "type": "static",
+       "locks_at": null
+      },
+      "daily_loss": null,
+      "payout": {
+       "split": 0.8,
+       "min": 1
+      }
+     },
+     "sources": {
+      "rules": [
+       "https://docs.vestmarkets.com/vest-capital/loss-limits",
+       "https://docs.vestmarkets.com/vest-capital/account-tiers",
+       "https://next.vestmarkets.com/faq"
+      ],
+      "fees": [
+       "https://next.vestmarkets.com/vest-capital"
+      ],
+      "payout": [
+       "https://docs.vestmarkets.com/vest-capital/claiming-profit"
+      ],
+      "trading": [
+       "https://docs.vestmarkets.com/trading/cross-margin-and-leverage",
+       "https://docs.vestmarkets.com/trading/temporary-leverage-limits-tll"
+      ]
+     },
+     "ready": true,
+     "flags": [
+      "Leverage: Vest's documents say 50 times for the Nasdaq 100, its price list says 5 times on every account. 50 is used here, as for Vest Instant. At 5 times the biggest size would be about a tenth. Please ask Vest before buying.",
+      "No rule on not trading and no rule on what a payout does to the floor was found. The floor is counted as fixed."
+     ],
+     "notes": [
+      "Not simulated: the lower leverage around big news, which matters above about 5 times, and the hourly funding between longs and shorts.",
+      "Also sold: 1K to 10K accounts and splits of 70% and 90%. A 2-Step account is not on sale now.",
+      "Vest showed a 10% code on its own page on December 25, 2026. The list price is used here.",
+      "Vest offers no automatic trading on these accounts. Signals are taken by hand here."
+     ]
+    },
+    {
+     "id": "vest-1step-50k-t10-d7-s95",
+     "plan": "1-Step",
+     "size": 50000,
+     "options": {
+      "Target": "10%",
+      "Max loss": "7%",
+      "You keep": "95%"
+     },
+     "steps": [
+      {
+       "target": 5000,
+       "min_days": 1,
+       "consistency": null
+      }
+     ],
+     "loss": {
+      "amount": 3500,
+      "type": "static",
+      "locks_at": null
+     },
+     "daily_loss": null,
+     "max_contracts": {
+      "nq": 0,
+      "mnq": 50
+     },
+     "fees": {
+      "price": 1450.0,
+      "billing": "once",
+      "activation": 0,
+      "reset": null
+     },
+     "funded": {
+      "loss": {
+       "amount": 3500,
+       "type": "static",
+       "locks_at": null
+      },
+      "daily_loss": null,
+      "payout": {
+       "split": 0.95,
+       "min": 1
+      }
+     },
+     "sources": {
+      "rules": [
+       "https://docs.vestmarkets.com/vest-capital/loss-limits",
+       "https://docs.vestmarkets.com/vest-capital/account-tiers",
+       "https://next.vestmarkets.com/faq"
+      ],
+      "fees": [
+       "https://next.vestmarkets.com/vest-capital"
+      ],
+      "payout": [
+       "https://docs.vestmarkets.com/vest-capital/claiming-profit"
+      ],
+      "trading": [
+       "https://docs.vestmarkets.com/trading/cross-margin-and-leverage",
+       "https://docs.vestmarkets.com/trading/temporary-leverage-limits-tll"
+      ]
+     },
+     "ready": true,
+     "flags": [
+      "Leverage: Vest's documents say 50 times for the Nasdaq 100, its price list says 5 times on every account. 50 is used here, as for Vest Instant. At 5 times the biggest size would be about a tenth. Please ask Vest before buying.",
+      "No rule on not trading and no rule on what a payout does to the floor was found. The floor is counted as fixed."
+     ],
+     "notes": [
+      "Not simulated: the lower leverage around big news, which matters above about 5 times, and the hourly funding between longs and shorts.",
+      "Also sold: 1K to 10K accounts and splits of 70% and 90%. A 2-Step account is not on sale now.",
+      "Vest showed a 10% code on its own page on December 25, 2026. The list price is used here.",
+      "Vest offers no automatic trading on these accounts. Signals are taken by hand here."
+     ]
+    },
+    {
+     "id": "vest-1step-50k-t10-d8-s80",
+     "plan": "1-Step",
+     "size": 50000,
+     "options": {
+      "Target": "10%",
+      "Max loss": "8%",
+      "You keep": "80%"
+     },
+     "steps": [
+      {
+       "target": 5000,
+       "min_days": 1,
+       "consistency": null
+      }
+     ],
+     "loss": {
+      "amount": 4000,
+      "type": "static",
+      "locks_at": null
+     },
+     "daily_loss": null,
+     "max_contracts": {
+      "nq": 0,
+      "mnq": 50
+     },
+     "fees": {
+      "price": 1420.0,
+      "billing": "once",
+      "activation": 0,
+      "reset": null
+     },
+     "funded": {
+      "loss": {
+       "amount": 4000,
+       "type": "static",
+       "locks_at": null
+      },
+      "daily_loss": null,
+      "payout": {
+       "split": 0.8,
+       "min": 1
+      }
+     },
+     "sources": {
+      "rules": [
+       "https://docs.vestmarkets.com/vest-capital/loss-limits",
+       "https://docs.vestmarkets.com/vest-capital/account-tiers",
+       "https://next.vestmarkets.com/faq"
+      ],
+      "fees": [
+       "https://next.vestmarkets.com/vest-capital"
+      ],
+      "payout": [
+       "https://docs.vestmarkets.com/vest-capital/claiming-profit"
+      ],
+      "trading": [
+       "https://docs.vestmarkets.com/trading/cross-margin-and-leverage",
+       "https://docs.vestmarkets.com/trading/temporary-leverage-limits-tll"
+      ]
+     },
+     "ready": true,
+     "flags": [
+      "Leverage: Vest's documents say 50 times for the Nasdaq 100, its price list says 5 times on every account. 50 is used here, as for Vest Instant. At 5 times the biggest size would be about a tenth. Please ask Vest before buying.",
+      "No rule on not trading and no rule on what a payout does to the floor was found. The floor is counted as fixed."
+     ],
+     "notes": [
+      "Not simulated: the lower leverage around big news, which matters above about 5 times, and the hourly funding between longs and shorts.",
+      "Also sold: 1K to 10K accounts and splits of 70% and 90%. A 2-Step account is not on sale now.",
+      "Vest showed a 10% code on its own page on December 25, 2026. The list price is used here.",
+      "Vest offers no automatic trading on these accounts. Signals are taken by hand here."
+     ]
+    },
+    {
+     "id": "vest-1step-50k-t10-d8-s95",
+     "plan": "1-Step",
+     "size": 50000,
+     "options": {
+      "Target": "10%",
+      "Max loss": "8%",
+      "You keep": "95%"
+     },
+     "steps": [
+      {
+       "target": 5000,
+       "min_days": 1,
+       "consistency": null
+      }
+     ],
+     "loss": {
+      "amount": 4000,
+      "type": "static",
+      "locks_at": null
+     },
+     "daily_loss": null,
+     "max_contracts": {
+      "nq": 0,
+      "mnq": 50
+     },
+     "fees": {
+      "price": 1790.0,
+      "billing": "once",
+      "activation": 0,
+      "reset": null
+     },
+     "funded": {
+      "loss": {
+       "amount": 4000,
+       "type": "static",
+       "locks_at": null
+      },
+      "daily_loss": null,
+      "payout": {
+       "split": 0.95,
+       "min": 1
+      }
+     },
+     "sources": {
+      "rules": [
+       "https://docs.vestmarkets.com/vest-capital/loss-limits",
+       "https://docs.vestmarkets.com/vest-capital/account-tiers",
+       "https://next.vestmarkets.com/faq"
+      ],
+      "fees": [
+       "https://next.vestmarkets.com/vest-capital"
+      ],
+      "payout": [
+       "https://docs.vestmarkets.com/vest-capital/claiming-profit"
+      ],
+      "trading": [
+       "https://docs.vestmarkets.com/trading/cross-margin-and-leverage",
+       "https://docs.vestmarkets.com/trading/temporary-leverage-limits-tll"
+      ]
+     },
+     "ready": true,
+     "flags": [
+      "Leverage: Vest's documents say 50 times for the Nasdaq 100, its price list says 5 times on every account. 50 is used here, as for Vest Instant. At 5 times the biggest size would be about a tenth. Please ask Vest before buying.",
+      "No rule on not trading and no rule on what a payout does to the floor was found. The floor is counted as fixed."
+     ],
+     "notes": [
+      "Not simulated: the lower leverage around big news, which matters above about 5 times, and the hourly funding between longs and shorts.",
+      "Also sold: 1K to 10K accounts and splits of 70% and 90%. A 2-Step account is not on sale now.",
+      "Vest showed a 10% code on its own page on December 25, 2026. The list price is used here.",
+      "Vest offers no automatic trading on these accounts. Signals are taken by hand here."
+     ]
+    },
+    {
+     "id": "vest-1step-50k-t15-d6-s80",
+     "plan": "1-Step",
+     "size": 50000,
+     "options": {
+      "Target": "15%",
+      "Max loss": "6%",
+      "You keep": "80%"
+     },
+     "steps": [
+      {
+       "target": 7500,
+       "min_days": 1,
+       "consistency": null
+      }
+     ],
+     "loss": {
+      "amount": 3000,
+      "type": "static",
+      "locks_at": null
+     },
+     "daily_loss": null,
+     "max_contracts": {
+      "nq": 0,
+      "mnq": 50
+     },
+     "fees": {
+      "price": 760.0,
+      "billing": "once",
+      "activation": 0,
+      "reset": null
+     },
+     "funded": {
+      "loss": {
+       "amount": 3000,
+       "type": "static",
+       "locks_at": null
+      },
+      "daily_loss": null,
+      "payout": {
+       "split": 0.8,
+       "min": 1
+      }
+     },
+     "sources": {
+      "rules": [
+       "https://docs.vestmarkets.com/vest-capital/loss-limits",
+       "https://docs.vestmarkets.com/vest-capital/account-tiers",
+       "https://next.vestmarkets.com/faq"
+      ],
+      "fees": [
+       "https://next.vestmarkets.com/vest-capital"
+      ],
+      "payout": [
+       "https://docs.vestmarkets.com/vest-capital/claiming-profit"
+      ],
+      "trading": [
+       "https://docs.vestmarkets.com/trading/cross-margin-and-leverage",
+       "https://docs.vestmarkets.com/trading/temporary-leverage-limits-tll"
+      ]
+     },
+     "ready": true,
+     "flags": [
+      "Leverage: Vest's documents say 50 times for the Nasdaq 100, its price list says 5 times on every account. 50 is used here, as for Vest Instant. At 5 times the biggest size would be about a tenth. Please ask Vest before buying.",
+      "No rule on not trading and no rule on what a payout does to the floor was found. The floor is counted as fixed."
+     ],
+     "notes": [
+      "Not simulated: the lower leverage around big news, which matters above about 5 times, and the hourly funding between longs and shorts.",
+      "Also sold: 1K to 10K accounts and splits of 70% and 90%. A 2-Step account is not on sale now.",
+      "Vest showed a 10% code on its own page on December 25, 2026. The list price is used here.",
+      "Vest offers no automatic trading on these accounts. Signals are taken by hand here."
+     ]
+    },
+    {
+     "id": "vest-1step-50k-t15-d6-s95",
+     "plan": "1-Step",
+     "size": 50000,
+     "options": {
+      "Target": "15%",
+      "Max loss": "6%",
+      "You keep": "95%"
+     },
+     "steps": [
+      {
+       "target": 7500,
+       "min_days": 1,
+       "consistency": null
+      }
+     ],
+     "loss": {
+      "amount": 3000,
+      "type": "static",
+      "locks_at": null
+     },
+     "daily_loss": null,
+     "max_contracts": {
+      "nq": 0,
+      "mnq": 50
+     },
+     "fees": {
+      "price": 950.0,
+      "billing": "once",
+      "activation": 0,
+      "reset": null
+     },
+     "funded": {
+      "loss": {
+       "amount": 3000,
+       "type": "static",
+       "locks_at": null
+      },
+      "daily_loss": null,
+      "payout": {
+       "split": 0.95,
+       "min": 1
+      }
+     },
+     "sources": {
+      "rules": [
+       "https://docs.vestmarkets.com/vest-capital/loss-limits",
+       "https://docs.vestmarkets.com/vest-capital/account-tiers",
+       "https://next.vestmarkets.com/faq"
+      ],
+      "fees": [
+       "https://next.vestmarkets.com/vest-capital"
+      ],
+      "payout": [
+       "https://docs.vestmarkets.com/vest-capital/claiming-profit"
+      ],
+      "trading": [
+       "https://docs.vestmarkets.com/trading/cross-margin-and-leverage",
+       "https://docs.vestmarkets.com/trading/temporary-leverage-limits-tll"
+      ]
+     },
+     "ready": true,
+     "flags": [
+      "Leverage: Vest's documents say 50 times for the Nasdaq 100, its price list says 5 times on every account. 50 is used here, as for Vest Instant. At 5 times the biggest size would be about a tenth. Please ask Vest before buying.",
+      "No rule on not trading and no rule on what a payout does to the floor was found. The floor is counted as fixed."
+     ],
+     "notes": [
+      "Not simulated: the lower leverage around big news, which matters above about 5 times, and the hourly funding between longs and shorts.",
+      "Also sold: 1K to 10K accounts and splits of 70% and 90%. A 2-Step account is not on sale now.",
+      "Vest showed a 10% code on its own page on December 25, 2026. The list price is used here.",
+      "Vest offers no automatic trading on these accounts. Signals are taken by hand here."
+     ]
+    },
+    {
+     "id": "vest-1step-50k-t15-d7-s80",
+     "plan": "1-Step",
+     "size": 50000,
+     "options": {
+      "Target": "15%",
+      "Max loss": "7%",
+      "You keep": "80%"
+     },
+     "steps": [
+      {
+       "target": 7500,
+       "min_days": 1,
+       "consistency": null
+      }
+     ],
+     "loss": {
+      "amount": 3500,
+      "type": "static",
+      "locks_at": null
+     },
+     "daily_loss": null,
+     "max_contracts": {
+      "nq": 0,
+      "mnq": 50
+     },
+     "fees": {
+      "price": 970.0,
+      "billing": "once",
+      "activation": 0,
+      "reset": null
+     },
+     "funded": {
+      "loss": {
+       "amount": 3500,
+       "type": "static",
+       "locks_at": null
+      },
+      "daily_loss": null,
+      "payout": {
+       "split": 0.8,
+       "min": 1
+      }
+     },
+     "sources": {
+      "rules": [
+       "https://docs.vestmarkets.com/vest-capital/loss-limits",
+       "https://docs.vestmarkets.com/vest-capital/account-tiers",
+       "https://next.vestmarkets.com/faq"
+      ],
+      "fees": [
+       "https://next.vestmarkets.com/vest-capital"
+      ],
+      "payout": [
+       "https://docs.vestmarkets.com/vest-capital/claiming-profit"
+      ],
+      "trading": [
+       "https://docs.vestmarkets.com/trading/cross-margin-and-leverage",
+       "https://docs.vestmarkets.com/trading/temporary-leverage-limits-tll"
+      ]
+     },
+     "ready": true,
+     "flags": [
+      "Leverage: Vest's documents say 50 times for the Nasdaq 100, its price list says 5 times on every account. 50 is used here, as for Vest Instant. At 5 times the biggest size would be about a tenth. Please ask Vest before buying.",
+      "No rule on not trading and no rule on what a payout does to the floor was found. The floor is counted as fixed."
+     ],
+     "notes": [
+      "Not simulated: the lower leverage around big news, which matters above about 5 times, and the hourly funding between longs and shorts.",
+      "Also sold: 1K to 10K accounts and splits of 70% and 90%. A 2-Step account is not on sale now.",
+      "Vest showed a 10% code on its own page on December 25, 2026. The list price is used here.",
+      "Vest offers no automatic trading on these accounts. Signals are taken by hand here."
+     ]
+    },
+    {
+     "id": "vest-1step-50k-t15-d7-s95",
+     "plan": "1-Step",
+     "size": 50000,
+     "options": {
+      "Target": "15%",
+      "Max loss": "7%",
+      "You keep": "95%"
+     },
+     "steps": [
+      {
+       "target": 7500,
+       "min_days": 1,
+       "consistency": null
+      }
+     ],
+     "loss": {
+      "amount": 3500,
+      "type": "static",
+      "locks_at": null
+     },
+     "daily_loss": null,
+     "max_contracts": {
+      "nq": 0,
+      "mnq": 50
+     },
+     "fees": {
+      "price": 1220.0,
+      "billing": "once",
+      "activation": 0,
+      "reset": null
+     },
+     "funded": {
+      "loss": {
+       "amount": 3500,
+       "type": "static",
+       "locks_at": null
+      },
+      "daily_loss": null,
+      "payout": {
+       "split": 0.95,
+       "min": 1
+      }
+     },
+     "sources": {
+      "rules": [
+       "https://docs.vestmarkets.com/vest-capital/loss-limits",
+       "https://docs.vestmarkets.com/vest-capital/account-tiers",
+       "https://next.vestmarkets.com/faq"
+      ],
+      "fees": [
+       "https://next.vestmarkets.com/vest-capital"
+      ],
+      "payout": [
+       "https://docs.vestmarkets.com/vest-capital/claiming-profit"
+      ],
+      "trading": [
+       "https://docs.vestmarkets.com/trading/cross-margin-and-leverage",
+       "https://docs.vestmarkets.com/trading/temporary-leverage-limits-tll"
+      ]
+     },
+     "ready": true,
+     "flags": [
+      "Leverage: Vest's documents say 50 times for the Nasdaq 100, its price list says 5 times on every account. 50 is used here, as for Vest Instant. At 5 times the biggest size would be about a tenth. Please ask Vest before buying.",
+      "No rule on not trading and no rule on what a payout does to the floor was found. The floor is counted as fixed."
+     ],
+     "notes": [
+      "Not simulated: the lower leverage around big news, which matters above about 5 times, and the hourly funding between longs and shorts.",
+      "Also sold: 1K to 10K accounts and splits of 70% and 90%. A 2-Step account is not on sale now.",
+      "Vest showed a 10% code on its own page on December 25, 2026. The list price is used here.",
+      "Vest offers no automatic trading on these accounts. Signals are taken by hand here."
+     ]
+    },
+    {
+     "id": "vest-1step-50k-t15-d8-s80",
+     "plan": "1-Step",
+     "size": 50000,
+     "options": {
+      "Target": "15%",
+      "Max loss": "8%",
+      "You keep": "80%"
+     },
+     "steps": [
+      {
+       "target": 7500,
+       "min_days": 1,
+       "consistency": null
+      }
+     ],
+     "loss": {
+      "amount": 4000,
+      "type": "static",
+      "locks_at": null
+     },
+     "daily_loss": null,
+     "max_contracts": {
+      "nq": 0,
+      "mnq": 50
+     },
+     "fees": {
+      "price": 1200.0,
+      "billing": "once",
+      "activation": 0,
+      "reset": null
+     },
+     "funded": {
+      "loss": {
+       "amount": 4000,
+       "type": "static",
+       "locks_at": null
+      },
+      "daily_loss": null,
+      "payout": {
+       "split": 0.8,
+       "min": 1
+      }
+     },
+     "sources": {
+      "rules": [
+       "https://docs.vestmarkets.com/vest-capital/loss-limits",
+       "https://docs.vestmarkets.com/vest-capital/account-tiers",
+       "https://next.vestmarkets.com/faq"
+      ],
+      "fees": [
+       "https://next.vestmarkets.com/vest-capital"
+      ],
+      "payout": [
+       "https://docs.vestmarkets.com/vest-capital/claiming-profit"
+      ],
+      "trading": [
+       "https://docs.vestmarkets.com/trading/cross-margin-and-leverage",
+       "https://docs.vestmarkets.com/trading/temporary-leverage-limits-tll"
+      ]
+     },
+     "ready": true,
+     "flags": [
+      "Leverage: Vest's documents say 50 times for the Nasdaq 100, its price list says 5 times on every account. 50 is used here, as for Vest Instant. At 5 times the biggest size would be about a tenth. Please ask Vest before buying.",
+      "No rule on not trading and no rule on what a payout does to the floor was found. The floor is counted as fixed."
+     ],
+     "notes": [
+      "Not simulated: the lower leverage around big news, which matters above about 5 times, and the hourly funding between longs and shorts.",
+      "Also sold: 1K to 10K accounts and splits of 70% and 90%. A 2-Step account is not on sale now.",
+      "Vest showed a 10% code on its own page on December 25, 2026. The list price is used here.",
+      "Vest offers no automatic trading on these accounts. Signals are taken by hand here."
+     ]
+    },
+    {
+     "id": "vest-1step-50k-t15-d8-s95",
+     "plan": "1-Step",
+     "size": 50000,
+     "options": {
+      "Target": "15%",
+      "Max loss": "8%",
+      "You keep": "95%"
+     },
+     "steps": [
+      {
+       "target": 7500,
+       "min_days": 1,
+       "consistency": null
+      }
+     ],
+     "loss": {
+      "amount": 4000,
+      "type": "static",
+      "locks_at": null
+     },
+     "daily_loss": null,
+     "max_contracts": {
+      "nq": 0,
+      "mnq": 50
+     },
+     "fees": {
+      "price": 1520.0,
+      "billing": "once",
+      "activation": 0,
+      "reset": null
+     },
+     "funded": {
+      "loss": {
+       "amount": 4000,
+       "type": "static",
+       "locks_at": null
+      },
+      "daily_loss": null,
+      "payout": {
+       "split": 0.95,
+       "min": 1
+      }
+     },
+     "sources": {
+      "rules": [
+       "https://docs.vestmarkets.com/vest-capital/loss-limits",
+       "https://docs.vestmarkets.com/vest-capital/account-tiers",
+       "https://next.vestmarkets.com/faq"
+      ],
+      "fees": [
+       "https://next.vestmarkets.com/vest-capital"
+      ],
+      "payout": [
+       "https://docs.vestmarkets.com/vest-capital/claiming-profit"
+      ],
+      "trading": [
+       "https://docs.vestmarkets.com/trading/cross-margin-and-leverage",
+       "https://docs.vestmarkets.com/trading/temporary-leverage-limits-tll"
+      ]
+     },
+     "ready": true,
+     "flags": [
+      "Leverage: Vest's documents say 50 times for the Nasdaq 100, its price list says 5 times on every account. 50 is used here, as for Vest Instant. At 5 times the biggest size would be about a tenth. Please ask Vest before buying.",
+      "No rule on not trading and no rule on what a payout does to the floor was found. The floor is counted as fixed."
+     ],
+     "notes": [
+      "Not simulated: the lower leverage around big news, which matters above about 5 times, and the hourly funding between longs and shorts.",
+      "Also sold: 1K to 10K accounts and splits of 70% and 90%. A 2-Step account is not on sale now.",
+      "Vest showed a 10% code on its own page on December 25, 2026. The list price is used here.",
+      "Vest offers no automatic trading on these accounts. Signals are taken by hand here."
+     ]
+    },
+    {
+     "id": "vest-1step-50k-t20-d6-s80",
+     "plan": "1-Step",
+     "size": 50000,
+     "options": {
+      "Target": "20%",
+      "Max loss": "6%",
+      "You keep": "80%"
+     },
+     "steps": [
+      {
+       "target": 10000,
+       "min_days": 1,
+       "consistency": null
+      }
+     ],
+     "loss": {
+      "amount": 3000,
+      "type": "static",
+      "locks_at": null
+     },
+     "daily_loss": null,
+     "max_contracts": {
+      "nq": 0,
+      "mnq": 50
+     },
+     "fees": {
+      "price": 570.0,
+      "billing": "once",
+      "activation": 0,
+      "reset": null
+     },
+     "funded": {
+      "loss": {
+       "amount": 3000,
+       "type": "static",
+       "locks_at": null
+      },
+      "daily_loss": null,
+      "payout": {
+       "split": 0.8,
+       "min": 1
+      }
+     },
+     "sources": {
+      "rules": [
+       "https://docs.vestmarkets.com/vest-capital/loss-limits",
+       "https://docs.vestmarkets.com/vest-capital/account-tiers",
+       "https://next.vestmarkets.com/faq"
+      ],
+      "fees": [
+       "https://next.vestmarkets.com/vest-capital"
+      ],
+      "payout": [
+       "https://docs.vestmarkets.com/vest-capital/claiming-profit"
+      ],
+      "trading": [
+       "https://docs.vestmarkets.com/trading/cross-margin-and-leverage",
+       "https://docs.vestmarkets.com/trading/temporary-leverage-limits-tll"
+      ]
+     },
+     "ready": true,
+     "flags": [
+      "Leverage: Vest's documents say 50 times for the Nasdaq 100, its price list says 5 times on every account. 50 is used here, as for Vest Instant. At 5 times the biggest size would be about a tenth. Please ask Vest before buying.",
+      "No rule on not trading and no rule on what a payout does to the floor was found. The floor is counted as fixed."
+     ],
+     "notes": [
+      "Not simulated: the lower leverage around big news, which matters above about 5 times, and the hourly funding between longs and shorts.",
+      "Also sold: 1K to 10K accounts and splits of 70% and 90%. A 2-Step account is not on sale now.",
+      "Vest showed a 10% code on its own page on December 25, 2026. The list price is used here.",
+      "Vest offers no automatic trading on these accounts. Signals are taken by hand here."
+     ]
+    },
+    {
+     "id": "vest-1step-50k-t20-d6-s95",
+     "plan": "1-Step",
+     "size": 50000,
+     "options": {
+      "Target": "20%",
+      "Max loss": "6%",
+      "You keep": "95%"
+     },
+     "steps": [
+      {
+       "target": 10000,
+       "min_days": 1,
+       "consistency": null
+      }
+     ],
+     "loss": {
+      "amount": 3000,
+      "type": "static",
+      "locks_at": null
+     },
+     "daily_loss": null,
+     "max_contracts": {
+      "nq": 0,
+      "mnq": 50
+     },
+     "fees": {
+      "price": 760.0,
+      "billing": "once",
+      "activation": 0,
+      "reset": null
+     },
+     "funded": {
+      "loss": {
+       "amount": 3000,
+       "type": "static",
+       "locks_at": null
+      },
+      "daily_loss": null,
+      "payout": {
+       "split": 0.95,
+       "min": 1
+      }
+     },
+     "sources": {
+      "rules": [
+       "https://docs.vestmarkets.com/vest-capital/loss-limits",
+       "https://docs.vestmarkets.com/vest-capital/account-tiers",
+       "https://next.vestmarkets.com/faq"
+      ],
+      "fees": [
+       "https://next.vestmarkets.com/vest-capital"
+      ],
+      "payout": [
+       "https://docs.vestmarkets.com/vest-capital/claiming-profit"
+      ],
+      "trading": [
+       "https://docs.vestmarkets.com/trading/cross-margin-and-leverage",
+       "https://docs.vestmarkets.com/trading/temporary-leverage-limits-tll"
+      ]
+     },
+     "ready": true,
+     "flags": [
+      "Leverage: Vest's documents say 50 times for the Nasdaq 100, its price list says 5 times on every account. 50 is used here, as for Vest Instant. At 5 times the biggest size would be about a tenth. Please ask Vest before buying.",
+      "No rule on not trading and no rule on what a payout does to the floor was found. The floor is counted as fixed."
+     ],
+     "notes": [
+      "Not simulated: the lower leverage around big news, which matters above about 5 times, and the hourly funding between longs and shorts.",
+      "Also sold: 1K to 10K accounts and splits of 70% and 90%. A 2-Step account is not on sale now.",
+      "Vest showed a 10% code on its own page on December 25, 2026. The list price is used here.",
+      "Vest offers no automatic trading on these accounts. Signals are taken by hand here."
+     ]
+    },
+    {
+     "id": "vest-1step-50k-t20-d7-s80",
+     "plan": "1-Step",
+     "size": 50000,
+     "options": {
+      "Target": "20%",
+      "Max loss": "7%",
+      "You keep": "80%"
+     },
+     "steps": [
+      {
+       "target": 10000,
+       "min_days": 1,
+       "consistency": null
+      }
+     ],
+     "loss": {
+      "amount": 3500,
+      "type": "static",
+      "locks_at": null
+     },
+     "daily_loss": null,
+     "max_contracts": {
+      "nq": 0,
+      "mnq": 50
+     },
+     "fees": {
+      "price": 790.0,
+      "billing": "once",
+      "activation": 0,
+      "reset": null
+     },
+     "funded": {
+      "loss": {
+       "amount": 3500,
+       "type": "static",
+       "locks_at": null
+      },
+      "daily_loss": null,
+      "payout": {
+       "split": 0.8,
+       "min": 1
+      }
+     },
+     "sources": {
+      "rules": [
+       "https://docs.vestmarkets.com/vest-capital/loss-limits",
+       "https://docs.vestmarkets.com/vest-capital/account-tiers",
+       "https://next.vestmarkets.com/faq"
+      ],
+      "fees": [
+       "https://next.vestmarkets.com/vest-capital"
+      ],
+      "payout": [
+       "https://docs.vestmarkets.com/vest-capital/claiming-profit"
+      ],
+      "trading": [
+       "https://docs.vestmarkets.com/trading/cross-margin-and-leverage",
+       "https://docs.vestmarkets.com/trading/temporary-leverage-limits-tll"
+      ]
+     },
+     "ready": true,
+     "flags": [
+      "Leverage: Vest's documents say 50 times for the Nasdaq 100, its price list says 5 times on every account. 50 is used here, as for Vest Instant. At 5 times the biggest size would be about a tenth. Please ask Vest before buying.",
+      "No rule on not trading and no rule on what a payout does to the floor was found. The floor is counted as fixed."
+     ],
+     "notes": [
+      "Not simulated: the lower leverage around big news, which matters above about 5 times, and the hourly funding between longs and shorts.",
+      "Also sold: 1K to 10K accounts and splits of 70% and 90%. A 2-Step account is not on sale now.",
+      "Vest showed a 10% code on its own page on December 25, 2026. The list price is used here.",
+      "Vest offers no automatic trading on these accounts. Signals are taken by hand here."
+     ]
+    },
+    {
+     "id": "vest-1step-50k-t20-d7-s95",
+     "plan": "1-Step",
+     "size": 50000,
+     "options": {
+      "Target": "20%",
+      "Max loss": "7%",
+      "You keep": "95%"
+     },
+     "steps": [
+      {
+       "target": 10000,
+       "min_days": 1,
+       "consistency": null
+      }
+     ],
+     "loss": {
+      "amount": 3500,
+      "type": "static",
+      "locks_at": null
+     },
+     "daily_loss": null,
+     "max_contracts": {
+      "nq": 0,
+      "mnq": 50
+     },
+     "fees": {
+      "price": 1000.0,
+      "billing": "once",
+      "activation": 0,
+      "reset": null
+     },
+     "funded": {
+      "loss": {
+       "amount": 3500,
+       "type": "static",
+       "locks_at": null
+      },
+      "daily_loss": null,
+      "payout": {
+       "split": 0.95,
+       "min": 1
+      }
+     },
+     "sources": {
+      "rules": [
+       "https://docs.vestmarkets.com/vest-capital/loss-limits",
+       "https://docs.vestmarkets.com/vest-capital/account-tiers",
+       "https://next.vestmarkets.com/faq"
+      ],
+      "fees": [
+       "https://next.vestmarkets.com/vest-capital"
+      ],
+      "payout": [
+       "https://docs.vestmarkets.com/vest-capital/claiming-profit"
+      ],
+      "trading": [
+       "https://docs.vestmarkets.com/trading/cross-margin-and-leverage",
+       "https://docs.vestmarkets.com/trading/temporary-leverage-limits-tll"
+      ]
+     },
+     "ready": true,
+     "flags": [
+      "Leverage: Vest's documents say 50 times for the Nasdaq 100, its price list says 5 times on every account. 50 is used here, as for Vest Instant. At 5 times the biggest size would be about a tenth. Please ask Vest before buying.",
+      "No rule on not trading and no rule on what a payout does to the floor was found. The floor is counted as fixed."
+     ],
+     "notes": [
+      "Not simulated: the lower leverage around big news, which matters above about 5 times, and the hourly funding between longs and shorts.",
+      "Also sold: 1K to 10K accounts and splits of 70% and 90%. A 2-Step account is not on sale now.",
+      "Vest showed a 10% code on its own page on December 25, 2026. The list price is used here.",
+      "Vest offers no automatic trading on these accounts. Signals are taken by hand here."
+     ]
+    },
+    {
+     "id": "vest-1step-50k-t20-d8-s80",
+     "plan": "1-Step",
+     "size": 50000,
+     "options": {
+      "Target": "20%",
+      "Max loss": "8%",
+      "You keep": "80%"
+     },
+     "steps": [
+      {
+       "target": 10000,
+       "min_days": 1,
+       "consistency": null
+      }
+     ],
+     "loss": {
+      "amount": 4000,
+      "type": "static",
+      "locks_at": null
+     },
+     "daily_loss": null,
+     "max_contracts": {
+      "nq": 0,
+      "mnq": 50
+     },
+     "fees": {
+      "price": 980.0,
+      "billing": "once",
+      "activation": 0,
+      "reset": null
+     },
+     "funded": {
+      "loss": {
+       "amount": 4000,
+       "type": "static",
+       "locks_at": null
+      },
+      "daily_loss": null,
+      "payout": {
+       "split": 0.8,
+       "min": 1
+      }
+     },
+     "sources": {
+      "rules": [
+       "https://docs.vestmarkets.com/vest-capital/loss-limits",
+       "https://docs.vestmarkets.com/vest-capital/account-tiers",
+       "https://next.vestmarkets.com/faq"
+      ],
+      "fees": [
+       "https://next.vestmarkets.com/vest-capital"
+      ],
+      "payout": [
+       "https://docs.vestmarkets.com/vest-capital/claiming-profit"
+      ],
+      "trading": [
+       "https://docs.vestmarkets.com/trading/cross-margin-and-leverage",
+       "https://docs.vestmarkets.com/trading/temporary-leverage-limits-tll"
+      ]
+     },
+     "ready": true,
+     "flags": [
+      "Leverage: Vest's documents say 50 times for the Nasdaq 100, its price list says 5 times on every account. 50 is used here, as for Vest Instant. At 5 times the biggest size would be about a tenth. Please ask Vest before buying.",
+      "No rule on not trading and no rule on what a payout does to the floor was found. The floor is counted as fixed."
+     ],
+     "notes": [
+      "Not simulated: the lower leverage around big news, which matters above about 5 times, and the hourly funding between longs and shorts.",
+      "Also sold: 1K to 10K accounts and splits of 70% and 90%. A 2-Step account is not on sale now.",
+      "Vest showed a 10% code on its own page on December 25, 2026. The list price is used here.",
+      "Vest offers no automatic trading on these accounts. Signals are taken by hand here."
+     ]
+    },
+    {
+     "id": "vest-1step-50k-t20-d8-s95",
+     "plan": "1-Step",
+     "size": 50000,
+     "options": {
+      "Target": "20%",
+      "Max loss": "8%",
+      "You keep": "95%"
+     },
+     "steps": [
+      {
+       "target": 10000,
+       "min_days": 1,
+       "consistency": null
+      }
+     ],
+     "loss": {
+      "amount": 4000,
+      "type": "static",
+      "locks_at": null
+     },
+     "daily_loss": null,
+     "max_contracts": {
+      "nq": 0,
+      "mnq": 50
+     },
+     "fees": {
+      "price": 1250.0,
+      "billing": "once",
+      "activation": 0,
+      "reset": null
+     },
+     "funded": {
+      "loss": {
+       "amount": 4000,
+       "type": "static",
+       "locks_at": null
+      },
+      "daily_loss": null,
+      "payout": {
+       "split": 0.95,
+       "min": 1
+      }
+     },
+     "sources": {
+      "rules": [
+       "https://docs.vestmarkets.com/vest-capital/loss-limits",
+       "https://docs.vestmarkets.com/vest-capital/account-tiers",
+       "https://next.vestmarkets.com/faq"
+      ],
+      "fees": [
+       "https://next.vestmarkets.com/vest-capital"
+      ],
+      "payout": [
+       "https://docs.vestmarkets.com/vest-capital/claiming-profit"
+      ],
+      "trading": [
+       "https://docs.vestmarkets.com/trading/cross-margin-and-leverage",
+       "https://docs.vestmarkets.com/trading/temporary-leverage-limits-tll"
+      ]
+     },
+     "ready": true,
+     "flags": [
+      "Leverage: Vest's documents say 50 times for the Nasdaq 100, its price list says 5 times on every account. 50 is used here, as for Vest Instant. At 5 times the biggest size would be about a tenth. Please ask Vest before buying.",
+      "No rule on not trading and no rule on what a payout does to the floor was found. The floor is counted as fixed."
+     ],
+     "notes": [
+      "Not simulated: the lower leverage around big news, which matters above about 5 times, and the hourly funding between longs and shorts.",
+      "Also sold: 1K to 10K accounts and splits of 70% and 90%. A 2-Step account is not on sale now.",
+      "Vest showed a 10% code on its own page on December 25, 2026. The list price is used here.",
+      "Vest offers no automatic trading on these accounts. Signals are taken by hand here."
+     ]
+    },
+    {
+     "id": "vest-1step-100k",
+     "plan": "1-Step",
+     "size": 100000,
+     "options": {
+      "Target": "10%",
+      "Max loss": "6%",
+      "You keep": "80%"
+     },
+     "steps": [
+      {
+       "target": 10000,
+       "min_days": 1,
+       "consistency": null
+      }
+     ],
+     "loss": {
+      "amount": 6000,
+      "type": "static",
+      "locks_at": null
+     },
+     "daily_loss": null,
+     "max_contracts": {
+      "nq": 0,
+      "mnq": 100
+     },
+     "fees": {
+      "price": 1790.0,
+      "billing": "once",
+      "activation": 0,
+      "reset": null
+     },
+     "funded": {
+      "loss": {
+       "amount": 6000,
+       "type": "static",
+       "locks_at": null
+      },
+      "daily_loss": null,
+      "payout": {
+       "split": 0.8,
+       "min": 1
+      }
+     },
+     "sources": {
+      "rules": [
+       "https://docs.vestmarkets.com/vest-capital/loss-limits",
+       "https://docs.vestmarkets.com/vest-capital/account-tiers",
+       "https://next.vestmarkets.com/faq"
+      ],
+      "fees": [
+       "https://next.vestmarkets.com/vest-capital"
+      ],
+      "payout": [
+       "https://docs.vestmarkets.com/vest-capital/claiming-profit"
+      ],
+      "trading": [
+       "https://docs.vestmarkets.com/trading/cross-margin-and-leverage",
+       "https://docs.vestmarkets.com/trading/temporary-leverage-limits-tll"
+      ]
+     },
+     "ready": true,
+     "flags": [
+      "Leverage: Vest's documents say 50 times for the Nasdaq 100, its price list says 5 times on every account. 50 is used here, as for Vest Instant. At 5 times the biggest size would be about a tenth. Please ask Vest before buying.",
+      "No rule on not trading and no rule on what a payout does to the floor was found. The floor is counted as fixed."
+     ],
+     "notes": [
+      "Not simulated: the lower leverage around big news, which matters above about 5 times, and the hourly funding between longs and shorts.",
+      "Also sold: 1K to 10K accounts and splits of 70% and 90%. A 2-Step account is not on sale now.",
+      "Vest showed a 10% code on its own page on December 25, 2026. The list price is used here.",
+      "Vest offers no automatic trading on these accounts. Signals are taken by hand here."
+     ]
+    },
+    {
+     "id": "vest-1step-100k-t5-d6-s80",
+     "plan": "1-Step",
+     "size": 100000,
+     "options": {
+      "Target": "5%",
+      "Max loss": "6%",
+      "You keep": "80%"
+     },
+     "steps": [
+      {
+       "target": 5000,
+       "min_days": 1,
+       "consistency": null
+      }
+     ],
+     "loss": {
+      "amount": 6000,
+      "type": "static",
+      "locks_at": null
+     },
+     "daily_loss": null,
+     "max_contracts": {
+      "nq": 0,
+      "mnq": 100
+     },
+     "fees": {
+      "price": 2730.0,
+      "billing": "once",
+      "activation": 0,
+      "reset": null
+     },
+     "funded": {
+      "loss": {
+       "amount": 6000,
+       "type": "static",
+       "locks_at": null
+      },
+      "daily_loss": null,
+      "payout": {
+       "split": 0.8,
+       "min": 1
+      }
+     },
+     "sources": {
+      "rules": [
+       "https://docs.vestmarkets.com/vest-capital/loss-limits",
+       "https://docs.vestmarkets.com/vest-capital/account-tiers",
+       "https://next.vestmarkets.com/faq"
+      ],
+      "fees": [
+       "https://next.vestmarkets.com/vest-capital"
+      ],
+      "payout": [
+       "https://docs.vestmarkets.com/vest-capital/claiming-profit"
+      ],
+      "trading": [
+       "https://docs.vestmarkets.com/trading/cross-margin-and-leverage",
+       "https://docs.vestmarkets.com/trading/temporary-leverage-limits-tll"
+      ]
+     },
+     "ready": true,
+     "flags": [
+      "Leverage: Vest's documents say 50 times for the Nasdaq 100, its price list says 5 times on every account. 50 is used here, as for Vest Instant. At 5 times the biggest size would be about a tenth. Please ask Vest before buying.",
+      "No rule on not trading and no rule on what a payout does to the floor was found. The floor is counted as fixed."
+     ],
+     "notes": [
+      "Not simulated: the lower leverage around big news, which matters above about 5 times, and the hourly funding between longs and shorts.",
+      "Also sold: 1K to 10K accounts and splits of 70% and 90%. A 2-Step account is not on sale now.",
+      "Vest showed a 10% code on its own page on December 25, 2026. The list price is used here.",
+      "Vest offers no automatic trading on these accounts. Signals are taken by hand here."
+     ]
+    },
+    {
+     "id": "vest-1step-100k-t5-d6-s95",
+     "plan": "1-Step",
+     "size": 100000,
+     "options": {
+      "Target": "5%",
+      "Max loss": "6%",
+      "You keep": "95%"
+     },
+     "steps": [
+      {
+       "target": 5000,
+       "min_days": 1,
+       "consistency": null
+      }
+     ],
+     "loss": {
+      "amount": 6000,
+      "type": "static",
+      "locks_at": null
+     },
+     "daily_loss": null,
+     "max_contracts": {
+      "nq": 0,
+      "mnq": 100
+     },
+     "fees": {
+      "price": 3470.0,
+      "billing": "once",
+      "activation": 0,
+      "reset": null
+     },
+     "funded": {
+      "loss": {
+       "amount": 6000,
+       "type": "static",
+       "locks_at": null
+      },
+      "daily_loss": null,
+      "payout": {
+       "split": 0.95,
+       "min": 1
+      }
+     },
+     "sources": {
+      "rules": [
+       "https://docs.vestmarkets.com/vest-capital/loss-limits",
+       "https://docs.vestmarkets.com/vest-capital/account-tiers",
+       "https://next.vestmarkets.com/faq"
+      ],
+      "fees": [
+       "https://next.vestmarkets.com/vest-capital"
+      ],
+      "payout": [
+       "https://docs.vestmarkets.com/vest-capital/claiming-profit"
+      ],
+      "trading": [
+       "https://docs.vestmarkets.com/trading/cross-margin-and-leverage",
+       "https://docs.vestmarkets.com/trading/temporary-leverage-limits-tll"
+      ]
+     },
+     "ready": true,
+     "flags": [
+      "Leverage: Vest's documents say 50 times for the Nasdaq 100, its price list says 5 times on every account. 50 is used here, as for Vest Instant. At 5 times the biggest size would be about a tenth. Please ask Vest before buying.",
+      "No rule on not trading and no rule on what a payout does to the floor was found. The floor is counted as fixed."
+     ],
+     "notes": [
+      "Not simulated: the lower leverage around big news, which matters above about 5 times, and the hourly funding between longs and shorts.",
+      "Also sold: 1K to 10K accounts and splits of 70% and 90%. A 2-Step account is not on sale now.",
+      "Vest showed a 10% code on its own page on December 25, 2026. The list price is used here.",
+      "Vest offers no automatic trading on these accounts. Signals are taken by hand here."
+     ]
+    },
+    {
+     "id": "vest-1step-100k-t5-d7-s80",
+     "plan": "1-Step",
+     "size": 100000,
+     "options": {
+      "Target": "5%",
+      "Max loss": "7%",
+      "You keep": "80%"
+     },
+     "steps": [
+      {
+       "target": 5000,
+       "min_days": 1,
+       "consistency": null
+      }
+     ],
+     "loss": {
+      "amount": 7000,
+      "type": "static",
+      "locks_at": null
+     },
+     "daily_loss": null,
+     "max_contracts": {
+      "nq": 0,
+      "mnq": 100
+     },
+     "fees": {
+      "price": 3400.0,
+      "billing": "once",
+      "activation": 0,
+      "reset": null
+     },
+     "funded": {
+      "loss": {
+       "amount": 7000,
+       "type": "static",
+       "locks_at": null
+      },
+      "daily_loss": null,
+      "payout": {
+       "split": 0.8,
+       "min": 1
+      }
+     },
+     "sources": {
+      "rules": [
+       "https://docs.vestmarkets.com/vest-capital/loss-limits",
+       "https://docs.vestmarkets.com/vest-capital/account-tiers",
+       "https://next.vestmarkets.com/faq"
+      ],
+      "fees": [
+       "https://next.vestmarkets.com/vest-capital"
+      ],
+      "payout": [
+       "https://docs.vestmarkets.com/vest-capital/claiming-profit"
+      ],
+      "trading": [
+       "https://docs.vestmarkets.com/trading/cross-margin-and-leverage",
+       "https://docs.vestmarkets.com/trading/temporary-leverage-limits-tll"
+      ]
+     },
+     "ready": true,
+     "flags": [
+      "Leverage: Vest's documents say 50 times for the Nasdaq 100, its price list says 5 times on every account. 50 is used here, as for Vest Instant. At 5 times the biggest size would be about a tenth. Please ask Vest before buying.",
+      "No rule on not trading and no rule on what a payout does to the floor was found. The floor is counted as fixed."
+     ],
+     "notes": [
+      "Not simulated: the lower leverage around big news, which matters above about 5 times, and the hourly funding between longs and shorts.",
+      "Also sold: 1K to 10K accounts and splits of 70% and 90%. A 2-Step account is not on sale now.",
+      "Vest showed a 10% code on its own page on December 25, 2026. The list price is used here.",
+      "Vest offers no automatic trading on these accounts. Signals are taken by hand here."
+     ]
+    },
+    {
+     "id": "vest-1step-100k-t5-d7-s95",
+     "plan": "1-Step",
+     "size": 100000,
+     "options": {
+      "Target": "5%",
+      "Max loss": "7%",
+      "You keep": "95%"
+     },
+     "steps": [
+      {
+       "target": 5000,
+       "min_days": 1,
+       "consistency": null
+      }
+     ],
+     "loss": {
+      "amount": 7000,
+      "type": "static",
+      "locks_at": null
+     },
+     "daily_loss": null,
+     "max_contracts": {
+      "nq": 0,
+      "mnq": 100
+     },
+     "fees": {
+      "price": 4310.0,
+      "billing": "once",
+      "activation": 0,
+      "reset": null
+     },
+     "funded": {
+      "loss": {
+       "amount": 7000,
+       "type": "static",
+       "locks_at": null
+      },
+      "daily_loss": null,
+      "payout": {
+       "split": 0.95,
+       "min": 1
+      }
+     },
+     "sources": {
+      "rules": [
+       "https://docs.vestmarkets.com/vest-capital/loss-limits",
+       "https://docs.vestmarkets.com/vest-capital/account-tiers",
+       "https://next.vestmarkets.com/faq"
+      ],
+      "fees": [
+       "https://next.vestmarkets.com/vest-capital"
+      ],
+      "payout": [
+       "https://docs.vestmarkets.com/vest-capital/claiming-profit"
+      ],
+      "trading": [
+       "https://docs.vestmarkets.com/trading/cross-margin-and-leverage",
+       "https://docs.vestmarkets.com/trading/temporary-leverage-limits-tll"
+      ]
+     },
+     "ready": true,
+     "flags": [
+      "Leverage: Vest's documents say 50 times for the Nasdaq 100, its price list says 5 times on every account. 50 is used here, as for Vest Instant. At 5 times the biggest size would be about a tenth. Please ask Vest before buying.",
+      "No rule on not trading and no rule on what a payout does to the floor was found. The floor is counted as fixed."
+     ],
+     "notes": [
+      "Not simulated: the lower leverage around big news, which matters above about 5 times, and the hourly funding between longs and shorts.",
+      "Also sold: 1K to 10K accounts and splits of 70% and 90%. A 2-Step account is not on sale now.",
+      "Vest showed a 10% code on its own page on December 25, 2026. The list price is used here.",
+      "Vest offers no automatic trading on these accounts. Signals are taken by hand here."
+     ]
+    },
+    {
+     "id": "vest-1step-100k-t5-d8-s80",
+     "plan": "1-Step",
+     "size": 100000,
+     "options": {
+      "Target": "5%",
+      "Max loss": "8%",
+      "You keep": "80%"
+     },
+     "steps": [
+      {
+       "target": 5000,
+       "min_days": 1,
+       "consistency": null
+      }
+     ],
+     "loss": {
+      "amount": 8000,
+      "type": "static",
+      "locks_at": null
+     },
+     "daily_loss": null,
+     "max_contracts": {
+      "nq": 0,
+      "mnq": 100
+     },
+     "fees": {
+      "price": 4120.0,
+      "billing": "once",
+      "activation": 0,
+      "reset": null
+     },
+     "funded": {
+      "loss": {
+       "amount": 8000,
+       "type": "static",
+       "locks_at": null
+      },
+      "daily_loss": null,
+      "payout": {
+       "split": 0.8,
+       "min": 1
+      }
+     },
+     "sources": {
+      "rules": [
+       "https://docs.vestmarkets.com/vest-capital/loss-limits",
+       "https://docs.vestmarkets.com/vest-capital/account-tiers",
+       "https://next.vestmarkets.com/faq"
+      ],
+      "fees": [
+       "https://next.vestmarkets.com/vest-capital"
+      ],
+      "payout": [
+       "https://docs.vestmarkets.com/vest-capital/claiming-profit"
+      ],
+      "trading": [
+       "https://docs.vestmarkets.com/trading/cross-margin-and-leverage",
+       "https://docs.vestmarkets.com/trading/temporary-leverage-limits-tll"
+      ]
+     },
+     "ready": true,
+     "flags": [
+      "Leverage: Vest's documents say 50 times for the Nasdaq 100, its price list says 5 times on every account. 50 is used here, as for Vest Instant. At 5 times the biggest size would be about a tenth. Please ask Vest before buying.",
+      "No rule on not trading and no rule on what a payout does to the floor was found. The floor is counted as fixed."
+     ],
+     "notes": [
+      "Not simulated: the lower leverage around big news, which matters above about 5 times, and the hourly funding between longs and shorts.",
+      "Also sold: 1K to 10K accounts and splits of 70% and 90%. A 2-Step account is not on sale now.",
+      "Vest showed a 10% code on its own page on December 25, 2026. The list price is used here.",
+      "Vest offers no automatic trading on these accounts. Signals are taken by hand here."
+     ]
+    },
+    {
+     "id": "vest-1step-100k-t5-d8-s95",
+     "plan": "1-Step",
+     "size": 100000,
+     "options": {
+      "Target": "5%",
+      "Max loss": "8%",
+      "You keep": "95%"
+     },
+     "steps": [
+      {
+       "target": 5000,
+       "min_days": 1,
+       "consistency": null
+      }
+     ],
+     "loss": {
+      "amount": 8000,
+      "type": "static",
+      "locks_at": null
+     },
+     "daily_loss": null,
+     "max_contracts": {
+      "nq": 0,
+      "mnq": 100
+     },
+     "fees": {
+      "price": 5200.0,
+      "billing": "once",
+      "activation": 0,
+      "reset": null
+     },
+     "funded": {
+      "loss": {
+       "amount": 8000,
+       "type": "static",
+       "locks_at": null
+      },
+      "daily_loss": null,
+      "payout": {
+       "split": 0.95,
+       "min": 1
+      }
+     },
+     "sources": {
+      "rules": [
+       "https://docs.vestmarkets.com/vest-capital/loss-limits",
+       "https://docs.vestmarkets.com/vest-capital/account-tiers",
+       "https://next.vestmarkets.com/faq"
+      ],
+      "fees": [
+       "https://next.vestmarkets.com/vest-capital"
+      ],
+      "payout": [
+       "https://docs.vestmarkets.com/vest-capital/claiming-profit"
+      ],
+      "trading": [
+       "https://docs.vestmarkets.com/trading/cross-margin-and-leverage",
+       "https://docs.vestmarkets.com/trading/temporary-leverage-limits-tll"
+      ]
+     },
+     "ready": true,
+     "flags": [
+      "Leverage: Vest's documents say 50 times for the Nasdaq 100, its price list says 5 times on every account. 50 is used here, as for Vest Instant. At 5 times the biggest size would be about a tenth. Please ask Vest before buying.",
+      "No rule on not trading and no rule on what a payout does to the floor was found. The floor is counted as fixed."
+     ],
+     "notes": [
+      "Not simulated: the lower leverage around big news, which matters above about 5 times, and the hourly funding between longs and shorts.",
+      "Also sold: 1K to 10K accounts and splits of 70% and 90%. A 2-Step account is not on sale now.",
+      "Vest showed a 10% code on its own page on December 25, 2026. The list price is used here.",
+      "Vest offers no automatic trading on these accounts. Signals are taken by hand here."
+     ]
+    },
+    {
+     "id": "vest-1step-100k-t10-d6-s95",
+     "plan": "1-Step",
+     "size": 100000,
+     "options": {
+      "Target": "10%",
+      "Max loss": "6%",
+      "You keep": "95%"
+     },
+     "steps": [
+      {
+       "target": 10000,
+       "min_days": 1,
+       "consistency": null
+      }
+     ],
+     "loss": {
+      "amount": 6000,
+      "type": "static",
+      "locks_at": null
+     },
+     "daily_loss": null,
+     "max_contracts": {
+      "nq": 0,
+      "mnq": 100
+     },
+     "fees": {
+      "price": 2400.0,
+      "billing": "once",
+      "activation": 0,
+      "reset": null
+     },
+     "funded": {
+      "loss": {
+       "amount": 6000,
+       "type": "static",
+       "locks_at": null
+      },
+      "daily_loss": null,
+      "payout": {
+       "split": 0.95,
+       "min": 1
+      }
+     },
+     "sources": {
+      "rules": [
+       "https://docs.vestmarkets.com/vest-capital/loss-limits",
+       "https://docs.vestmarkets.com/vest-capital/account-tiers",
+       "https://next.vestmarkets.com/faq"
+      ],
+      "fees": [
+       "https://next.vestmarkets.com/vest-capital"
+      ],
+      "payout": [
+       "https://docs.vestmarkets.com/vest-capital/claiming-profit"
+      ],
+      "trading": [
+       "https://docs.vestmarkets.com/trading/cross-margin-and-leverage",
+       "https://docs.vestmarkets.com/trading/temporary-leverage-limits-tll"
+      ]
+     },
+     "ready": true,
+     "flags": [
+      "Leverage: Vest's documents say 50 times for the Nasdaq 100, its price list says 5 times on every account. 50 is used here, as for Vest Instant. At 5 times the biggest size would be about a tenth. Please ask Vest before buying.",
+      "No rule on not trading and no rule on what a payout does to the floor was found. The floor is counted as fixed."
+     ],
+     "notes": [
+      "Not simulated: the lower leverage around big news, which matters above about 5 times, and the hourly funding between longs and shorts.",
+      "Also sold: 1K to 10K accounts and splits of 70% and 90%. A 2-Step account is not on sale now.",
+      "Vest showed a 10% code on its own page on December 25, 2026. The list price is used here.",
+      "Vest offers no automatic trading on these accounts. Signals are taken by hand here."
+     ]
+    },
+    {
+     "id": "vest-1step-100k-t10-d7-s80",
+     "plan": "1-Step",
+     "size": 100000,
+     "options": {
+      "Target": "10%",
+      "Max loss": "7%",
+      "You keep": "80%"
+     },
+     "steps": [
+      {
+       "target": 10000,
+       "min_days": 1,
+       "consistency": null
+      }
+     ],
+     "loss": {
+      "amount": 7000,
+      "type": "static",
+      "locks_at": null
+     },
+     "daily_loss": null,
+     "max_contracts": {
+      "nq": 0,
+      "mnq": 100
+     },
+     "fees": {
+      "price": 2420.0,
+      "billing": "once",
+      "activation": 0,
+      "reset": null
+     },
+     "funded": {
+      "loss": {
+       "amount": 7000,
+       "type": "static",
+       "locks_at": null
+      },
+      "daily_loss": null,
+      "payout": {
+       "split": 0.8,
+       "min": 1
+      }
+     },
+     "sources": {
+      "rules": [
+       "https://docs.vestmarkets.com/vest-capital/loss-limits",
+       "https://docs.vestmarkets.com/vest-capital/account-tiers",
+       "https://next.vestmarkets.com/faq"
+      ],
+      "fees": [
+       "https://next.vestmarkets.com/vest-capital"
+      ],
+      "payout": [
+       "https://docs.vestmarkets.com/vest-capital/claiming-profit"
+      ],
+      "trading": [
+       "https://docs.vestmarkets.com/trading/cross-margin-and-leverage",
+       "https://docs.vestmarkets.com/trading/temporary-leverage-limits-tll"
+      ]
+     },
+     "ready": true,
+     "flags": [
+      "Leverage: Vest's documents say 50 times for the Nasdaq 100, its price list says 5 times on every account. 50 is used here, as for Vest Instant. At 5 times the biggest size would be about a tenth. Please ask Vest before buying.",
+      "No rule on not trading and no rule on what a payout does to the floor was found. The floor is counted as fixed."
+     ],
+     "notes": [
+      "Not simulated: the lower leverage around big news, which matters above about 5 times, and the hourly funding between longs and shorts.",
+      "Also sold: 1K to 10K accounts and splits of 70% and 90%. A 2-Step account is not on sale now.",
+      "Vest showed a 10% code on its own page on December 25, 2026. The list price is used here.",
+      "Vest offers no automatic trading on these accounts. Signals are taken by hand here."
+     ]
+    },
+    {
+     "id": "vest-1step-100k-t10-d7-s95",
+     "plan": "1-Step",
+     "size": 100000,
+     "options": {
+      "Target": "10%",
+      "Max loss": "7%",
+      "You keep": "95%"
+     },
+     "steps": [
+      {
+       "target": 10000,
+       "min_days": 1,
+       "consistency": null
+      }
+     ],
+     "loss": {
+      "amount": 7000,
+      "type": "static",
+      "locks_at": null
+     },
+     "daily_loss": null,
+     "max_contracts": {
+      "nq": 0,
+      "mnq": 100
+     },
+     "fees": {
+      "price": 3040.0,
+      "billing": "once",
+      "activation": 0,
+      "reset": null
+     },
+     "funded": {
+      "loss": {
+       "amount": 7000,
+       "type": "static",
+       "locks_at": null
+      },
+      "daily_loss": null,
+      "payout": {
+       "split": 0.95,
+       "min": 1
+      }
+     },
+     "sources": {
+      "rules": [
+       "https://docs.vestmarkets.com/vest-capital/loss-limits",
+       "https://docs.vestmarkets.com/vest-capital/account-tiers",
+       "https://next.vestmarkets.com/faq"
+      ],
+      "fees": [
+       "https://next.vestmarkets.com/vest-capital"
+      ],
+      "payout": [
+       "https://docs.vestmarkets.com/vest-capital/claiming-profit"
+      ],
+      "trading": [
+       "https://docs.vestmarkets.com/trading/cross-margin-and-leverage",
+       "https://docs.vestmarkets.com/trading/temporary-leverage-limits-tll"
+      ]
+     },
+     "ready": true,
+     "flags": [
+      "Leverage: Vest's documents say 50 times for the Nasdaq 100, its price list says 5 times on every account. 50 is used here, as for Vest Instant. At 5 times the biggest size would be about a tenth. Please ask Vest before buying.",
+      "No rule on not trading and no rule on what a payout does to the floor was found. The floor is counted as fixed."
+     ],
+     "notes": [
+      "Not simulated: the lower leverage around big news, which matters above about 5 times, and the hourly funding between longs and shorts.",
+      "Also sold: 1K to 10K accounts and splits of 70% and 90%. A 2-Step account is not on sale now.",
+      "Vest showed a 10% code on its own page on December 25, 2026. The list price is used here.",
+      "Vest offers no automatic trading on these accounts. Signals are taken by hand here."
+     ]
+    },
+    {
+     "id": "vest-1step-100k-t10-d8-s80",
+     "plan": "1-Step",
+     "size": 100000,
+     "options": {
+      "Target": "10%",
+      "Max loss": "8%",
+      "You keep": "80%"
+     },
+     "steps": [
+      {
+       "target": 10000,
+       "min_days": 1,
+       "consistency": null
+      }
+     ],
+     "loss": {
+      "amount": 8000,
+      "type": "static",
+      "locks_at": null
+     },
+     "daily_loss": null,
+     "max_contracts": {
+      "nq": 0,
+      "mnq": 100
+     },
+     "fees": {
+      "price": 2970.0,
+      "billing": "once",
+      "activation": 0,
+      "reset": null
+     },
+     "funded": {
+      "loss": {
+       "amount": 8000,
+       "type": "static",
+       "locks_at": null
+      },
+      "daily_loss": null,
+      "payout": {
+       "split": 0.8,
+       "min": 1
+      }
+     },
+     "sources": {
+      "rules": [
+       "https://docs.vestmarkets.com/vest-capital/loss-limits",
+       "https://docs.vestmarkets.com/vest-capital/account-tiers",
+       "https://next.vestmarkets.com/faq"
+      ],
+      "fees": [
+       "https://next.vestmarkets.com/vest-capital"
+      ],
+      "payout": [
+       "https://docs.vestmarkets.com/vest-capital/claiming-profit"
+      ],
+      "trading": [
+       "https://docs.vestmarkets.com/trading/cross-margin-and-leverage",
+       "https://docs.vestmarkets.com/trading/temporary-leverage-limits-tll"
+      ]
+     },
+     "ready": true,
+     "flags": [
+      "Leverage: Vest's documents say 50 times for the Nasdaq 100, its price list says 5 times on every account. 50 is used here, as for Vest Instant. At 5 times the biggest size would be about a tenth. Please ask Vest before buying.",
+      "No rule on not trading and no rule on what a payout does to the floor was found. The floor is counted as fixed."
+     ],
+     "notes": [
+      "Not simulated: the lower leverage around big news, which matters above about 5 times, and the hourly funding between longs and shorts.",
+      "Also sold: 1K to 10K accounts and splits of 70% and 90%. A 2-Step account is not on sale now.",
+      "Vest showed a 10% code on its own page on December 25, 2026. The list price is used here.",
+      "Vest offers no automatic trading on these accounts. Signals are taken by hand here."
+     ]
+    },
+    {
+     "id": "vest-1step-100k-t10-d8-s95",
+     "plan": "1-Step",
+     "size": 100000,
+     "options": {
+      "Target": "10%",
+      "Max loss": "8%",
+      "You keep": "95%"
+     },
+     "steps": [
+      {
+       "target": 10000,
+       "min_days": 1,
+       "consistency": null
+      }
+     ],
+     "loss": {
+      "amount": 8000,
+      "type": "static",
+      "locks_at": null
+     },
+     "daily_loss": null,
+     "max_contracts": {
+      "nq": 0,
+      "mnq": 100
+     },
+     "fees": {
+      "price": 3760.0,
+      "billing": "once",
+      "activation": 0,
+      "reset": null
+     },
+     "funded": {
+      "loss": {
+       "amount": 8000,
+       "type": "static",
+       "locks_at": null
+      },
+      "daily_loss": null,
+      "payout": {
+       "split": 0.95,
+       "min": 1
+      }
+     },
+     "sources": {
+      "rules": [
+       "https://docs.vestmarkets.com/vest-capital/loss-limits",
+       "https://docs.vestmarkets.com/vest-capital/account-tiers",
+       "https://next.vestmarkets.com/faq"
+      ],
+      "fees": [
+       "https://next.vestmarkets.com/vest-capital"
+      ],
+      "payout": [
+       "https://docs.vestmarkets.com/vest-capital/claiming-profit"
+      ],
+      "trading": [
+       "https://docs.vestmarkets.com/trading/cross-margin-and-leverage",
+       "https://docs.vestmarkets.com/trading/temporary-leverage-limits-tll"
+      ]
+     },
+     "ready": true,
+     "flags": [
+      "Leverage: Vest's documents say 50 times for the Nasdaq 100, its price list says 5 times on every account. 50 is used here, as for Vest Instant. At 5 times the biggest size would be about a tenth. Please ask Vest before buying.",
+      "No rule on not trading and no rule on what a payout does to the floor was found. The floor is counted as fixed."
+     ],
+     "notes": [
+      "Not simulated: the lower leverage around big news, which matters above about 5 times, and the hourly funding between longs and shorts.",
+      "Also sold: 1K to 10K accounts and splits of 70% and 90%. A 2-Step account is not on sale now.",
+      "Vest showed a 10% code on its own page on December 25, 2026. The list price is used here.",
+      "Vest offers no automatic trading on these accounts. Signals are taken by hand here."
+     ]
+    },
+    {
+     "id": "vest-1step-100k-t15-d6-s80",
+     "plan": "1-Step",
+     "size": 100000,
+     "options": {
+      "Target": "15%",
+      "Max loss": "6%",
+      "You keep": "80%"
+     },
+     "steps": [
+      {
+       "target": 15000,
+       "min_days": 1,
+       "consistency": null
+      }
+     ],
+     "loss": {
+      "amount": 6000,
+      "type": "static",
+      "locks_at": null
+     },
+     "daily_loss": null,
+     "max_contracts": {
+      "nq": 0,
+      "mnq": 100
+     },
+     "fees": {
+      "price": 1580.0,
+      "billing": "once",
+      "activation": 0,
+      "reset": null
+     },
+     "funded": {
+      "loss": {
+       "amount": 6000,
+       "type": "static",
+       "locks_at": null
+      },
+      "daily_loss": null,
+      "payout": {
+       "split": 0.8,
+       "min": 1
+      }
+     },
+     "sources": {
+      "rules": [
+       "https://docs.vestmarkets.com/vest-capital/loss-limits",
+       "https://docs.vestmarkets.com/vest-capital/account-tiers",
+       "https://next.vestmarkets.com/faq"
+      ],
+      "fees": [
+       "https://next.vestmarkets.com/vest-capital"
+      ],
+      "payout": [
+       "https://docs.vestmarkets.com/vest-capital/claiming-profit"
+      ],
+      "trading": [
+       "https://docs.vestmarkets.com/trading/cross-margin-and-leverage",
+       "https://docs.vestmarkets.com/trading/temporary-leverage-limits-tll"
+      ]
+     },
+     "ready": true,
+     "flags": [
+      "Leverage: Vest's documents say 50 times for the Nasdaq 100, its price list says 5 times on every account. 50 is used here, as for Vest Instant. At 5 times the biggest size would be about a tenth. Please ask Vest before buying.",
+      "No rule on not trading and no rule on what a payout does to the floor was found. The floor is counted as fixed."
+     ],
+     "notes": [
+      "Not simulated: the lower leverage around big news, which matters above about 5 times, and the hourly funding between longs and shorts.",
+      "Also sold: 1K to 10K accounts and splits of 70% and 90%. A 2-Step account is not on sale now.",
+      "Vest showed a 10% code on its own page on December 25, 2026. The list price is used here.",
+      "Vest offers no automatic trading on these accounts. Signals are taken by hand here."
+     ]
+    },
+    {
+     "id": "vest-1step-100k-t15-d6-s95",
+     "plan": "1-Step",
+     "size": 100000,
+     "options": {
+      "Target": "15%",
+      "Max loss": "6%",
+      "You keep": "95%"
+     },
+     "steps": [
+      {
+       "target": 15000,
+       "min_days": 1,
+       "consistency": null
+      }
+     ],
+     "loss": {
+      "amount": 6000,
+      "type": "static",
+      "locks_at": null
+     },
+     "daily_loss": null,
+     "max_contracts": {
+      "nq": 0,
+      "mnq": 100
+     },
+     "fees": {
+      "price": 1990.0,
+      "billing": "once",
+      "activation": 0,
+      "reset": null
+     },
+     "funded": {
+      "loss": {
+       "amount": 6000,
+       "type": "static",
+       "locks_at": null
+      },
+      "daily_loss": null,
+      "payout": {
+       "split": 0.95,
+       "min": 1
+      }
+     },
+     "sources": {
+      "rules": [
+       "https://docs.vestmarkets.com/vest-capital/loss-limits",
+       "https://docs.vestmarkets.com/vest-capital/account-tiers",
+       "https://next.vestmarkets.com/faq"
+      ],
+      "fees": [
+       "https://next.vestmarkets.com/vest-capital"
+      ],
+      "payout": [
+       "https://docs.vestmarkets.com/vest-capital/claiming-profit"
+      ],
+      "trading": [
+       "https://docs.vestmarkets.com/trading/cross-margin-and-leverage",
+       "https://docs.vestmarkets.com/trading/temporary-leverage-limits-tll"
+      ]
+     },
+     "ready": true,
+     "flags": [
+      "Leverage: Vest's documents say 50 times for the Nasdaq 100, its price list says 5 times on every account. 50 is used here, as for Vest Instant. At 5 times the biggest size would be about a tenth. Please ask Vest before buying.",
+      "No rule on not trading and no rule on what a payout does to the floor was found. The floor is counted as fixed."
+     ],
+     "notes": [
+      "Not simulated: the lower leverage around big news, which matters above about 5 times, and the hourly funding between longs and shorts.",
+      "Also sold: 1K to 10K accounts and splits of 70% and 90%. A 2-Step account is not on sale now.",
+      "Vest showed a 10% code on its own page on December 25, 2026. The list price is used here.",
+      "Vest offers no automatic trading on these accounts. Signals are taken by hand here."
+     ]
+    },
+    {
+     "id": "vest-1step-100k-t15-d7-s80",
+     "plan": "1-Step",
+     "size": 100000,
+     "options": {
+      "Target": "15%",
+      "Max loss": "7%",
+      "You keep": "80%"
+     },
+     "steps": [
+      {
+       "target": 15000,
+       "min_days": 1,
+       "consistency": null
+      }
+     ],
+     "loss": {
+      "amount": 7000,
+      "type": "static",
+      "locks_at": null
+     },
+     "daily_loss": null,
+     "max_contracts": {
+      "nq": 0,
+      "mnq": 100
+     },
+     "fees": {
+      "price": 2040.0,
+      "billing": "once",
+      "activation": 0,
+      "reset": null
+     },
+     "funded": {
+      "loss": {
+       "amount": 7000,
+       "type": "static",
+       "locks_at": null
+      },
+      "daily_loss": null,
+      "payout": {
+       "split": 0.8,
+       "min": 1
+      }
+     },
+     "sources": {
+      "rules": [
+       "https://docs.vestmarkets.com/vest-capital/loss-limits",
+       "https://docs.vestmarkets.com/vest-capital/account-tiers",
+       "https://next.vestmarkets.com/faq"
+      ],
+      "fees": [
+       "https://next.vestmarkets.com/vest-capital"
+      ],
+      "payout": [
+       "https://docs.vestmarkets.com/vest-capital/claiming-profit"
+      ],
+      "trading": [
+       "https://docs.vestmarkets.com/trading/cross-margin-and-leverage",
+       "https://docs.vestmarkets.com/trading/temporary-leverage-limits-tll"
+      ]
+     },
+     "ready": true,
+     "flags": [
+      "Leverage: Vest's documents say 50 times for the Nasdaq 100, its price list says 5 times on every account. 50 is used here, as for Vest Instant. At 5 times the biggest size would be about a tenth. Please ask Vest before buying.",
+      "No rule on not trading and no rule on what a payout does to the floor was found. The floor is counted as fixed."
+     ],
+     "notes": [
+      "Not simulated: the lower leverage around big news, which matters above about 5 times, and the hourly funding between longs and shorts.",
+      "Also sold: 1K to 10K accounts and splits of 70% and 90%. A 2-Step account is not on sale now.",
+      "Vest showed a 10% code on its own page on December 25, 2026. The list price is used here.",
+      "Vest offers no automatic trading on these accounts. Signals are taken by hand here."
+     ]
+    },
+    {
+     "id": "vest-1step-100k-t15-d7-s95",
+     "plan": "1-Step",
+     "size": 100000,
+     "options": {
+      "Target": "15%",
+      "Max loss": "7%",
+      "You keep": "95%"
+     },
+     "steps": [
+      {
+       "target": 15000,
+       "min_days": 1,
+       "consistency": null
+      }
+     ],
+     "loss": {
+      "amount": 7000,
+      "type": "static",
+      "locks_at": null
+     },
+     "daily_loss": null,
+     "max_contracts": {
+      "nq": 0,
+      "mnq": 100
+     },
+     "fees": {
+      "price": 2570.0,
+      "billing": "once",
+      "activation": 0,
+      "reset": null
+     },
+     "funded": {
+      "loss": {
+       "amount": 7000,
+       "type": "static",
+       "locks_at": null
+      },
+      "daily_loss": null,
+      "payout": {
+       "split": 0.95,
+       "min": 1
+      }
+     },
+     "sources": {
+      "rules": [
+       "https://docs.vestmarkets.com/vest-capital/loss-limits",
+       "https://docs.vestmarkets.com/vest-capital/account-tiers",
+       "https://next.vestmarkets.com/faq"
+      ],
+      "fees": [
+       "https://next.vestmarkets.com/vest-capital"
+      ],
+      "payout": [
+       "https://docs.vestmarkets.com/vest-capital/claiming-profit"
+      ],
+      "trading": [
+       "https://docs.vestmarkets.com/trading/cross-margin-and-leverage",
+       "https://docs.vestmarkets.com/trading/temporary-leverage-limits-tll"
+      ]
+     },
+     "ready": true,
+     "flags": [
+      "Leverage: Vest's documents say 50 times for the Nasdaq 100, its price list says 5 times on every account. 50 is used here, as for Vest Instant. At 5 times the biggest size would be about a tenth. Please ask Vest before buying.",
+      "No rule on not trading and no rule on what a payout does to the floor was found. The floor is counted as fixed."
+     ],
+     "notes": [
+      "Not simulated: the lower leverage around big news, which matters above about 5 times, and the hourly funding between longs and shorts.",
+      "Also sold: 1K to 10K accounts and splits of 70% and 90%. A 2-Step account is not on sale now.",
+      "Vest showed a 10% code on its own page on December 25, 2026. The list price is used here.",
+      "Vest offers no automatic trading on these accounts. Signals are taken by hand here."
+     ]
+    },
+    {
+     "id": "vest-1step-100k-t15-d8-s80",
+     "plan": "1-Step",
+     "size": 100000,
+     "options": {
+      "Target": "15%",
+      "Max loss": "8%",
+      "You keep": "80%"
+     },
+     "steps": [
+      {
+       "target": 15000,
+       "min_days": 1,
+       "consistency": null
+      }
+     ],
+     "loss": {
+      "amount": 8000,
+      "type": "static",
+      "locks_at": null
+     },
+     "daily_loss": null,
+     "max_contracts": {
+      "nq": 0,
+      "mnq": 100
+     },
+     "fees": {
+      "price": 2520.0,
+      "billing": "once",
+      "activation": 0,
+      "reset": null
+     },
+     "funded": {
+      "loss": {
+       "amount": 8000,
+       "type": "static",
+       "locks_at": null
+      },
+      "daily_loss": null,
+      "payout": {
+       "split": 0.8,
+       "min": 1
+      }
+     },
+     "sources": {
+      "rules": [
+       "https://docs.vestmarkets.com/vest-capital/loss-limits",
+       "https://docs.vestmarkets.com/vest-capital/account-tiers",
+       "https://next.vestmarkets.com/faq"
+      ],
+      "fees": [
+       "https://next.vestmarkets.com/vest-capital"
+      ],
+      "payout": [
+       "https://docs.vestmarkets.com/vest-capital/claiming-profit"
+      ],
+      "trading": [
+       "https://docs.vestmarkets.com/trading/cross-margin-and-leverage",
+       "https://docs.vestmarkets.com/trading/temporary-leverage-limits-tll"
+      ]
+     },
+     "ready": true,
+     "flags": [
+      "Leverage: Vest's documents say 50 times for the Nasdaq 100, its price list says 5 times on every account. 50 is used here, as for Vest Instant. At 5 times the biggest size would be about a tenth. Please ask Vest before buying.",
+      "No rule on not trading and no rule on what a payout does to the floor was found. The floor is counted as fixed."
+     ],
+     "notes": [
+      "Not simulated: the lower leverage around big news, which matters above about 5 times, and the hourly funding between longs and shorts.",
+      "Also sold: 1K to 10K accounts and splits of 70% and 90%. A 2-Step account is not on sale now.",
+      "Vest showed a 10% code on its own page on December 25, 2026. The list price is used here.",
+      "Vest offers no automatic trading on these accounts. Signals are taken by hand here."
+     ]
+    },
+    {
+     "id": "vest-1step-100k-t15-d8-s95",
+     "plan": "1-Step",
+     "size": 100000,
+     "options": {
+      "Target": "15%",
+      "Max loss": "8%",
+      "You keep": "95%"
+     },
+     "steps": [
+      {
+       "target": 15000,
+       "min_days": 1,
+       "consistency": null
+      }
+     ],
+     "loss": {
+      "amount": 8000,
+      "type": "static",
+      "locks_at": null
+     },
+     "daily_loss": null,
+     "max_contracts": {
+      "nq": 0,
+      "mnq": 100
+     },
+     "fees": {
+      "price": 3190.0,
+      "billing": "once",
+      "activation": 0,
+      "reset": null
+     },
+     "funded": {
+      "loss": {
+       "amount": 8000,
+       "type": "static",
+       "locks_at": null
+      },
+      "daily_loss": null,
+      "payout": {
+       "split": 0.95,
+       "min": 1
+      }
+     },
+     "sources": {
+      "rules": [
+       "https://docs.vestmarkets.com/vest-capital/loss-limits",
+       "https://docs.vestmarkets.com/vest-capital/account-tiers",
+       "https://next.vestmarkets.com/faq"
+      ],
+      "fees": [
+       "https://next.vestmarkets.com/vest-capital"
+      ],
+      "payout": [
+       "https://docs.vestmarkets.com/vest-capital/claiming-profit"
+      ],
+      "trading": [
+       "https://docs.vestmarkets.com/trading/cross-margin-and-leverage",
+       "https://docs.vestmarkets.com/trading/temporary-leverage-limits-tll"
+      ]
+     },
+     "ready": true,
+     "flags": [
+      "Leverage: Vest's documents say 50 times for the Nasdaq 100, its price list says 5 times on every account. 50 is used here, as for Vest Instant. At 5 times the biggest size would be about a tenth. Please ask Vest before buying.",
+      "No rule on not trading and no rule on what a payout does to the floor was found. The floor is counted as fixed."
+     ],
+     "notes": [
+      "Not simulated: the lower leverage around big news, which matters above about 5 times, and the hourly funding between longs and shorts.",
+      "Also sold: 1K to 10K accounts and splits of 70% and 90%. A 2-Step account is not on sale now.",
+      "Vest showed a 10% code on its own page on December 25, 2026. The list price is used here.",
+      "Vest offers no automatic trading on these accounts. Signals are taken by hand here."
+     ]
+    },
+    {
+     "id": "vest-1step-100k-t20-d6-s80",
+     "plan": "1-Step",
+     "size": 100000,
+     "options": {
+      "Target": "20%",
+      "Max loss": "6%",
+      "You keep": "80%"
+     },
+     "steps": [
+      {
+       "target": 20000,
+       "min_days": 1,
+       "consistency": null
+      }
+     ],
+     "loss": {
+      "amount": 6000,
+      "type": "static",
+      "locks_at": null
+     },
+     "daily_loss": null,
+     "max_contracts": {
+      "nq": 0,
+      "mnq": 100
+     },
+     "fees": {
+      "price": 1190.0,
+      "billing": "once",
+      "activation": 0,
+      "reset": null
+     },
+     "funded": {
+      "loss": {
+       "amount": 6000,
+       "type": "static",
+       "locks_at": null
+      },
+      "daily_loss": null,
+      "payout": {
+       "split": 0.8,
+       "min": 1
+      }
+     },
+     "sources": {
+      "rules": [
+       "https://docs.vestmarkets.com/vest-capital/loss-limits",
+       "https://docs.vestmarkets.com/vest-capital/account-tiers",
+       "https://next.vestmarkets.com/faq"
+      ],
+      "fees": [
+       "https://next.vestmarkets.com/vest-capital"
+      ],
+      "payout": [
+       "https://docs.vestmarkets.com/vest-capital/claiming-profit"
+      ],
+      "trading": [
+       "https://docs.vestmarkets.com/trading/cross-margin-and-leverage",
+       "https://docs.vestmarkets.com/trading/temporary-leverage-limits-tll"
+      ]
+     },
+     "ready": true,
+     "flags": [
+      "Leverage: Vest's documents say 50 times for the Nasdaq 100, its price list says 5 times on every account. 50 is used here, as for Vest Instant. At 5 times the biggest size would be about a tenth. Please ask Vest before buying.",
+      "No rule on not trading and no rule on what a payout does to the floor was found. The floor is counted as fixed."
+     ],
+     "notes": [
+      "Not simulated: the lower leverage around big news, which matters above about 5 times, and the hourly funding between longs and shorts.",
+      "Also sold: 1K to 10K accounts and splits of 70% and 90%. A 2-Step account is not on sale now.",
+      "Vest showed a 10% code on its own page on December 25, 2026. The list price is used here.",
+      "Vest offers no automatic trading on these accounts. Signals are taken by hand here."
+     ]
+    },
+    {
+     "id": "vest-1step-100k-t20-d6-s95",
+     "plan": "1-Step",
+     "size": 100000,
+     "options": {
+      "Target": "20%",
+      "Max loss": "6%",
+      "You keep": "95%"
+     },
+     "steps": [
+      {
+       "target": 20000,
+       "min_days": 1,
+       "consistency": null
+      }
+     ],
+     "loss": {
+      "amount": 6000,
+      "type": "static",
+      "locks_at": null
+     },
+     "daily_loss": null,
+     "max_contracts": {
+      "nq": 0,
+      "mnq": 100
+     },
+     "fees": {
+      "price": 1580.0,
+      "billing": "once",
+      "activation": 0,
+      "reset": null
+     },
+     "funded": {
+      "loss": {
+       "amount": 6000,
+       "type": "static",
+       "locks_at": null
+      },
+      "daily_loss": null,
+      "payout": {
+       "split": 0.95,
+       "min": 1
+      }
+     },
+     "sources": {
+      "rules": [
+       "https://docs.vestmarkets.com/vest-capital/loss-limits",
+       "https://docs.vestmarkets.com/vest-capital/account-tiers",
+       "https://next.vestmarkets.com/faq"
+      ],
+      "fees": [
+       "https://next.vestmarkets.com/vest-capital"
+      ],
+      "payout": [
+       "https://docs.vestmarkets.com/vest-capital/claiming-profit"
+      ],
+      "trading": [
+       "https://docs.vestmarkets.com/trading/cross-margin-and-leverage",
+       "https://docs.vestmarkets.com/trading/temporary-leverage-limits-tll"
+      ]
+     },
+     "ready": true,
+     "flags": [
+      "Leverage: Vest's documents say 50 times for the Nasdaq 100, its price list says 5 times on every account. 50 is used here, as for Vest Instant. At 5 times the biggest size would be about a tenth. Please ask Vest before buying.",
+      "No rule on not trading and no rule on what a payout does to the floor was found. The floor is counted as fixed."
+     ],
+     "notes": [
+      "Not simulated: the lower leverage around big news, which matters above about 5 times, and the hourly funding between longs and shorts.",
+      "Also sold: 1K to 10K accounts and splits of 70% and 90%. A 2-Step account is not on sale now.",
+      "Vest showed a 10% code on its own page on December 25, 2026. The list price is used here.",
+      "Vest offers no automatic trading on these accounts. Signals are taken by hand here."
+     ]
+    },
+    {
+     "id": "vest-1step-100k-t20-d7-s80",
+     "plan": "1-Step",
+     "size": 100000,
+     "options": {
+      "Target": "20%",
+      "Max loss": "7%",
+      "You keep": "80%"
+     },
+     "steps": [
+      {
+       "target": 20000,
+       "min_days": 1,
+       "consistency": null
+      }
+     ],
+     "loss": {
+      "amount": 7000,
+      "type": "static",
+      "locks_at": null
+     },
+     "daily_loss": null,
+     "max_contracts": {
+      "nq": 0,
+      "mnq": 100
+     },
+     "fees": {
+      "price": 1660.0,
+      "billing": "once",
+      "activation": 0,
+      "reset": null
+     },
+     "funded": {
+      "loss": {
+       "amount": 7000,
+       "type": "static",
+       "locks_at": null
+      },
+      "daily_loss": null,
+      "payout": {
+       "split": 0.8,
+       "min": 1
+      }
+     },
+     "sources": {
+      "rules": [
+       "https://docs.vestmarkets.com/vest-capital/loss-limits",
+       "https://docs.vestmarkets.com/vest-capital/account-tiers",
+       "https://next.vestmarkets.com/faq"
+      ],
+      "fees": [
+       "https://next.vestmarkets.com/vest-capital"
+      ],
+      "payout": [
+       "https://docs.vestmarkets.com/vest-capital/claiming-profit"
+      ],
+      "trading": [
+       "https://docs.vestmarkets.com/trading/cross-margin-and-leverage",
+       "https://docs.vestmarkets.com/trading/temporary-leverage-limits-tll"
+      ]
+     },
+     "ready": true,
+     "flags": [
+      "Leverage: Vest's documents say 50 times for the Nasdaq 100, its price list says 5 times on every account. 50 is used here, as for Vest Instant. At 5 times the biggest size would be about a tenth. Please ask Vest before buying.",
+      "No rule on not trading and no rule on what a payout does to the floor was found. The floor is counted as fixed."
+     ],
+     "notes": [
+      "Not simulated: the lower leverage around big news, which matters above about 5 times, and the hourly funding between longs and shorts.",
+      "Also sold: 1K to 10K accounts and splits of 70% and 90%. A 2-Step account is not on sale now.",
+      "Vest showed a 10% code on its own page on December 25, 2026. The list price is used here.",
+      "Vest offers no automatic trading on these accounts. Signals are taken by hand here."
+     ]
+    },
+    {
+     "id": "vest-1step-100k-t20-d7-s95",
+     "plan": "1-Step",
+     "size": 100000,
+     "options": {
+      "Target": "20%",
+      "Max loss": "7%",
+      "You keep": "95%"
+     },
+     "steps": [
+      {
+       "target": 20000,
+       "min_days": 1,
+       "consistency": null
+      }
+     ],
+     "loss": {
+      "amount": 7000,
+      "type": "static",
+      "locks_at": null
+     },
+     "daily_loss": null,
+     "max_contracts": {
+      "nq": 0,
+      "mnq": 100
+     },
+     "fees": {
+      "price": 2090.0,
+      "billing": "once",
+      "activation": 0,
+      "reset": null
+     },
+     "funded": {
+      "loss": {
+       "amount": 7000,
+       "type": "static",
+       "locks_at": null
+      },
+      "daily_loss": null,
+      "payout": {
+       "split": 0.95,
+       "min": 1
+      }
+     },
+     "sources": {
+      "rules": [
+       "https://docs.vestmarkets.com/vest-capital/loss-limits",
+       "https://docs.vestmarkets.com/vest-capital/account-tiers",
+       "https://next.vestmarkets.com/faq"
+      ],
+      "fees": [
+       "https://next.vestmarkets.com/vest-capital"
+      ],
+      "payout": [
+       "https://docs.vestmarkets.com/vest-capital/claiming-profit"
+      ],
+      "trading": [
+       "https://docs.vestmarkets.com/trading/cross-margin-and-leverage",
+       "https://docs.vestmarkets.com/trading/temporary-leverage-limits-tll"
+      ]
+     },
+     "ready": true,
+     "flags": [
+      "Leverage: Vest's documents say 50 times for the Nasdaq 100, its price list says 5 times on every account. 50 is used here, as for Vest Instant. At 5 times the biggest size would be about a tenth. Please ask Vest before buying.",
+      "No rule on not trading and no rule on what a payout does to the floor was found. The floor is counted as fixed."
+     ],
+     "notes": [
+      "Not simulated: the lower leverage around big news, which matters above about 5 times, and the hourly funding between longs and shorts.",
+      "Also sold: 1K to 10K accounts and splits of 70% and 90%. A 2-Step account is not on sale now.",
+      "Vest showed a 10% code on its own page on December 25, 2026. The list price is used here.",
+      "Vest offers no automatic trading on these accounts. Signals are taken by hand here."
+     ]
+    },
+    {
+     "id": "vest-1step-100k-t20-d8-s80",
+     "plan": "1-Step",
+     "size": 100000,
+     "options": {
+      "Target": "20%",
+      "Max loss": "8%",
+      "You keep": "80%"
+     },
+     "steps": [
+      {
+       "target": 20000,
+       "min_days": 1,
+       "consistency": null
+      }
+     ],
+     "loss": {
+      "amount": 8000,
+      "type": "static",
+      "locks_at": null
+     },
+     "daily_loss": null,
+     "max_contracts": {
+      "nq": 0,
+      "mnq": 100
+     },
+     "fees": {
+      "price": 2060.0,
+      "billing": "once",
+      "activation": 0,
+      "reset": null
+     },
+     "funded": {
+      "loss": {
+       "amount": 8000,
+       "type": "static",
+       "locks_at": null
+      },
+      "daily_loss": null,
+      "payout": {
+       "split": 0.8,
+       "min": 1
+      }
+     },
+     "sources": {
+      "rules": [
+       "https://docs.vestmarkets.com/vest-capital/loss-limits",
+       "https://docs.vestmarkets.com/vest-capital/account-tiers",
+       "https://next.vestmarkets.com/faq"
+      ],
+      "fees": [
+       "https://next.vestmarkets.com/vest-capital"
+      ],
+      "payout": [
+       "https://docs.vestmarkets.com/vest-capital/claiming-profit"
+      ],
+      "trading": [
+       "https://docs.vestmarkets.com/trading/cross-margin-and-leverage",
+       "https://docs.vestmarkets.com/trading/temporary-leverage-limits-tll"
+      ]
+     },
+     "ready": true,
+     "flags": [
+      "Leverage: Vest's documents say 50 times for the Nasdaq 100, its price list says 5 times on every account. 50 is used here, as for Vest Instant. At 5 times the biggest size would be about a tenth. Please ask Vest before buying.",
+      "No rule on not trading and no rule on what a payout does to the floor was found. The floor is counted as fixed."
+     ],
+     "notes": [
+      "Not simulated: the lower leverage around big news, which matters above about 5 times, and the hourly funding between longs and shorts.",
+      "Also sold: 1K to 10K accounts and splits of 70% and 90%. A 2-Step account is not on sale now.",
+      "Vest showed a 10% code on its own page on December 25, 2026. The list price is used here.",
+      "Vest offers no automatic trading on these accounts. Signals are taken by hand here."
+     ]
+    },
+    {
+     "id": "vest-1step-100k-t20-d8-s95",
+     "plan": "1-Step",
+     "size": 100000,
+     "options": {
+      "Target": "20%",
+      "Max loss": "8%",
+      "You keep": "95%"
+     },
+     "steps": [
+      {
+       "target": 20000,
+       "min_days": 1,
+       "consistency": null
+      }
+     ],
+     "loss": {
+      "amount": 8000,
+      "type": "static",
+      "locks_at": null
+     },
+     "daily_loss": null,
+     "max_contracts": {
+      "nq": 0,
+      "mnq": 100
+     },
+     "fees": {
+      "price": 2610.0,
+      "billing": "once",
+      "activation": 0,
+      "reset": null
+     },
+     "funded": {
+      "loss": {
+       "amount": 8000,
+       "type": "static",
+       "locks_at": null
+      },
+      "daily_loss": null,
+      "payout": {
+       "split": 0.95,
+       "min": 1
+      }
+     },
+     "sources": {
+      "rules": [
+       "https://docs.vestmarkets.com/vest-capital/loss-limits",
+       "https://docs.vestmarkets.com/vest-capital/account-tiers",
+       "https://next.vestmarkets.com/faq"
+      ],
+      "fees": [
+       "https://next.vestmarkets.com/vest-capital"
+      ],
+      "payout": [
+       "https://docs.vestmarkets.com/vest-capital/claiming-profit"
+      ],
+      "trading": [
+       "https://docs.vestmarkets.com/trading/cross-margin-and-leverage",
+       "https://docs.vestmarkets.com/trading/temporary-leverage-limits-tll"
+      ]
+     },
+     "ready": true,
+     "flags": [
+      "Leverage: Vest's documents say 50 times for the Nasdaq 100, its price list says 5 times on every account. 50 is used here, as for Vest Instant. At 5 times the biggest size would be about a tenth. Please ask Vest before buying.",
+      "No rule on not trading and no rule on what a payout does to the floor was found. The floor is counted as fixed."
+     ],
+     "notes": [
+      "Not simulated: the lower leverage around big news, which matters above about 5 times, and the hourly funding between longs and shorts.",
+      "Also sold: 1K to 10K accounts and splits of 70% and 90%. A 2-Step account is not on sale now.",
+      "Vest showed a 10% code on its own page on December 25, 2026. The list price is used here.",
+      "Vest offers no automatic trading on these accounts. Signals are taken by hand here."
+     ]
+    }
+   ]
+  }
+ ]
+}
