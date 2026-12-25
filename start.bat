@@ -9,7 +9,8 @@ if not exist data\prices.parquet .venv\Scripts\python tools\make_example.py --pr
 if not exist dashboard\web\node_modules (pushd dashboard\web & call npm ci & popd)
 if not exist dashboard\web\dist\index.html (pushd dashboard\web & call npm run build & popd)
 if not exist dashboard\web\dist\index.html (echo The pages could not be built. & pause & exit /b 1)
-if "%PORT%"=="" set PORT=8140
+if "%PORT%"=="" for /f %%p in ('.venv\Scripts\python tools\open_page.py port') do set PORT=%%p
+echo The dashboard opens at http://127.0.0.1:%PORT%. Keep this window open while you use it.
 start "" /b .venv\Scripts\python tools\open_page.py
 .venv\Scripts\python -X utf8 dashboard\server.py
 pause

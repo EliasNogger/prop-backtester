@@ -8,6 +8,7 @@ command -v node >/dev/null || { echo "Node.js 22 or newer is needed: https://nod
 [ -f data/prices.parquet ] || .venv/bin/python tools/make_example.py --prices
 [ -d dashboard/web/node_modules ] || (cd dashboard/web && npm ci)
 [ -f dashboard/web/dist/index.html ] || (cd dashboard/web && npm run build)
+export PORT="${PORT:-$(.venv/bin/python tools/open_page.py port)}"
 .venv/bin/python tools/open_page.py &
-echo "Open http://127.0.0.1:${PORT:-8140}"
+echo "Open http://127.0.0.1:$PORT"
 exec .venv/bin/python -X utf8 dashboard/server.py

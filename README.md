@@ -25,7 +25,7 @@ cd prop-backtester
 sh start.sh      # macOS and Linux
 ```
 
-The first start installs the packages, makes the example prices and builds the pages. After that the dashboard opens at http://127.0.0.1:8140. The Robustness pages fill in while a calculation runs in the background; set `NO_ROBUST=1` to leave it out.
+The first start installs the packages, makes the example prices and builds the pages. After that the dashboard opens at http://127.0.0.1:8140, or the next free number when that one is taken. The Robustness pages fill in while a calculation runs in the background; set `NO_ROBUST=1` to leave it out.
 
 ## What it does
 
